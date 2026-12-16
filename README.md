@@ -227,7 +227,7 @@ First check which kind of TCL you have (look at the remote, or Settings ▸ Abou
 The app is a real TV app with its own tile on the home screen, and it works with the remote's
 channel, play/pause, info, guide and coloured buttons.
 
-1. **Make the APK once:** on GitHub, open **Actions ▸ Android TV app ▸ Run workflow** (leave
+1. **APK (already built; rebuild only when the app itself changes):** on GitHub, open **Actions ▸ Android TV app ▸ Run workflow** (leave
    *Publish a release* ticked). A few minutes later the repo has a release with `nostalgem.apk`.
 2. **On the TV, turn on developer mode:** Settings ▸ System ▸ About ▸ click **Android TV OS build**
    seven times. (Fire TV: Settings ▸ My Fire TV ▸ About ▸ click the device name seven times.)
@@ -235,7 +235,7 @@ channel, play/pause, info, guide and coloured buttons.
    Settings ▸ Apps ▸ Security & restrictions ▸ Unknown sources ▸ Downloader (Fire TV: My Fire TV ▸
    Developer options ▸ Install unknown apps).
 4. **In Downloader, enter:**
-   `https://github.com/<you>/<repo>/releases/latest/download/nostalgem.apk`
+   `https://github.com/TheUpDoge/Nostalgem/releases/latest/download/nostalgem.apk`
    then choose **Install**. NostalGem appears in your apps. Move it to your favorites row.
 
 The app runs the published site, so new channels and fixes reach the TV as soon as they're on GitHub
@@ -249,8 +249,8 @@ the same link. Your favorites and settings are kept.
 
 ### Any TV with a web browser, and phones, tablets and computers
 
-Turn on GitHub Pages (Settings ▸ Pages ▸ Source: **GitHub Actions**) and the site is published at
-`https://<you>.github.io/<repo>/` on every push to `main`. Open it in any browser and press OK or
+GitHub Pages is already on (Settings ▸ Pages ▸ Source: **GitHub Actions**) and the site is published at
+`https://theupdoge.github.io/Nostalgem/` on every push to `main`. Open it in any browser and press OK or
 click to turn the TV on. On a phone, "Add to Home Screen" opens it full screen like an app.
 
 Google TV also has **Chromecast built in**: in desktop Chrome, open the site, then ⋮ ▸ Cast ▸ your TV.
