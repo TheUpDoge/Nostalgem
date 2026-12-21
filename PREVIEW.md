@@ -1,6 +1,19 @@
 # NostalGem 2.0 development preview
 
-Version 1.21.0 uses the same frontend for the website and the Windows app. The live site and APK keep their existing delivery paths.
+Version 1.22.0 includes six new receiver styles and seven additional stations.
+
+## Try the preview
+
+The Android pull request artifact contains **nostalgem-preview.apk**. It installs as **NostalGem Preview**, uses a separate app ID and opens the bundled interface, even when the published website has an older version. Its settings are separate from the normal app. CI generates a temporary test signing key. A later preview may require removing the older preview first, which clears its settings. Production signing and startup are unchanged.
+
+On Windows, extract the preview artifact and open **NostalGem_1.22.0_x64-setup.exe**. The installer is unsigned and shares the earlier desktop preview’s identity.
+
+## Television eras
+
+Open **Menu → Television eras** or press **E**. Select an era with OK. Choose **Watch TV** to close the menu. The set remembers the choice. Use **Cabinet** to keep the guide, banner and tuning sound while hiding the physical frame. **Original** restores the full-screen look. The + and − buttons change channels and SET reopens the selector.
+
+Try **154** for Gulf Wire, **062** for Case Files and **204** for Carpathia. For a favorite chapter, open Find and search for Dracula. The 158 additional programs passed initial media range checks. Playback still depends on Archive availability and the device’s decoder. The broadcast clock may join any title in progress.
+
 
 ## Home Broadcast
 

@@ -4,6 +4,15 @@
 
 export const CHANGES = [
   {
+    v: "1.22.0",
+    title: "Television eras and seven new channels",
+    items: [
+      "Menu ▸ Television eras or E on a keyboard. Pick a set from the 1970s through the 2000s, Neon Nights or Sodium. Turn Cabinet off for a full picture with the same guide.",
+      "CH 06-2 and 06-3 bring Case Files and Marquee Matinee. Try Shop Class, Gulf Wire and Open Water on 15-3 through 15-5.",
+      "On the radio dial, tune to 20-3 for Edgar Allan Poe or 20-4 for Dracula in chapter order. Read by LibriVox volunteers.",
+    ],
+  },
+  {
     v: "1.21.0",
     title: "Home Broadcast",
     items: [

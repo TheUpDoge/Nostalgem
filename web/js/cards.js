@@ -42,6 +42,8 @@ FAMILIES.forEach(function (f) {
 
 // The shipped channels (web/data/channels.json slugs) and the secret stations.
 const BY_SLUG = {
+  "case-files": "noir", matinee: "serial", "shop-class": "tech",
+  "gulf-wire": "reel", "deep-water": "reel", raven: "horror", carpathia: "horror",
   "high-noon": "western", "singing-cowboys": "western", "trail-tv": "western", "campfire-radio": "western",
   cliffhangers: "serial",
   "midnight-noir": "noir", "mystery-radio": "noir", "yt-true-crime": "noir",

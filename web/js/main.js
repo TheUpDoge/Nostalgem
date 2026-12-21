@@ -46,11 +46,13 @@ import { parseSent, archivePlan, whyNot, QUEUE_MAX } from "./sendto.js";
 import { playlistIds } from "./youtube.js";
 import { escapeHtml as esc, slugify, fmtClock, fmtDuration, hash32, chLabel, chKey, chOrder, numberText } from "./util.js";
 
+import { withSpecials } from "./specials.js";
+import { installSet, eraPage, eraById } from "./eras.js";
 import { homeBroadcast } from "./broadcast.js";
 import { createTonight } from "./tonight.js";
 import { desktopControls } from "./desktop.js";
 
-const VERSION = "1.21.0";
+const VERSION = "1.22.0";
 const desktop = desktopControls(window.__TAURI__, V.toast);
 const BUNDLED_DESKTOP = desktop.length > 0;
 const NAME = "NostalGem";
@@ -64,7 +66,7 @@ const ON_PAGES = window.location.href.indexOf(PAGES_BASE) === 0;
 const LIVE_LINEUP = (ANDROID || BUNDLED_DESKTOP) && !ON_PAGES ? PAGES_BASE + "data/lineup.json" : "";
 const LINEUP_RECHECK = 3 * 3600 * 1000; // coming back to the app after this long: look for a newer lineup
 
-const DEFAULTS = { shape: "wide", crt: "light", fit: "contain", cc: "off", staticFx: "sound", bug: true, clock24: false, surf: "all", phone: false, region: "auto", look: "off", mix: "off", ambience: "off", lookQuality: "auto", liteLooks: {}, readMode: "auto", readPaper: "day", packIndex: "" };
+const DEFAULTS = { era: "original", cabinet: true, shape: "wide", crt: "light", fit: "contain", cc: "off", staticFx: "sound", bug: true, clock24: false, surf: "all", phone: false, region: "auto", look: "off", mix: "off", ambience: "off", lookQuality: "auto", liteLooks: {}, readMode: "auto", readPaper: "day", packIndex: "" };
 const SLEEP_STEPS = [0, 15, 30, 45, 60, 90, 120];
 // Whether this TV had used NostalGem before this start (for a welcome, or "what's new").
 const HAD_USED = load("settings", null) != null || load("last", null) != null || load("favs", null) != null;
@@ -147,6 +149,19 @@ const s = app.s;
 document.documentElement.classList.toggle("shape-43", s.shape === "43");
 
 const fx = new Static($("static"));
+const receiver = installSet(tv, s, fx, function (type) { handleAction({ type: type }); });
+function changeEra() {
+  receiver.apply();
+  saveSettings();
+  canvasLook.set(null);
+  applyLook();
+}
+function chooseEra() {
+  hideBanner();
+  guide.close();
+  menu.open(eraPage(s, changeEra));
+  updateBug();
+}
 const ambience = new Ambience();
 // Filter quality "auto": a filter that keeps the frame rate down gets its light version on this TV.
 const frameWatch = new FrameWatch(function (key) {
@@ -495,13 +510,14 @@ function sortChannels() {
 
 // ---------- tuning ----------
 function staticBurst(ms) {
-  if (s.staticFx !== "off") fx.burst(ms);
+  if (s.staticFx !== "off") fx.burst(ms, !player.muted);
 }
 
 function tuneTo(ch, opts) {
   const o = opts || {};
   const i = app.channels.indexOf(ch);
   if (i < 0) return;
+  receiver.tune(chLabel(ch), ch.number);
   if (i !== app.idx) {
     app.last = app.idx;
     app.idx = i;
@@ -3427,6 +3443,11 @@ function rootPage() {
           return "close";
         },
       });
+      list.push({
+        label: "Television eras", sub: true,
+        value: function () { return eraById(s.era).name; },
+        ok: function () { menu.push(eraPage(s, changeEra)); },
+      });
       desktop.forEach(function (item) { list.push(item); });
       list.push({ head: true, label: "Channels" });
       list.push({
@@ -5204,6 +5225,7 @@ function showHelp() {
     ["", "Back to live after pausing or rewinding", "L"],
     ["⏪ ⏩", "Rewind (10 s, 30 s) and fast-forward (2×, 4×, 8×)", "[ and ]"],
     ["", "Sound on / off", "M"],
+    ["TV", "Television eras and cabinet", "E"],
     ["🎨", "Next picture filter (a controller's Y button too)", "V"],
     ["📱", "Use your phone as the remote: Menu ▸ Phone remote", ""],
   ];
@@ -5480,6 +5502,9 @@ function rootAction(a) {
     case "green":
       cycleCc(1);
       V.toast("Subtitles: " + ccValue());
+      break;
+    case "era":
+      chooseEra();
       break;
     case "look":
       setLook(nextLook(lookId(), 1).id);
@@ -5911,6 +5936,7 @@ function tick() {
 
 // ---------- lineup ----------
 function applyLineup(lineup, source) {
+  lineup = withSpecials(lineup);
   app.lineup = lineup;
   app.country = tvCountry();
   app.badSet = null;

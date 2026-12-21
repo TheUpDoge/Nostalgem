@@ -2,7 +2,7 @@
 
 [2.0 development preview and Windows build notes](PREVIEW.md)
 
-Retro cable TV. 65 channels that run 24/7, with Westerns at the top of the dial, plus serials, noir,
+Retro cable TV. 72 channels that run 24/7, with Westerns at the top of the dial, plus serials, noir,
 creature features, cartoons, sitcoms, game shows, newsreels, Apollo films, *The Computer Chronicles* and
 old-time radio streamed from the [Internet Archive](https://archive.org)'s public collections, and a block
 of official YouTube channels from CH 50 up. Free and non-commercial: see the [Disclaimer](#disclaimer).
@@ -25,6 +25,8 @@ code, branding or look.
 | 4 | 🔥 **Campfire Radio** | *Gunsmoke*, *The Six Shooter*, *Fort Laramie*, *Frontier Gentleman* |
 | 5 | 💥 Cliffhangers | Saturday-matinee serials, a chapter at a time |
 | 6 | 🕵️ Midnight Noir | Film noir |
+| 6-2 | Case Files | Sherlock Holmes and Dragnet |
+| 6-3 | Marquee Matinee | Adventure films and mysteries, including Jungle Book (1942) and Captain Kidd |
 | 7 | 🦇 Creature Feature | B-movie monsters and saucer men |
 | 8 | 📺 Saturday Morning | Popeye, Betty Boop, Superman, Flip the Frog |
 | 9 | 🎞️ Silent Era | Chaplin, Keaton and the first movie stars |
@@ -35,6 +37,9 @@ code, branding or look.
 | 14 | 💰 Commercial Break | Nothing but vintage ads |
 | 15 | 🧪 Ephemera | Classroom, industrial and duck-and-cover films |
 | 15-2 | 🗺️ **Wanderlust** | Vintage travelogues from around the world |
+| 15-3 | Shop Class | Welding, steel mills, Chevrolet newsreels and computing |
+| 15-4 | Gulf Wire | Texas and Louisiana, oilfields, hurricanes and home movies |
+| 15-5 | Open Water | Fishing, diving, ships and undersea cables |
 | 16 | 🗞️ Newsreel | Universal newsreels, 1929–1967 |
 | 17 | 🚀 Mission Control | Mercury, Gemini, Apollo, Skylab, the Shuttle |
 | 17-2 | ✈️ **The Wild Blue** | Vintage aviation, barnstormers to jets |
@@ -42,6 +47,8 @@ code, branding or look.
 | 19 | 🌈 Pixel Dreams | Open-source animated shorts in HD |
 | 20 | 🔎 Mystery Radio | *Yours Truly, Johnny Dollar*, *Dragnet* and more |
 | 20-2 | 🎃 **The Witching Hour** | *Inner Sanctum* and more things that go bump |
+| 20-3 | The Raven | Poe stories and verse read by LibriVox volunteers |
+| 20-4 | Carpathia | Dracula in chapter order, read by LibriVox volunteers |
 | 21 | 👽 Radio From Space | *X Minus One*, *Dimension X* |
 | 22 | 📻 Comedy Radio | Jack Benny, *Our Miss Brooks*, Gildersleeve |
 | 23 | 💬 Subtítulos | Classic films with Spanish subtitles. ¡A practicar! |
@@ -52,7 +59,7 @@ code, branding or look.
 | 28 | 🎷 Jukebox | Soundies, the 1940s music videos |
 | 29 | 💾 Netlabel Radio | Free, Creative Commons synthwave, chiptune and vaporwave |
 
-The Archive channels hold about 4,000 programs and 1,740 hours. From **Menu ▶ Add a channel** you can add more
+The Archive lineup includes 158 hand-picked additions with nearly 74 hours of programming. From **Menu ▶ Add a channel** you can add more
 with one button (*Bonanza*, *The Lone Ranger*, Duke Westerns, Hopalong Cassidy, Swashbucklers,
 *Gunsmoke* radio, Popeye, Chaplin & Keaton, Méliès, Jack Benny, *Dragnet*, *X Minus One*), or type
 any search and get a channel of it: *the shadow*, *kung fu*, *jazz*, *collection:prelinger*.
@@ -76,6 +83,8 @@ YouTube's player) and rebuilt daily:
 | 90-1, 90-2 | Joe Rogan Experience, Pod Squad | PowerfulJRE; Unsubscribe, Underwhelming, Conan O'Brien Needs a Friend |
 
 ## What it does
+
+- **Television eras.** Press E or open Menu ▸ Television eras. Choose the original set, a walnut console, brushed silver Hi-Fi, cable, satellite, Neon Nights or Sodium. Cabinet off keeps the themed guide and gives the picture all the space. The controls on the frame change channels or reopen the selector.
 
 - **Live, synchronized schedule.** Every TV agrees on what's on, with no server involved: the schedule
   is worked out from the clock. Programs have an 8-second station break between them with an "up next" card.
@@ -390,7 +399,7 @@ other TV still sees the shared clock.
 
 ### Add or change channels
 
-Channels are defined in [`web/data/channels.json`](web/data/channels.json). Each one is an
+The daily lineup is defined in [`web/data/channels.json`](web/data/channels.json). Each one is an
 Internet Archive [advanced search](https://archive.org/advancedsearch.php) plus a few limits:
 
 ```json
@@ -413,6 +422,8 @@ Internet Archive [advanced search](https://archive.org/advancedsearch.php) plus 
 - `exclude`: words that keep a title off this channel. The global `exclude`, `excludeDescription`
   and `excludeFiles` lists keep adult titles, ripped commercial releases and a few hateful
   cartoons and films off every channel.
+
+Seven curated subchannels live in [specials.js](web/js/specials.js). They merge into the lineup on each load and refresh, including the desktop and Android bundled copies. The regular lineup takes precedence on a number or slug conflict. Edit that module to update or withdraw one of its programs. The metadata uses the same Archive identifier, filename and duration fields as the daily lineup. The additional collections include [FedFlix](https://archive.org/details/FedFlix), [Prelinger Archives](https://archive.org/details/prelinger) and [LibriVox](https://archive.org/details/librivoxaudio).
 
 Then rebuild the lineup (Node 18+, needs internet):
 

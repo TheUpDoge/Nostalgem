@@ -1,0 +1,89 @@
+// Test the receiver controls and new dial positions with local media fixtures.
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { extname } from "node:path";
+
+const base = "http://127.0.0.1:8080/";
+const fixture = name => fileURLToPath(new URL("./fixtures/" + name, import.meta.url));
+const root = new URL("../web/", import.meta.url);
+const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".woff2": "font/woff2" };
+const browser = await chromium.launch({args: ["--autoplay-policy=no-user-gesture-required"]});
+try {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  await page.addInitScript(() => {
+    window.NostalGemRelayBrokers = [];
+    localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
+  });
+  await page.route(/^https?:/, async r => {
+    const url = r.request().url();
+    if (url.startsWith("https://archive.org/")) return r.fulfill({path:fixture("long.mp4"), contentType:"video/mp4"});
+    if (!url.startsWith(base)) return r.abort();
+    const path = new URL(url).pathname.slice(1) || "index.html";
+    try {
+      return await r.fulfill({body: await readFile(new URL(path,root)), contentType:types[extname(path)] || "application/octet-stream"});
+    } catch { return r.abort(); }
+  });
+  async function boot() {
+    await page.goto(base + "?ch=1");
+    await page.waitForFunction(() => window.NP && window.NP.state().app === "on");
+    await page.waitForSelector("#boot", {state:"hidden"});
+  }
+  async function select(label) {
+    await page.evaluate(label => {
+      const row = Array.from(document.querySelectorAll("#menu .m-item[data-i]")).find(el => el.querySelector(".l").textContent.trim().startsWith(label));
+      if (!row) throw Error("Missing " + label + " in " + document.querySelector("#menu").textContent);
+      row.click();
+    }, label);
+  }
+  await boot();
+  // No native clock or media provider is needed for testing cabinets and the dial.
+  await page.keyboard.press("e");
+  await page.waitForSelector(".menu.place-eras");
+  for (const id of ["walnut","silver","cable","orbit","neon","sodium"]) {
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    assert.equal(await page.getAttribute("#tv","data-era"),id);
+    const [screen,deck] = await Promise.all(["#screen",".cabinet"].map(s => page.locator(s).boundingBox()));
+    assert.ok(screen.width > 0 && screen.height > 0);
+    assert.ok(screen.x + screen.width <= deck.x + 1 || screen.y + screen.height <= deck.y + 1,id);
+  }
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  assert.ok(await page.isHidden(".cabinet"));
+  await page.keyboard.press("Escape");
+  await boot();
+  assert.equal(await page.getAttribute("#tv","data-era"),"sodium");
+  assert.ok(await page.isHidden(".cabinet"));
+  await page.keyboard.press("e");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await select("Cabinet");
+  await select("Watch TV");
+  await page.locator(".cabinet [data-set=chup]").click();
+  await page.waitForFunction(() => window.NP.state().channel === 2);
+  assert.equal(await page.textContent(".dial-number"),"02");
+  for (const [key,name] of [["062","Case Files"],["063","Marquee Matinee"],["153","Shop Class"],["154","Gulf Wire"],["155","Open Water"],["203","The Raven"],["204","Carpathia"]]) {
+    for (const n of key) await page.keyboard.press(n);
+    await page.waitForFunction(want => window.NP.state().name === want,name,{timeout:4500});
+    console.log("Tuned " + key + " " + name);
+  }
+  await page.keyboard.press("g");
+  await page.waitForSelector(".g-cell.focus");
+  assert.match(await page.textContent("#guide"),/Carpathia/);
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({width:390,height:844});
+  await page.keyboard.press("e");
+  await select("Watch TV");
+  assert.ok(await page.evaluate(() => Array.from(document.querySelectorAll(".cabinet button")).every(el=>el.getBoundingClientRect().right<=innerWidth)));
+  await page.setViewportSize({width:1280,height:720});
+  await page.keyboard.press("e");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.getAttribute("#tv","data-era"),"original");
+  assert.deepEqual(errors, []);
+  console.log("Receiver controls, reload, portrait layout and all seven new channels passed.");
+} finally { await browser.close(); }

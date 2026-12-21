@@ -24,6 +24,8 @@ jobs:
         run: npm test
       - name: Install a browser for the smoke test, and PeerJS's server for the phone link test
         run: npm install --no-save playwright@1.63.0 peer@1.0.2 && npx playwright install --with-deps chromium
+      - name: Television eras and seven new dial positions
+        run: node tests/eras.browser.mjs
       - name: Local TV and radio from selected media
         run: node tests/broadcast.browser.mjs
       - name: Browser smoke test (remote control, guide, menu, radio, outage, phone and TV sizes)

@@ -24,6 +24,7 @@ const BY_KEY = {
   l: "live", L: "live",
   p: "last", P: "last", LastNumberRedial: "last",
   m: "mute", M: "mute",
+  e: "era", E: "era",
   v: "look", V: "look",
   "?": "help", h: "help", H: "help",
 };
