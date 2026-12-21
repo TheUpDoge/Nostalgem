@@ -1,0 +1,31 @@
+name: NostalGem desktop preview
+on:
+  push:
+    branches: [nostalgem-2.0]
+    paths: ["src-tauri/**", "web/**", ".github/workflows/desktop-preview.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: rustup default stable
+      - run: npx --yes @tauri-apps/cli@2 build --bundles nsis
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NostalGem-Windows-preview
+          path: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/Cargo.lock
+          if-no-files-found: error
+          retention-days: 7

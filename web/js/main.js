@@ -46,7 +46,12 @@ import { parseSent, archivePlan, whyNot, QUEUE_MAX } from "./sendto.js";
 import { playlistIds } from "./youtube.js";
 import { escapeHtml as esc, slugify, fmtClock, fmtDuration, hash32, chLabel, chKey, chOrder, numberText } from "./util.js";
 
-const VERSION = "1.19.0";
+import { createTonight } from "./tonight.js";
+import { desktopControls } from "./desktop.js";
+
+const VERSION = "1.20.0";
+const desktop = desktopControls(window.__TAURI__, V.toast);
+const BUNDLED_DESKTOP = desktop.length > 0;
 const NAME = "NostalGem";
 const params = new URLSearchParams(window.location.search);
 const ANDROID = params.get("tv") === "android";
@@ -55,7 +60,7 @@ const ON_TV = ANDROID || /SMART-TV|SmartTV|Web0S|WebOS|Tizen|NetCast|BRAVIA|HbbT
 // The TV app opens the published site, and falls back to its own copy when it can't reach it. That
 // copy's lineup is as old as the app, while the published one is rebuilt daily, so the copy asks for it.
 const ON_PAGES = window.location.href.indexOf(PAGES_BASE) === 0;
-const LIVE_LINEUP = ANDROID && !ON_PAGES ? PAGES_BASE + "data/lineup.json" : "";
+const LIVE_LINEUP = (ANDROID || BUNDLED_DESKTOP) && !ON_PAGES ? PAGES_BASE + "data/lineup.json" : "";
 const LINEUP_RECHECK = 3 * 3600 * 1000; // coming back to the app after this long: look for a newer lineup
 
 const DEFAULTS = { shape: "wide", crt: "light", fit: "contain", cc: "off", staticFx: "sound", bug: true, clock24: false, surf: "all", phone: false, region: "auto", look: "off", mix: "off", ambience: "off", lookQuality: "auto", liteLooks: {}, readMode: "auto", readPaper: "day", packIndex: "" };
@@ -309,6 +314,12 @@ const guide = new Guide($("guide"), {
   },
 });
 const menu = new Menu($("menu"), updateBug);
+const tonight = createTonight({
+  channels: visibleChannels, timeline: timelineFor, time: airingText,
+  push: function (page) { menu.push(page); },
+  pop: function () { menu.pop(); },
+  tune: tuneTo, play: watchFromStart, toast: V.toast,
+});
 const dialog = new Dialog($("dialog"));
 // The Reading Room's reader (see the Reading Room below).
 const reader = new Reader($("reader"), {
@@ -3373,7 +3384,13 @@ function rootPage() {
           return "close";
         },
       });
+      desktop.forEach(function (item) { list.push(item); });
       list.push({ head: true, label: "Channels" });
+      list.push({
+        label: "Tonight",
+        value: "Shows & reminders",
+        ok: function () { menu.push(tonight.home()); },
+      });
       list.push({
         label: "🔢 Number pad",
         ok: function () {
@@ -5686,7 +5703,7 @@ function resume() {
 // Back in the app after a while: if the website has a newer lineup, switch to it now, while the viewer
 // is just settling in. A late answer is kept for the next start instead of interrupting a program.
 function refreshLineup() {
-  if (!ANDROID || !app.lineup || Date.now() - app.lineupCheckedAt < LINEUP_RECHECK) return;
+  if ((!ANDROID && !BUNDLED_DESKTOP) || !app.lineup || Date.now() - app.lineupCheckedAt < LINEUP_RECHECK) return;
   app.lineupCheckedAt = Date.now();
   const asked = Date.now();
   loadLineup({ bundled: "data/lineup.json", live: LIVE_LINEUP })
@@ -5805,6 +5822,7 @@ function tick() {
   ambience.setActive(app.state === "on" && !app.suspended && !player.muted);
   watchFrames();
   clubTick(now);
+  if (app.state === "on" && !app.suspended) tonight.tick(now);
   sentTick();
   syncTouch();
   if (app.pairOpen && app.ticks % 4 === 0) pairStatus(); // relay servers coming and going
@@ -6112,7 +6130,7 @@ async function boot() {
   setInterval(tick, 500);
   if (s.phone) link.start();
 
-  if ("serviceWorker" in navigator && window.location.protocol === "https:" && !ANDROID) {
+  if ("serviceWorker" in navigator && window.location.protocol === "https:" && !ANDROID && !BUNDLED_DESKTOP) {
     navigator.serviceWorker.register("sw.js").catch(function () {
       /* works without it */
     });

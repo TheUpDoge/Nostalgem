@@ -69,7 +69,7 @@ export class Menu {
     if (!this.isOpen) return;
     this.isOpen = false;
     this.root.hidden = true;
-    this.root.classList.remove("menu-wide", "place-club", "place-room");
+    this.root.classList.remove("menu-wide", "place-club", "place-room", "place-tonight");
     this.root.innerHTML = "";
     this.el = null;
     this.stack = [];
@@ -189,6 +189,7 @@ export class Menu {
     const banner = resolve(t.page.banner) || "";
     this.root.classList.toggle("menu-wide", !!t.page.wide);
     this.root.classList.toggle("place-club", t.page.place === "club");
+    this.root.classList.toggle("place-tonight", t.page.place === "tonight");
     this.root.classList.toggle("place-room", t.page.place === "room");
     if (el.title.textContent !== title) el.title.textContent = title;
     if (el.sub.textContent !== sub) el.sub.textContent = sub;

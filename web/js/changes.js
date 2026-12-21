@@ -4,6 +4,14 @@
 
 export const CHANGES = [
   {
+    v: "1.20.0",
+    title: "Tonight on NostalGem",
+    items: [
+      "Menu ▸ Tonight shows what’s playing, what starts in the next hour and an evening pick per channel. Join live or start a recorded show from the top.",
+      "Choose an upcoming show to set a reminder. It appears on this set while it’s on, without changing the channel.",
+    ],
+  },
+  {
     v: "1.19.0",
     title: "Fast-forward, box sets, and packs from the web",
     items: [

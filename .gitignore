@@ -1,3 +1,6 @@
 node_modules/
 tests/shots/
 .DS_Store
+
+src-tauri/target/
+src-tauri/gen/

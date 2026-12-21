@@ -1,0 +1,11 @@
+{
+  "identifier": "tv-window",
+  "description": "The bundled TV interface can pin or expand its own window.",
+  "windows": ["main"],
+  "permissions": [
+    "core:window:allow-is-always-on-top",
+    "core:window:allow-set-always-on-top",
+    "core:window:allow-is-fullscreen",
+    "core:window:allow-set-fullscreen"
+  ]
+}
