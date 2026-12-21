@@ -3338,6 +3338,7 @@ function cycler(label, key, options, after) {
 
 function rootPage() {
   return {
+    stableLabels: true,
     title: function () {
       const ch = current();
       return "CH " + chLabel(ch) + " · " + ch.name;

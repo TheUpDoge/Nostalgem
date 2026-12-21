@@ -18,10 +18,14 @@ try {
     window.NostalGemRelayBrokers = [];
     localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
   });
+  const lineup = JSON.parse(await readFile(new URL("data/lineup.json",root),"utf8"));
+  lineup.channels.find(ch=>ch.slug==="high-noon").offset = 0;
+  await page.clock.setFixedTime(new Date(Date.parse(lineup.epoch)+3000));
   await page.route(/^https?:/, async r => {
     const url = r.request().url();
     if (url.startsWith("https://archive.org/")) return r.fulfill({path:fixture("long.mp4"), contentType:"video/mp4"});
     if (!url.startsWith(base)) return r.abort();
+    if (url === base+"data/lineup.json") return r.fulfill({json:lineup});
     const path = new URL(url).pathname.slice(1) || "index.html";
     try {
       return await r.fulfill({body: await readFile(new URL(path,root)), contentType:types[extname(path)] || "application/octet-stream"});
@@ -40,7 +44,20 @@ try {
     }, label);
   }
   await boot();
-  // No native clock or media provider is needed for testing cabinets and the dial.
+  await page.waitForFunction(()=>window.NP.state().mode==="playing");
+  await page.keyboard.press("o");
+  const focus = await page.evaluate(() => {
+    const label = () => document.querySelector(".m-item.focus .l").textContent;
+    for (let i=0; i<45 && !label().includes("Filter quality"); i++) window.NP.remote("down");
+    const before = label();
+    document.getElementById("screen").dispatchEvent(new Event("ended"));
+    window.NP.remote("right");
+    return [before,label(),window.NP.state().mode,window.NP.state().look.quality];
+  });
+  assert.match(focus[0],/Filter quality/);
+  assert.deepEqual(focus.slice(1),[focus[0],"gap","full"]);
+  await page.keyboard.press("Escape");
+  console.log("Filter quality retained focus when playback controls disappeared.");
   await page.keyboard.press("e");
   await page.waitForSelector(".menu.place-eras");
   for (const id of ["walnut","silver","cable","orbit","neon","sodium"]) {

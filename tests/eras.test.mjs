@@ -53,3 +53,18 @@ test("every special has unique films or episodes, a dial key, running times and 
   assert.equal(book.items.length,27);
   book.items.forEach((p,i)=>assert.equal(Number(p.f.split("_")[1]),i+1));
 });
+
+import {reconcileFocus} from "../web/js/ui/menu.js";
+
+test("a station break keeps the same menu control under the remote", () => {
+  const entry = label => ({label});
+  const watching = ["Pause","Restart","Television eras","Filter quality","Ambience"].map(entry);
+  const gap = watching.slice(2);
+  const t = {page:{stableLabels:true},focus:3,rows:watching};
+  assert.equal(reconcileFocus(t,gap),true);
+  assert.equal(gap[t.focus].label,"Filter quality");
+  assert.equal(reconcileFocus(t,watching),true);
+  assert.equal(watching[t.focus].label,"Filter quality");
+  t.focus = 0;
+  assert.equal(reconcileFocus(t,gap),false);
+});

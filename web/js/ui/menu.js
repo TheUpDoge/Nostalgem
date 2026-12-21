@@ -10,6 +10,23 @@ function resolve(v) {
   return typeof v === "function" ? v() : v;
 }
 
+// Playback can enter a break between a menu redraw and the next remote press.
+// Reconcile by label only on pages with unique, stable labels. Never activate
+// an unrelated control if the selected row itself has just disappeared.
+export function reconcileFocus(t, list) {
+  if (!t.page.stableLabels) return true;
+  const previous = t.rows && t.rows[t.focus];
+  t.rows = list;
+  if (!previous || previous.head) return true;
+  const index = list.findIndex(function (item) { return !item.head && item.label === previous.label; });
+  if (index >= 0) {
+    t.focus = index;
+    return true;
+  }
+  t.focus = list.findIndex(function (item) { return !item.head; });
+  return false;
+}
+
 export class Menu {
   constructor(root, onClose) {
     this.root = root;
@@ -86,6 +103,10 @@ export class Menu {
     const t = this.top();
     if (!t) return false;
     const list = this.items();
+    if (!reconcileFocus(t, list)) {
+      this.render();
+      return true;
+    }
     const item = list[t.focus];
     let result;
     switch (a.type) {
@@ -123,11 +144,7 @@ export class Menu {
       this.close();
       return true;
     }
-    if (this.isOpen) {
-      const len = this.items().length;
-      if (t.focus >= len) t.focus = this.nextFocusable(len, -1);
-      this.render();
-    }
+    if (this.isOpen) this.render();
     return true;
   }
 
@@ -138,6 +155,7 @@ export class Menu {
     const t = this.top();
     if (!t) return;
     const list = this.items();
+    reconcileFocus(t, list);
     // A reminder may expire while its list is open.
     if (t.focus >= list.length) t.focus = this.nextFocusable(list.length, -1);
     let html = "";
