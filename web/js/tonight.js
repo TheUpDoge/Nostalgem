@@ -147,5 +147,9 @@ export function createTonight(d) {
       ];
     });
   }
-  return { home: home, tick: tick, guideOptions: guideOptions };
+  function removeStation(slug) {
+    saved = saved.filter(function (t) { return t.slug !== slug; });
+    persist();
+  }
+  return { home: home, tick: tick, guideOptions: guideOptions, removeStation: removeStation };
 }

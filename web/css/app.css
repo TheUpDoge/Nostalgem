@@ -5643,3 +5643,27 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.menu.place-home {
+  background: linear-gradient(165deg, #123647, #0b1d31 42%, #0c1024);
+  border-left: .18rem solid #83e7fb;
+}
+.place-home .m-title {
+  color: #a0ecff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+.place-home .m-sub {
+  padding-bottom: .65rem;
+  border-bottom: .12rem solid #ff994e;
+}
+.place-home .m-item.head { color: #ffb075; }
+.place-home .m-item:not(.focus):nth-child(odd) { background: rgba(95,191,230,.065); }
+.place-home .m-item.focus {
+  box-shadow: inset .25rem 0 #ff9c55;
+  background: #21546b;
+  color: white;
+}
+.place-home .m-item .v { color: #adeeff; }

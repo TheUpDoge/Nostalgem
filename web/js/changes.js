@@ -4,6 +4,14 @@
 
 export const CHANGES = [
   {
+    v: "1.21.0",
+    title: "Home Broadcast",
+    items: [
+      "Menu ▸ Home Broadcast turns your files into a TV or radio channel on CH 300–399. Pick filename order or shuffle. Your station keeps playing on the clock while you surf.",
+      "On Windows desktop the library remembers your folders. Rescan to update a station. In a supported browser, stations last until you reload or close the tab.",
+    ],
+  },
+  {
     v: "1.20.0",
     title: "Tonight on NostalGem",
     items: [

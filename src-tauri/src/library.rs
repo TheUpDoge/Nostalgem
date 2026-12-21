@@ -22,6 +22,8 @@ pub struct Station {
     audio: bool,
     name: String,
     number: u16,
+    #[serde(default)]
+    epoch: u64,
     tracks: Vec<Track>,
 }
 
@@ -114,7 +116,7 @@ pub async fn scan(app: AppHandle, pending: State<'_, Pending>, id: Option<String
             Station {
                 id: token(&db)?, name: root.file_name().unwrap_or_default().to_string_lossy().into_owned(),
                 root: root.to_str().ok_or("Unsupported folder name")?.into(),
-                number: 0, audio, tracks: vec![],
+                number: 0, epoch: 0, audio, tracks: vec![],
             }
         };
         station.tracks = discover(Path::new(&station.root), station.audio)?;
@@ -137,7 +139,7 @@ fn select(station: &Station, picks: Vec<Pick>) -> Result<Vec<Track>> {
 
 #[tauri::command]
 pub fn commit_station(app: AppHandle, pending: State<'_, Pending>, ticket: String, name: String,
-                      number: u16, picks: Vec<Pick>) -> Result<()> {
+                      number: u16, epoch: u64, picks: Vec<Pick>) -> Result<()> {
     if !(300..400).contains(&number) || name.trim().is_empty() || name.chars().count() > 48 {
         return Err("Check the station name or number".into());
     }
@@ -146,6 +148,7 @@ pub fn commit_station(app: AppHandle, pending: State<'_, Pending>, ticket: Strin
     let mut station = source.clone();
     station.tracks = select(source, picks)?;
     station.number = number;
+    station.epoch = epoch;
     station.name = name;
     let json = serde_json::to_string(&station).map_err(|e| e.to_string())?;
     db(&app)?.execute("INSERT OR REPLACE INTO station VALUES (?1,?2)", params![station.id, json])
@@ -179,6 +182,30 @@ pub fn forget_station(app: AppHandle, id: String) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn playlists_only_select_scanned_files_and_preserve_order() {
+        let src = Station {
+            id: "demo".into(), name: "Demo".into(), audio: false, epoch: 1234,
+            number: 300, root: "media".into(),
+            tracks: ["a.mp4", "b.mp4"].iter().map(|p| Track {
+                path: p.to_string(), duration: 0.0
+            }).collect(),
+        };
+        assert!(select(&src, vec![Pick { index: 2, duration: 12.0 }]).is_err());
+        assert!(select(&src, vec![Pick { index: 1, duration: f64::NAN }]).is_err());
+        let mut saved = src.clone();
+        saved.tracks = select(&src, vec![Pick { index: 1, duration: 12.5 },
+                                          Pick { index: 0, duration: 60.0 }]).unwrap();
+        let db = Connection::open_in_memory().unwrap();
+        db.execute_batch("CREATE TABLE station (id TEXT PRIMARY KEY, manifest TEXT NOT NULL)").unwrap();
+        db.execute("INSERT INTO station VALUES (?1,?2)", params![saved.id,serde_json::to_string(&saved).unwrap()]).unwrap();
+        let data: String = db.query_row("SELECT manifest FROM station", [], |row| row.get(0)).unwrap();
+        let restored: Station = serde_json::from_str(&data).unwrap();
+        assert_eq!(restored.tracks[0].path, "b.mp4");
+        assert_eq!(restored.tracks[0].duration, 12.5);
+        assert_eq!(restored.epoch, 1234);
+    }
+
     #[test]
     fn discovery_is_recursive_and_separates_radio() {
         let dir = std::env::temp_dir().join(format!("ng-test-{}", std::process::id()));

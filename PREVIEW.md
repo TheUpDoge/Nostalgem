@@ -1,6 +1,15 @@
 # NostalGem 2.0 development preview
 
-The first milestone uses web version 1.20.0 and the same bundled frontend on Windows. The live site and APK keep their existing delivery paths.
+Version 1.21.0 uses the same frontend for the website and the Windows app. The live site and APK keep their existing delivery paths.
+
+## Home Broadcast
+
+1. Open **Menu → Home Broadcast**. Choose TV or radio. In the desktop app choose a folder, including subfolders. In a supported browser choose files or a folder.
+2. Scan up to 500 matching files. For TV try MP4, M4V, WebM or MOV. For radio try MP3, WAV, M4A, AAC, Ogg, Opus or FLAC. Codec support depends on the player. The scanner skips unreadable metadata and clips shorter than one second.
+3. Name the station and select **In order** for numeric filename order or **Shuffle** for a repeatable mix. The first program starts immediately. CH 300–399 share the guide, favorites, Find and Tonight. Station breaks follow each program.
+4. Reopen **Home Broadcast** and pick a station to tune live, play a single title from the beginning or remove it. On Windows, **Rescan folder** picks up changes, lets you rename and reorder, then restarts the station clock. Reconnect a missing drive before rescanning.
+
+The desktop app catalogs file paths, order, running times and start times in its local SQLite database. It reads the original files in place. Removing a station deletes its catalog entry and leaves media untouched. Restart the app to clear session file grants. Browser stations use temporary object URLs and disappear on reload. Favorites, reminders and diagnostic history use ordinary local settings. Paired phones can see station and program titles. Local media is never uploaded or served to other devices.
 
 ## Find a show
 
@@ -23,9 +32,9 @@ npx --yes @tauri-apps/cli@2 build --bundles nsis
 
 The desktop preview workflow builds an unsigned test installer under `src-tauri/target/release/bundle/nsis/`. It uploads a short-lived artifact and the resolved Cargo lockfile. It does not publish a release. Pin the tested dependency versions and commit the validated lockfile before distribution.
 
-The window can toggle always-on-top and fullscreen from the menu. It bundles the local interface and checks the published lineup like the Android fallback copy. Programs still need the network. The remote web player gets no native filesystem or shell permissions.
+The window can toggle always-on-top and fullscreen from the menu. It bundles the local interface and checks the published lineup like the Android fallback copy. Programs still need the network. Folder selection happens in a native picker. The renderer has no general filesystem or shell commands.
 
-Before release, verify Archive playback, YouTube embed identification, phone pairing, pack import, both window toggles and offline startup on a real Windows machine. The web tests use simulated players. Personal media folders, era themes and automatic updates are future work.
+Before release, verify Archive playback, YouTube embed identification, phone pairing, pack import, both window toggles and offline startup on a real Windows machine. The web tests use simulated players. Verify a local folder with a mix of playable and broken files, restart offline, test seeking and rescan, then remove the station and confirm the originals are intact. Era themes and automatic updates are future work.
 
 ## Android signing
 

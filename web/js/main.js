@@ -46,10 +46,11 @@ import { parseSent, archivePlan, whyNot, QUEUE_MAX } from "./sendto.js";
 import { playlistIds } from "./youtube.js";
 import { escapeHtml as esc, slugify, fmtClock, fmtDuration, hash32, chLabel, chKey, chOrder, numberText } from "./util.js";
 
+import { homeBroadcast } from "./broadcast.js";
 import { createTonight } from "./tonight.js";
 import { desktopControls } from "./desktop.js";
 
-const VERSION = "1.20.0";
+const VERSION = "1.21.0";
 const desktop = desktopControls(window.__TAURI__, V.toast);
 const BUNDLED_DESKTOP = desktop.length > 0;
 const NAME = "NostalGem";
@@ -327,6 +328,42 @@ const tonight = createTonight({
   tune: tuneTo, play: watchFromStart, toast: V.toast,
 });
 const dialog = new Dialog($("dialog"));
+const home = homeBroadcast({
+  core: BUNDLED_DESKTOP ? window.__TAURI__.core : null,
+  menu: menu, dialog: dialog, toast: V.toast, tune: tuneTo, play: watchFromStart,
+  all: function () { return app.channels; },
+  replace: replaceLocal,
+});
+
+function replaceLocal(old, next) {
+  const cur = current();
+  const last = app.channels[app.last];
+  clearTimeout(app.surfTimer);
+  app.pendingIdx = -1;
+  if (old) {
+    app.channels = app.channels.filter(function (ch) { return ch !== old; });
+    delete app.timelines[old.slug];
+    if (!next) {
+      tonight.removeStation(old.slug);
+      app.favs.delete(old.slug);
+      app.hidden.delete(old.slug);
+    }
+    old.items.forEach(function (it) { delete app.bad[programKey(it)]; });
+    save("bad", app.bad);
+    app.badSet = null;
+  }
+  if (next) {
+    app.channels.push(next);
+    app.hidden.delete(next.slug);
+  }
+  app.channels.sort(chOrder);
+  if (!visibleChannels().length) app.hidden.delete(app.channels[0].slug);
+  app.idx = app.channels.indexOf(cur);
+  app.last = app.channels.indexOf(last);
+  if (next || app.idx < 0) tuneTo(next || visibleChannels()[0]);
+  saveLists();
+}
+
 // The Reading Room's reader (see the Reading Room below).
 const reader = new Reader($("reader"), {
   pages: loadPages,
@@ -443,7 +480,7 @@ function toggleRegion() {
 function timelineFor(ch) {
   let tl = app.timelines[ch.slug];
   if (!tl) {
-    tl = makeTimeline(ch, { gap: app.lineup.gap, epoch: Date.parse(app.lineup.epoch), skip: badSet() });
+    tl = makeTimeline(ch, { gap: app.lineup.gap, epoch: (ch.local && ch.epoch) || Date.parse(app.lineup.epoch), skip: badSet() });
     app.timelines[ch.slug] = tl;
   }
   return tl;
@@ -3442,6 +3479,11 @@ function rootPage() {
           menu.push(channelsPage());
         },
       });
+      if (!ON_TV || BUNDLED_DESKTOP || appCan("files")) list.push({
+        label: "Home Broadcast", sub: true,
+        value: BUNDLED_DESKTOP ? "Local library" : "Local files",
+        ok: function () { menu.push(home.page()); },
+      });
       list.push({
         label: "Add a channel",
         sub: true,
@@ -5752,7 +5794,7 @@ window.NP = {
     })[0];
     return ch
       ? (ch.items || []).map(function (it) {
-          return { t: it.t, u: it.u || "", id: it.id };
+          return { t: it.t, u: it.local ? "" : it.u || "", id: it.id };
         })
       : null;
   },
@@ -5775,7 +5817,7 @@ window.NP = {
       label: ch ? chLabel(ch) : "",
       name: ch ? ch.name : "",
       program: it ? it.t : "",
-      link: it && it.u ? it.u : "",
+      link: it && !it.local && it.u ? it.u : "",
       slotEnd: player.slot ? player.slot.slotEndMs : 0,
       channels: app.channels.length,
       overlay: dialog.isOpen ? "dialog" : menu.isOpen ? "menu" : guide.isOpen ? "guide" : "",
@@ -5891,7 +5933,7 @@ function applyLineup(lineup, source) {
   customs.forEach(function (c) {
     Object.assign(app.about, c.about || {});
   });
-  app.channels = lineup.channels.concat(
+  app.channels = lineup.channels.concat(home.channels(),
     customs.map(function (c) {
       return Object.assign({}, c, { custom: true });
     })
@@ -6076,6 +6118,7 @@ async function boot() {
       if (waitEl) waitEl.textContent = "";
     }
   }
+  await home.restore();
   applyLineup(got.lineup, got.source);
   // The tuner no longer waits for the start-up card, so a station break can be on screen before these two
   // files are in: when one arrives, a break card that's up is drawn again with it.
