@@ -298,6 +298,11 @@ const guide = new Guide($("guide"), {
   clock24: function () {
     return s.clock24;
   },
+  onOptions: function (ch, programs) {
+    guide.close();
+    tonight.guideOptions(ch, programs);
+    updateBug();
+  },
   onTune: function (ch, prog) {
     guide.close();
     const now = Date.now();
@@ -316,6 +321,7 @@ const guide = new Guide($("guide"), {
 const menu = new Menu($("menu"), updateBug);
 const tonight = createTonight({
   channels: visibleChannels, timeline: timelineFor, time: airingText,
+  open: function (page) { menu.open(page); },
   push: function (page) { menu.push(page); },
   pop: function () { menu.pop(); },
   tune: tuneTo, play: watchFromStart, toast: V.toast,
@@ -3387,7 +3393,7 @@ function rootPage() {
       desktop.forEach(function (item) { list.push(item); });
       list.push({ head: true, label: "Channels" });
       list.push({
-        label: "Tonight",
+        label: "Tonight", sub: true,
         value: "Shows & reminders",
         ok: function () { menu.push(tonight.home()); },
       });

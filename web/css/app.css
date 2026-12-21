@@ -3150,6 +3150,7 @@ body {
   line-height: 1;
 }
 .g-detail {
+  cursor: pointer;
   display: flex;
   gap: 1.4rem;
   padding: 1rem 0;

@@ -17,7 +17,7 @@ export function bill(channels, timeline, now, mode) {
   channels.forEach(function (ch) {
     const tl = timeline(ch);
     if (!tl || !tl.items.length) return;
-    const programs = programsBetween(tl, range[0], range[1], 400);
+    const programs = programsBetween(tl, range[0], range[1], mode === "now" ? 1 : 400);
     // One pick per station. Prefer the longest program starting in the evening window.
     let pick = null;
     programs.forEach(function (p) {
@@ -70,10 +70,10 @@ export function createTonight(d) {
   function page(title, sub, items) {
     return { title: title, sub: sub, items: items, wide: true, place: "tonight" };
   }
-  function details(t) {
+  function details(t, open) {
     const r = resolveTicket(t, d.channels(), d.timeline);
     const caption = r ? "CH " + chLabel(r.ch) + " · " + r.ch.name + " · " + d.time(r.p) : "Schedule changed";
-    d.push(page(t.title, caption, function () {
+    (open || d.push)(page(t.title, caption, function () {
       const items = [];
       const marked = saved.some(function (s) { return same(s, t); });
       if (r && r.p.startMs <= Date.now() && Date.now() < r.p.endMs)
@@ -98,19 +98,38 @@ export function createTonight(d) {
       return items;
     }));
   }
+  function guideOptions(ch, programs) {
+    const remaining = programs.filter(function (p) { return p.endMs > Date.now(); });
+    if (remaining.length <= 1) {
+      details(ticket(ch, remaining[0] || programs[programs.length - 1]), d.open);
+      return;
+    }
+    d.open(page("CH " + chLabel(ch) + " · " + ch.name, "Shorts  /  Select a program", function () {
+      return remaining.map(function (p) {
+        return { label: p.item.t, sub: true, value: p.startMs <= Date.now() ? "On now" : d.time(p),
+          ok: function () { details(ticket(ch, p)); } };
+      });
+    }));
+  }
   function listing(mode, title) {
-    const now = Date.now();
-    const rows = mode === "saved" ? null : bill(d.channels(), d.timeline, now, mode);
+    let nextRefresh = 0;
+    let rows = null;
     d.push(page(title, "Select a title for playback and reminders", function () {
+      const now = Date.now();
+      if (mode !== "saved" && now >= nextRefresh) {
+        rows = bill(d.channels(), d.timeline, now, mode);
+        nextRefresh = now + 15000;
+      }
       const list = rows ? rows.map(function (r) {
         const t = ticket(r.ch, r.p);
         return {
+          sub: true,
           label: (saved.some(function (s) { return same(t, s); }) ? "★ " : "") + t.title,
           value: "CH " + chLabel(r.ch) + " · " + (mode === "now" ? r.ch.name : d.time(r.p)),
           ok: function () { details(t); },
         };
       }) : saved.map(function (t) {
-        return { label: t.title, value: d.time({ startMs: t.at }), ok: function () { details(t); } };
+        return { label: t.title, sub: true, value: d.time({ startMs: t.at }), ok: function () { details(t); } };
       });
       return list.length ? list : [{ label: mode === "saved" ? "No reminders yet" : "No shows in this time slot", value: "Back", ok: d.pop }];
     }));
@@ -118,7 +137,7 @@ export function createTonight(d) {
   function home() {
     return page("Tonight", "Your local schedule  /  Reminders appear while the set is on", function () {
       function row(mode, title, value) {
-        return { label: title, value: value, ok: function () { listing(mode, title); } };
+        return { label: title, sub: true, value: value, ok: function () { listing(mode, title); } };
       }
       return [
         row("now", "On now", "Join or restart"),
@@ -128,5 +147,5 @@ export function createTonight(d) {
       ];
     });
   }
-  return { home: home, tick: tick };
+  return { home: home, tick: tick, guideOptions: guideOptions };
 }

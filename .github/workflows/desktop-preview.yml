@@ -1,7 +1,9 @@
 name: NostalGem desktop preview
 on:
   push:
-    branches: [nostalgem-2.0]
+    branches: [main]
+    paths: ["src-tauri/**", "web/**", ".github/workflows/desktop-preview.yml"]
+  pull_request:
     paths: ["src-tauri/**", "web/**", ".github/workflows/desktop-preview.yml"]
   workflow_dispatch:
 permissions:

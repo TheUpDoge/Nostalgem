@@ -1,5 +1,7 @@
 # NostalGem
 
+[2.0 development preview and Windows build notes](PREVIEW.md)
+
 Retro cable TV. 65 channels that run 24/7, with Westerns at the top of the dial, plus serials, noir,
 creature features, cartoons, sitcoms, game shows, newsreels, Apollo films, *The Computer Chronicles* and
 old-time radio streamed from the [Internet Archive](https://archive.org)'s public collections, and a block

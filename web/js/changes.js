@@ -8,6 +8,7 @@ export const CHANGES = [
     title: "Tonight on NostalGem",
     items: [
       "Menu ▸ Tonight shows what’s playing, what starts in the next hour and an evening pick per channel. Join live or start a recorded show from the top.",
+      "Guide ▸ Info opens program options. Tap the detail panel to do the same. Groups of shorts open into individual titles.",
       "Choose an upcoming show to set a reminder. It appears on this set while it’s on, without changing the channel.",
     ],
   },

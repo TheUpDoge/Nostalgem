@@ -138,6 +138,8 @@ export class Menu {
     const t = this.top();
     if (!t) return;
     const list = this.items();
+    // A reminder may expire while its list is open.
+    if (t.focus >= list.length) t.focus = this.nextFocusable(list.length, -1);
     let html = "";
     list.forEach(function (it, i) {
       if (it.head) {
