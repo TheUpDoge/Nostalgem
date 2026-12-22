@@ -69,7 +69,7 @@ try {
   assert.equal(requests,0);
   await settings();
   failCatalog = true;
-  await prompt.getByText("Yes",{exact:true}).click();
+  await prompt.getByRole("button",{name:"Yes",exact:true}).click();
   await page.waitForFunction(()=>document.querySelector("#dialog .d-status").textContent.includes("unavailable"));
   assert.equal(await hasStation(),false);
   failCatalog = false;
@@ -85,11 +85,11 @@ try {
   for (const n of "167") await page.keyboard.press(n);
   await page.waitForFunction(()=>window.NP.state().channel===167);
   await settings();
-  await prompt.getByText("No",{exact:true}).click();
+  await prompt.getByRole("button",{name:"No",exact:true}).click();
   assert.equal(await hasStation(),false);
   assert.equal(await page.evaluate(()=>window.NP.state().channel),1);
   await settings();
-  await prompt.getByText("Yes",{exact:true}).click();
+  await prompt.getByRole("button",{name:"Yes",exact:true}).click();
   await page.waitForFunction(()=>!!window.NP.programs(167));
   console.log("Catalog consent, decline, retry, reload and revocation passed.");
   await boot();
