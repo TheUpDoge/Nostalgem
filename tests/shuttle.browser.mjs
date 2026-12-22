@@ -71,6 +71,7 @@ async function open(startAt) {
   await ctx.addInitScript({ path: join(fixtures, "fake-peer.js") });
   await ctx.addInitScript((code) => {
     window.NostalGemRelayBrokers = [];
+    localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
     localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
     localStorage.setItem("nostalgem:settings", JSON.stringify({ phone: true }));
     localStorage.setItem("nostalgem:phoneCode", JSON.stringify(code));

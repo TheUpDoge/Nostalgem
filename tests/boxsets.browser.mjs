@@ -60,6 +60,7 @@ const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gestur
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
 await ctx.addInitScript(() => {
   window.NostalGemRelayBrokers = [];
+  localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
   localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
   // A member already (the sign-up is the smoke test's): only on the first load, so the box set survives a reload.
   if (!localStorage.getItem("nostalgem:library")) {

@@ -78,6 +78,7 @@ async function setup(ctx, code, extra) {
   await ctx.addInitScript(
     (a) => {
       window.NostalGemRelayBrokers = a.brokers || [];
+      localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
       localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
       localStorage.setItem("nostalgem:settings", JSON.stringify(Object.assign({ phone: true }, a.settings || {})));
       localStorage.setItem("nostalgem:phoneCode", JSON.stringify(a.code));

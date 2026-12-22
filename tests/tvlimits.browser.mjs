@@ -55,6 +55,7 @@ async function watch(tvApp, settings, userAgent) {
   const ctx = await browser.newContext({ viewport: tvApp || userAgent ? { width: 960, height: 540 } : { width: 1920, height: 1080 }, deviceScaleFactor: tvApp || userAgent ? 2 : 1, userAgent: userAgent || undefined });
   await ctx.addInitScript((st) => {
     window.NostalGemRelayBrokers = [];
+    localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
     localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
     localStorage.setItem("nostalgem:settings", JSON.stringify(st));
   }, settings);
@@ -117,6 +118,7 @@ check(r.tv && r.look.canvas === "640x360", `a TV's own browser (an LG webOS user
   const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } });
   await ctx.addInitScript(() => {
     window.NostalGemRelayBrokers = [];
+    localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
     localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
     localStorage.setItem("nostalgem:settings", JSON.stringify({ look: "pop-yellow" })); // puts the filters in the page
   });

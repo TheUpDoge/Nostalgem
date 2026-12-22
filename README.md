@@ -2,7 +2,7 @@
 
 [2.0 development preview and Windows build notes](PREVIEW.md)
 
-Retro cable TV. 197 scheduled channels that run 24/7, with Westerns at the top of the dial, plus serials, noir,
+Retro cable TV. 72 standard channels and 125 optional channels that run 24/7, with Westerns at the top of the dial, plus serials, noir,
 creature features, cartoons, sitcoms, game shows, newsreels, Apollo films, *The Computer Chronicles* and
 old-time radio streamed from the [Internet Archive](https://archive.org)'s public collections, and a block
 of official YouTube channels on CH 50–90. Free and non-commercial: see the [Disclaimer](#disclaimer).
@@ -453,7 +453,7 @@ pack ▸ Browse the pack list. The full format is in [PACKS.md](PACKS.md), with 
 example in [packs/example-pack.json](packs/example-pack.json) (a western-features channel
 built from the same Archive query as CH 1 High Noon).
 
-The [default pack index](packs/PACK-INDEX.md) lists 125 additional channels compiled from 94 packs. These are built in. Menu → Recent channels revisits up to eight stations from this session. During playback, Menu → Program source shows the Archive or YouTube page and a QR code for your phone.
+The [default pack index](packs/PACK-INDEX.md) lists 125 additional channels compiled from 94 packs. After the welcome or update screen, **No** keeps the standard lineup. **Yes** loads the extra schedule, which includes copyrighted works. Opting in grants no license. Change your selection anytime in **Menu → Expanded catalog**. Your choice stays on this device when storage is available. Personal imports remain available either way. The web player requests the extra schedule only after opt-in. Native installers bundle the schedule metadata. Menu → Recent channels revisits up to eight stations from this session. During playback, Menu → Program source shows the Archive or YouTube page and a QR code for your phone.
 
 Two optional packs also ship with the repo: [1980s Sci-Fi — Public Domain](packs/1980s-sci-fi-pd.json)
 (CH 30: 33 public-domain sci-fi features; CH 31: 45 Shuttle-era NASA and space-age films)

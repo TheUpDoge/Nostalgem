@@ -79,6 +79,7 @@ async function pairUp(code, withApp) {
     await ctx.addInitScript((o) => {
       window.NostalGemPeerOptions = o;
       window.NostalGemRelayBrokers = []; // this test is about the direct link
+      localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
       localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0")); // no What's new page in the way
     }, peerOpts);
     await ctx.addInitScript(cannotResolveHidden);

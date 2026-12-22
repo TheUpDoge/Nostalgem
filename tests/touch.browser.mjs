@@ -40,6 +40,7 @@ const H = 390;
 const ctx = await browser.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
 await ctx.addInitScript(() => {
   window.NostalGemRelayBrokers = [];
+  localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
   localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0")); // no What's new page in the way
 });
 await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
@@ -172,6 +173,9 @@ for (const [label, seen, re] of [
   await p2.keyboard.press("Enter");
   await p2.waitForTimeout(300);
   check((await p2.evaluate(() => JSON.parse(localStorage.getItem("nostalgem:seenVersion")))) === version, `…and after it's closed, it won't show again until the next version`);
+  check((await p2.textContent("#dialog")).includes("Enable the expanded catalog?"), "the catalog question follows the welcome or update");
+  await p2.locator('#dialog button[data-b="0"]').click();
+  check((await p2.evaluate(() => window.NP.programs(167))) === null, "declining keeps optional channels off the dial");
   await c2.close();
 }
 

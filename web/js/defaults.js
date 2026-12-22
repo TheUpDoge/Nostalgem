@@ -1,4 +1,4 @@
-import { DEFAULT_STATIONS } from "./default-stations.js";
+import { fetchJsonTimed } from "./lineup.js";
 import { chKey } from "./util.js";
 import { packNumberFor } from "./dial.js";
 
@@ -9,7 +9,28 @@ function oldSlug(c) {
   return previous[c.number] ? c.slug.replace(/-\d+$/, "-" + previous[c.number]) : c.slug;
 }
 const canonical = new Map();
-DEFAULT_STATIONS.forEach(function (c) { canonical.set(oldSlug(c), c.slug); });
+// Keep the optional schedule outside the base lineup and the offline shell.
+// An explicit Yes is the only path that requests it.
+let stations = [];
+export function expandedEnabled() {
+  return stations.length > 0;
+}
+
+export function setExpanded(rows) {
+  stations = rows;
+  canonical.clear();
+  stations.forEach(function (c) { canonical.set(oldSlug(c), c.slug); });
+}
+
+export async function fetchExpanded() {
+  const rows = await fetchJsonTimed("data/expanded.json", 8000);
+  if (!Array.isArray(rows) || !rows.length || !rows.every(c =>
+    c && typeof c.slug === "string" && Number.isInteger(c.number) &&
+    Array.isArray(c.items) && c.items.length && c.items.every(p => p && p.id && p.f && p.d > 0)
+  )) throw Error("Invalid expanded catalog");
+  return rows;
+}
+
 export function defaultSlug(slug) {
   return canonical.get(slug) || slug;
 }
@@ -22,10 +43,10 @@ export function defaultDial(builtins, customs) {
   const positions = new Map();
   const added = [];
   const local = new Set(customs.map(c=>defaultSlug(c.slug)));
-  for (const c of DEFAULT_STATIONS) {
+  for (const c of stations) {
     if (keys.has(chKey(c)) || slugs.has(c.slug)) continue;
     positions.set(c.slug, c.number);
-    if (!local.has(c.slug)) added.push(c);
+    if (!local.has(c.slug)) added.push(Object.assign({}, c, {expanded:true}));
   }
   const occupied = builtins.concat(added, [{number:219}]);
   const saved = customs.map(c=>Object.assign({}, c, {custom:true}));

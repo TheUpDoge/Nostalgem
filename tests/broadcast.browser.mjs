@@ -16,6 +16,7 @@ try {
   page.on("pageerror", e => errors.push(e.message));
   await page.addInitScript(() => {
     window.NostalGemRelayBrokers = [];
+    localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
     localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
   });
   await page.route(/^https?:/, async r => {

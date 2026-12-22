@@ -45,6 +45,7 @@ for (const [label, can] of [
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   await ctx.addInitScript((c) => {
     window.NostalGemRelayBrokers = [];
+    localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
     localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
     // The app's half: answers "hello" with its version, and what it can do.
     window.NostalGemTV = {
@@ -92,6 +93,7 @@ async function packPicker(tvApp, can) {
   const c = await playing.newContext({ viewport: { width: 1280, height: 720 } });
   await c.addInitScript((a) => {
     window.NostalGemRelayBrokers = [];
+    localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
     localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
     if (!a.tvApp) return;
     window.NostalGemTV = {
@@ -179,6 +181,7 @@ async function packPicker(tvApp, can) {
   const c = await playing.newContext({ viewport: { width: 1280, height: 720 } });
   await c.addInitScript(() => {
     window.NostalGemRelayBrokers = [];
+    localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
     localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
     window.__toApp = [];
     window.NostalGemTV = {

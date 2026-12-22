@@ -122,6 +122,7 @@ async function setup(ctx, code, extra) {
         // Every one refused, as on an address YouTube turns away.
         PLallrefused00000001: ["badlistvid11", "badlistvid12", "badlistvid13", "badlistvid14", "badlistvid15", "badlistvid16", "badlistvid17", "badlistvid18", "badlistvid19"],
       };
+      localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
       localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
       localStorage.setItem("nostalgem:settings", JSON.stringify({ phone: true, staticFx: "silent" }));
       localStorage.setItem("nostalgem:phoneCode", JSON.stringify(a.code));

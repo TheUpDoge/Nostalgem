@@ -168,6 +168,7 @@ try {
   // No relay here: tests/relay.browser.mjs covers it with a local broker.
   await ctx.addInitScript(() => {
     window.NostalGemRelayBrokers = [];
+    localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
     localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0")); // no What's new page in the way
     // A channel built by typing 777 into Search (a remote with no number buttons), as older versions did.
     if (!localStorage.getItem("nostalgem:custom")) {

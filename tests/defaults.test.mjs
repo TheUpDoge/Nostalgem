@@ -1,8 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {DEFAULT_STATIONS} from "../web/js/default-stations.js";
-import {defaultDial,defaultSlug} from "../web/js/defaults.js";
+import {defaultDial,defaultSlug,setExpanded,expandedEnabled} from "../web/js/defaults.js";
 import {withSpecials} from "../web/js/specials.js";
 import {LINK_CHANNELS} from "../web/js/linkout.js";
 import {SECRET_STATIONS} from "../web/js/secrets.js";
@@ -12,6 +11,8 @@ import {channelForDigits} from "../web/js/dial.js";
 import {makeTimeline,slotAt} from "../web/js/schedule.js";
 
 const read = file=>JSON.parse(readFileSync(new URL(file,import.meta.url)));
+const DEFAULT_STATIONS = read("../web/data/expanded.json");
+setExpanded(DEFAULT_STATIONS);
 const base = withSpecials(read("../web/data/lineup.json"));
 const builtins = base.channels.concat(LINK_CHANNELS,SECRET_STATIONS);
 const specs = Object.values(read("../packs/defaults.json"));
@@ -34,7 +35,7 @@ test("default assignments are valid and protect every built-in remote key",()=>{
   assert.equal(dial.length,builtins.length+DEFAULT_STATIONS.length);
   assert.equal(new Set(dial.map(c=>c.slug)).size,dial.length);
   for(const c of DEFAULT_STATIONS) {
-    assert.equal(channelForDigits(dial,chKey(c),false),c);
+    assert.deepEqual(channelForDigits(dial,chKey(c),false),{...c,expanded:true});
     const def=sources.get(c.slug);
     assert.equal(c.name,def.name);
     assert.ok(c.items.length>0 && c.items.length<=def.maxItems);
@@ -65,10 +66,22 @@ test("unrelated local channels survive collisions and future built-ins win",()=>
   const orig=DEFAULT_STATIONS[0];
   const extra={slug:"local",number:orig.number};
   const rows=defaultDial(builtins,[extra,{slug:"other",number:30}]);
-  assert.ok(rows.includes(orig));
+  assert.ok(rows.some(c=>c.slug===orig.slug));
   assert.equal(rows.find(c=>c.slug==="other").number,30);
   const dial=builtins.concat(rows);
   assert.equal(new Set(dial.map(chKey)).size,dial.length);
   assert.ok(!dial.some(c=>c.number===219));
-  assert.ok(!defaultDial(builtins.concat(extra),[]).includes(orig));
+  assert.ok(!defaultDial(builtins.concat(extra),[]).some(c=>c.slug===orig.slug));
+});
+
+test("switching back to standard removes expanded stations but keeps viewer imports",()=>{
+  const local={slug:"own",number:33,items:[]};
+  try {
+    setExpanded([]);
+    assert.equal(expandedEnabled(),false);
+    assert.deepEqual(defaultDial(builtins,[local]),[{...local,custom:true}]);
+    setExpanded(DEFAULT_STATIONS);
+    assert.equal(expandedEnabled(),true);
+    assert.equal(defaultDial(builtins,[]).length,125);
+  } finally { setExpanded(DEFAULT_STATIONS); }
 });

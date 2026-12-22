@@ -92,6 +92,7 @@ await ctx.addInitScript(
     window.NostalGemRelayBrokers = [];
     if (!sessionStorage.getItem("seeded")) {
       sessionStorage.setItem("seeded", "1");
+      localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
       localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
       // A member with the test tape out, and the clean cuts a pack brought for it.
       localStorage.setItem(
