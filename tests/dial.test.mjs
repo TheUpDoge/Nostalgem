@@ -131,12 +131,12 @@ test("CH 202 and CH 20-2: a loaded pack owns the number; with no pack, 2 0 2 is 
   assert.equal(moreToType(bare, "20"), true);
   assert.equal(moreToType(bare, "202"), false);
   assert.equal(typedLabel(bare, "203", true), "20-3", "a miss under CH 20 still reads as a sub-channel");
-  for (let n = 200; n <= 209; n++) {
-    assert.equal(numberTaken(bare, n), false, "CH 20-2 does not take " + n);
-    assert.equal(packNumberFor(bare, n), n, "a pack asking for " + n + " stays there");
-  }
-  assert.equal(packNumberFor(bare.concat([ch(201)]), 201), 202, "201 is a pack's; 202 is not taken by CH 20-2");
+  assert.equal(numberTaken(bare, 202), true);
+  assert.equal(packNumberFor(bare, 202), 203);
+  assert.equal(packNumberFor(bare.concat([ch(201)]), 201), 203);
+  assert.equal(packNumberFor(bare, 219), 220);
 
+  // A legacy save containing both still gives an explicit channel priority.
   const pack = ch(202, 0, "Computer Chronicles");
   const both = bare.concat([pack]);
   assert.equal(channelForDigits(both, "202", false), pack, "a loaded pack owns 202");

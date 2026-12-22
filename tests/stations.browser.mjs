@@ -108,6 +108,7 @@ async function open(ch, opts) {
   await ctx.addInitScript(
     (a) => {
       window.NostalGemRelayBrokers = [];
+      localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
       localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
       // The station's first film has just started. The test can move the clock to another one.
       let shift = a.now - Date.now();

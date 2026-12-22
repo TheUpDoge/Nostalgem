@@ -21,10 +21,15 @@ try {
   const lineup = JSON.parse(await readFile(new URL("data/lineup.json",root),"utf8"));
   lineup.channels.find(ch=>ch.slug==="high-noon").offset = 0;
   await page.clock.setFixedTime(new Date(Date.parse(lineup.epoch)+3000));
+  let requests = 0, failCatalog = false;
   await page.route(/^https?:/, async r => {
     const url = r.request().url();
     if (url.startsWith("https://archive.org/")) return r.fulfill({path:fixture("long.mp4"), contentType:"video/mp4"});
     if (!url.startsWith(base)) return r.abort();
+    if (url === base+"data/expanded.json") {
+      requests++;
+      if (failCatalog) return r.fulfill({status:503,body:"offline"});
+    }
     if (url === base+"data/lineup.json") return r.fulfill({json:lineup});
     const path = new URL(url).pathname.slice(1) || "index.html";
     try {
@@ -43,6 +48,50 @@ try {
       row.click();
     }, label);
   }
+  const key = "nostalgem:expandedCatalog.v1";
+  const prompt = page.locator('#dialog [aria-label="Enable the expanded catalog?"]');
+  const hasStation = () => page.evaluate(() => !!window.NP.programs(167));
+  const settings = async () => {
+    await page.keyboard.press("o");
+    await select("Expanded catalog");
+    await prompt.waitFor({timeout:4000});
+  };
+  await boot();
+  await prompt.waitFor({timeout:5000});
+  assert.equal(await hasStation(),false);
+  assert.equal(requests,0);
+  assert.equal(await prompt.locator("button.focus").textContent(),"No");
+  await page.keyboard.press("Enter");
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),"false");
+  await boot();
+  await page.waitForTimeout(1400);
+  assert.equal(await prompt.isVisible(),false);
+  assert.equal(requests,0);
+  await settings();
+  failCatalog = true;
+  await prompt.getByRole("button",{name:"Yes",exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector("#dialog .d-status").textContent.includes("unavailable"));
+  assert.equal(await hasStation(),false);
+  failCatalog = false;
+  await page.keyboard.press("Escape");
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),"false");
+  await settings();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(()=>!!window.NP.programs(167));
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),"true");
+  await boot();
+  assert.equal(await hasStation(),true);
+  for (const n of "167") await page.keyboard.press(n);
+  await page.waitForFunction(()=>window.NP.state().channel===167);
+  await settings();
+  await prompt.getByRole("button",{name:"No",exact:true}).click();
+  assert.equal(await hasStation(),false);
+  assert.equal(await page.evaluate(()=>window.NP.state().channel),1);
+  await settings();
+  await prompt.getByRole("button",{name:"Yes",exact:true}).click();
+  await page.waitForFunction(()=>!!window.NP.programs(167));
+  console.log("Catalog consent, decline, retry, reload and revocation passed.");
   await boot();
   await page.waitForFunction(()=>window.NP.state().mode==="playing");
   await page.keyboard.press("o");
@@ -101,6 +150,20 @@ try {
   await page.keyboard.press("Enter");
   await page.keyboard.press("Escape");
   assert.equal(await page.getAttribute("#tv","data-era"),"original");
+  for (const [key,name] of [["151","Nickelodeon: SNICK Night"],["167","Saturday Night Live"],["170","Dragon Ball Z Kai"],["182","The Addams Family"],["183","The Munsters"],["199","Dick Van Dyke"]]) {
+    for (const digit of key) await page.keyboard.press(digit);
+    await page.waitForFunction(expected=>window.NP.state().name===expected,name,{timeout:4500});
+  }
+  await page.keyboard.press("o");
+  await select("Recent channels");
+  await select("CH 183");
+  await page.waitForFunction(()=>window.NP.state().name==="The Munsters");
+  await boot();
+  await page.waitForFunction(()=>window.NP.state().mode==="playing");
+  await page.keyboard.press("o");
+  await select("Program source");
+  await page.waitForSelector("#dialog .link-qr svg",{timeout:5000});
+  assert.match(await page.getAttribute("#dialog a","href"),/^https:\/\/archive\.org\/details\//);
   assert.deepEqual(errors, []);
-  console.log("Receiver controls, reload, portrait layout and all seven new channels passed.");
+  console.log("Receiver controls, built-ins, default packs, recent channels and source QR passed.");
 } finally { await browser.close(); }

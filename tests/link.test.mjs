@@ -174,3 +174,21 @@ test("the phone may send fast-forward and rewind", () => {
   assert.deepEqual(checkMessage({ t: "key", type: "ff" }), { t: "key", type: "ff" });
   assert.deepEqual(checkMessage({ t: "key", type: "rw" }), { t: "key", type: "rw" });
 });
+
+import { guideFrames, guideReceiver } from "../web/js/link.js";
+test("the full phone guide fits PeerJS and reassembles once, even out of order", () => {
+  const list = Array.from({length:250}, (_,number)=>({number, now:"🎬 日本語".repeat(24)}));
+  const frames = guideFrames(list);
+  assert.ok(frames.length>1);
+  for (const f of frames) assert.ok(Buffer.byteLength(JSON.stringify(f)) < 16300);
+  const receive = guideReceiver();
+  assert.equal(receive(frames[0]),null);
+  assert.equal(receive(frames[0]),null);
+  const newer = guideFrames(list.slice(1)).reverse();
+  assert.equal(receive(newer.shift()),null);
+  assert.equal(receive(frames[1]),null);
+  while (newer.length>1) assert.equal(receive(newer.shift()),null);
+  assert.deepEqual(receive(newer[0]),list.slice(1));
+  assert.equal(receive(newer[0]),null);
+  assert.deepEqual(receive({t:"channels",list:[]}),[]);
+});

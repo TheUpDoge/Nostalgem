@@ -168,6 +168,7 @@ try {
   // No relay here: tests/relay.browser.mjs covers it with a local broker.
   await ctx.addInitScript(() => {
     window.NostalGemRelayBrokers = [];
+    localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
     localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0")); // no What's new page in the way
     // A channel built by typing 777 into Search (a remote with no number buttons), as older versions did.
     if (!localStorage.getItem("nostalgem:custom")) {
@@ -274,7 +275,7 @@ try {
   st = await state();
   check(st.channel === 2, `▲ goes to CH 02 (got ${st.channel} ${st.name})`);
   await key("1", 120);
-  await key("2", 900);
+  await key("2", 2200);
   st = await state();
   check(st.channel === 12, `typing 1 2 tunes CH 12 (got ${st.channel} ${st.name})`);
   await key("ArrowDown", 900);
@@ -302,7 +303,7 @@ try {
   check((await state()).overlay === "menu", "▶ opens the menu");
   await shot("3-menu");
   let crtFound = false;
-  for (let i = 0; i < 25 && !crtFound; i++) {
+  for (let i = 0; i < 40 && !crtFound; i++) {
     const label = await page.textContent(".m-item.focus .l");
     if (/CRT/.test(label)) crtFound = true;
     else await key("ArrowDown", 80);
@@ -1000,7 +1001,7 @@ try {
   check((await phone.textContent("#now .now-num")) === "CH " + String(st.channel).padStart(2, "0"), "the phone follows the new channel");
   await tap("#padBtn", 150);
   await tap('[data-digit="1"]', 120);
-  await tap('[data-digit="2"]', 900);
+  await tap('[data-digit="2"]', 2200);
   check((await state()).channel === 12, `phone number pad 1 2 tunes CH 12 (got ${(await state()).channel})`);
   await tap('[data-key="right"]', 300);
   check((await state()).overlay === "menu", "phone ▶ opens the TV menu");

@@ -21,9 +21,8 @@ export function archiveAboutHtml() {
     "(archive.org), a non-profit digital library working toward universal access to all knowledge. " +
     "The YouTube channels play through YouTube's own player. Every program belongs to its rights " +
     "holders; NostalGem claims no ownership of any of it.</p>" +
-    "<p>The lineup is picked from the Archive's public collections by a builder that skips " +
-    "lending-library items and files that look like ripped releases. That's a good-faith effort, not a " +
-    "guarantee, and a note like this one doesn't change the copyright status of anything. " +
+    "<p>The optional expanded catalog includes copyrighted shows and films. Choosing Yes enables those stations on this device and grants no rights to the programs. Program source opens the original listing. " +
+    "Availability on the Archive doesn't change the copyright status of a work or establish permission. " +
     "<b>If you hold the rights to something here and want it off, say so at " +
     link(ISSUES_URL, "github.com/TheUpDoge/Nostalgem/issues") +
     " and it comes off.</b> Channels you add yourself (by search or a channel pack) are your choice on " +

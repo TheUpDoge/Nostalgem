@@ -1,12 +1,14 @@
 # NostalGem 2.0 development preview
 
-Version 1.22.0 includes six new receiver styles and seven additional stations.
+Version 1.23.1 offers 125 optional stations from 94 packs. See the [dial and source audit](packs/PACK-INDEX.md).
+
+On a clean install close the welcome and choose **No**. Check that the 72 standard channels remain available after restarting. Choose **Menu → Expanded catalog → Yes**, then try CH 151, 167, 170, 182, 183 and 199. Verify that 111, 155, 172 and 202–204 still reach their original stations. In Menu → Recent channels, return to a previous station. Open Program source during playback and scan the code on a phone. Check rights and content before public release.
 
 ## Try the preview
 
 The Android pull request artifact contains **nostalgem-preview.apk**. It installs as **NostalGem Preview**, uses a separate app ID and opens the bundled interface, even when the published website has an older version. Its settings are separate from the normal app. CI generates a temporary test signing key. A later preview may require removing the older preview first, which clears its settings. Production signing and startup are unchanged.
 
-On Windows, extract the preview artifact and open **NostalGem_1.22.0_x64-setup.exe**. The installer is unsigned and shares the earlier desktop preview’s identity.
+On Windows, extract the preview artifact and open **NostalGem_1.23.1_x64-setup.exe**. The installer is unsigned and shares the earlier desktop preview’s identity.
 
 ## Television eras
 

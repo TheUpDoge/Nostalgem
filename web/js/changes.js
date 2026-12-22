@@ -4,6 +4,22 @@
 
 export const CHANGES = [
   {
+    v: "1.23.1",
+    title: "Choose your lineup",
+    items: [
+      "Keep the standard 72 channels or enable 125 extra stations. Change your choice in Menu → Expanded catalog.",
+    ],
+  },
+  {
+    v: "1.23.0",
+    title: "Channel packs on the dial",
+    items: [
+      "With Expanded catalog on, find more TV, film and radio in the guide.",
+      "Recent channels shows your last eight stops. Program source gives you a QR code for the original listing.",
+      "Type 151 for SNICK Night, 167 for Saturday Night Live and 170 for Dragon Ball Z Kai. Existing imports keep their own programs.",
+    ],
+  },
+  {
     v: "1.22.0",
     title: "Television eras and seven new channels",
     items: [

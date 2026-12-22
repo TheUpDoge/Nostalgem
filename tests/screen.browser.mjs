@@ -52,6 +52,7 @@ const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gestur
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
 await ctx.addInitScript(() => {
   window.NostalGemRelayBrokers = [];
+  localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
   localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
 });
 await ctx.route(/^https:\/\/archive\.org\//, (r) => {
@@ -178,6 +179,7 @@ check(tv.w === 390 && tv.x === 0, `…and a phone held upright is left alone (${
   const c = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   await c.addInitScript(() => {
     window.NostalGemRelayBrokers = [];
+    localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
     localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
     localStorage.setItem("nostalgem:settings", JSON.stringify({ shape: "43", staticFx: "silent" }));
   });
@@ -242,6 +244,7 @@ async function tvApp(can, settings) {
   await c.addInitScript(
     (a) => {
       window.NostalGemRelayBrokers = [];
+      localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
       localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
       if (a.settings && !localStorage.getItem("nostalgem:settings")) localStorage.setItem("nostalgem:settings", JSON.stringify(a.settings));
       window.__toApp = [];

@@ -78,6 +78,7 @@ async function setup(ctx, code, extra) {
   await ctx.addInitScript(
     (a) => {
       window.NostalGemRelayBrokers = a.brokers || [];
+      localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
       localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
       localStorage.setItem("nostalgem:settings", JSON.stringify(Object.assign({ phone: true }, a.settings || {})));
       localStorage.setItem("nostalgem:phoneCode", JSON.stringify(a.code));
@@ -228,8 +229,8 @@ const browser = await chromium.launch();
   // ---------- a pack from the phone ----------
   await ph.click('#tabs [data-tab="channels"]');
   const zip = makeZip([
-    { name: "packs/mouse-a.json", data: pack("Mouse A", 44, "test_mouse_a") },
-    { name: "packs/mouse-b.json", data: pack("Mouse B", 45, "test_mouse_b") },
+    { name: "packs/mouse-a.json", data: pack("Mouse A", 30, "test_mouse_a") },
+    { name: "packs/mouse-b.json", data: pack("Mouse B", 31, "test_mouse_b") },
     { name: "packs/broken.json", data: JSON.stringify({ pack: "Broken", version: 2, channels: [] }) },
   ]);
   const [chooser] = await Promise.all([ph.waitForEvent("filechooser"), ph.click("#packBtn")]);
@@ -240,12 +241,12 @@ const browser = await chromium.launch();
   check(/two-packs\.zip holds 2 packs/.test(dlg) && /Mouse A/.test(dlg) && /Mouse B/.test(dlg) && /Not loaded \(1\)/.test(dlg) && /broken\.json/.test(dlg), "…the TV loads it through its own pack loader: " + dlg.replace(/\s+/g, " ").slice(0, 150));
   await ph.waitForFunction(() => /2 to load, 1 left out/.test(window.NGRemote.state().pack), null, { timeout: 5000 }).catch(() => {});
   let p = await ph.evaluate(() => window.NGRemote.state());
-  check(/2 to load, 1 left out/.test(p.pack) && /Left out: packs\/broken\.json: version/.test(p.packList) && /Mouse A — CH 44/.test(p.packList), "…and the phone says what the TV found, the broken one left out: " + p.pack + " · " + p.packList.slice(0, 120));
+  check(/2 to load, 1 left out/.test(p.pack) && /Left out: packs\/broken\.json: version/.test(p.packList) && /Mouse A — CH 30/.test(p.packList), "…and the phone says what the TV found, the broken one left out: " + p.pack + " · " + p.packList.slice(0, 120));
   await send({ t: "key", type: "ok" });
   await ph.waitForFunction(() => /On the air/.test(window.NGRemote.state().pack), null, { timeout: 15000 }).catch(() => {});
   p = await ph.evaluate(() => window.NGRemote.state());
   s = await st();
-  check(/On the air: CH 44 Mouse A, CH 45 Mouse B/.test(p.pack) && s.name === "Mouse A", `OK on the phone loads them, and the phone hears what went on the air (${p.pack.slice(0, 80)})`);
+  check(/On the air: CH 30 Mouse A, CH 31 Mouse B/.test(p.pack) && s.name === "Mouse A", `OK on the phone loads them, and the phone hears what went on the air (${p.pack.slice(0, 80)})`);
   // One .json, refused: the phone says why.
   const [chooser2] = await Promise.all([ph.waitForEvent("filechooser"), ph.click("#packBtn")]);
   await chooser2.setFiles({ name: "bad.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ pack: "Bad", version: 1, channels: [{ name: "Bad", number: 12, sources: [{ q: "collection:x" }] }] })) });
@@ -253,20 +254,20 @@ const browser = await chromium.launch();
   p = await ph.evaluate(() => window.NGRemote.state());
   check(/couldn't load bad\.json/.test(p.pack) && /30 to 49/.test(p.packList), "a pack that doesn't check out: the phone says why (" + p.packList.slice(0, 90) + ")");
   check(/won't load/.test(await tv.textContent("#dialog")), "…and so does the TV");
-  // The hundreds are open to packs (CH 100–199): one sent from the phone that asks for CH 101 lands there.
+  // The hundreds are open to packs (CH 200–299): one sent from the phone that asks for CH 220 lands there.
   await send({ t: "key", type: "back" });
   await tv.waitForFunction(() => window.NP.state().overlay !== "dialog", null, { timeout: 5000 }).catch(() => {});
   const [chooser3] = await Promise.all([ph.waitForEvent("filechooser"), ph.click("#packBtn")]);
-  await chooser3.setFiles({ name: "hundreds.json", mimeType: "application/json", buffer: Buffer.from(pack("Mouse Hundred", 101, "test_mouse_b")) });
+  await chooser3.setFiles({ name: "hundreds.json", mimeType: "application/json", buffer: Buffer.from(pack("Mouse Hundred", 220, "test_mouse_b")) });
   await tv.waitForFunction(() => /Load this pack/.test(document.getElementById("dialog").textContent), null, { timeout: 8000 }).catch(() => {});
-  await ph.waitForFunction(() => /Mouse Hundred — CH 101/.test(window.NGRemote.state().packList), null, { timeout: 5000 }).catch(() => {});
+  await ph.waitForFunction(() => /Mouse Hundred — CH 220/.test(window.NGRemote.state().packList), null, { timeout: 5000 }).catch(() => {});
   p = await ph.evaluate(() => window.NGRemote.state());
-  check(/Mouse Hundred — CH 101/.test(p.packList), "a pack from the phone that asks for CH 101 is offered CH 101: " + p.packList.slice(0, 80));
+  check(/Mouse Hundred — CH 220/.test(p.packList), "a pack from the phone that asks for CH 220 is offered CH 220: " + p.packList.slice(0, 80));
   await send({ t: "key", type: "ok" });
   await ph.waitForFunction(() => /On the air/.test(window.NGRemote.state().pack), null, { timeout: 15000 }).catch(() => {});
   p = await ph.evaluate(() => window.NGRemote.state());
   s = await st();
-  check(/On the air: CH 101 Mouse Hundred/.test(p.pack) && s.channel === 101 && s.label === "101", `…and it goes on the air there (${p.pack.slice(0, 60)}; the TV is on CH ${s.label})`);
+  check(/On the air: CH 220 Mouse Hundred/.test(p.pack) && s.channel === 220 && s.label === "220", `…and it goes on the air there (${p.pack.slice(0, 60)}; the TV is on CH ${s.label})`);
 
   // Where packs meet Send to TV. A link sent while the TV is on a pack's channel in the hundreds says where
   // BACK goes; and a pack still waiting for OK is called off, and the phone told, when a link arrives.
@@ -274,7 +275,7 @@ const browser = await chromium.launch();
   await tv.waitForFunction(() => window.NP.state().sent && window.NP.state().mode === "playing", null, { timeout: 15000 }).catch(() => {});
   const said = (await tv.textContent("#toast")) || "";
   s = await st();
-  check(!!s.sent && s.mode === "playing" && /BACK returns to CH 101/.test(said), `a link sent while the TV is on CH 101 plays, and says where BACK goes (${said.slice(0, 90)})`);
+  check(!!s.sent && s.mode === "playing" && /BACK returns to CH 220/.test(said), `a link sent while the TV is on CH 220 plays, and says where BACK goes (${said.slice(0, 90)})`);
   const [chooser4] = await Promise.all([ph.waitForEvent("filechooser"), ph.click("#packBtn")]);
   await chooser4.setFiles({ name: "later.json", mimeType: "application/json", buffer: Buffer.from(pack("Mouse Later", 46, "test_mouse_a")) });
   await tv.waitForFunction(() => window.NP.state().overlay === "dialog" && /Load this pack/.test(document.getElementById("dialog").textContent), null, { timeout: 8000 }).catch(() => {});

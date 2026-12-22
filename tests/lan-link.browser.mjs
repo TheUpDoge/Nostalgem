@@ -79,6 +79,7 @@ async function pairUp(code, withApp) {
     await ctx.addInitScript((o) => {
       window.NostalGemPeerOptions = o;
       window.NostalGemRelayBrokers = []; // this test is about the direct link
+      localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
       localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0")); // no What's new page in the way
     }, peerOpts);
     await ctx.addInitScript(cannotResolveHidden);
@@ -131,7 +132,8 @@ check(a.tvState.phone.lan === 1 && a.tvState.tvApp === "1.0.test", "the page got
 check(a.got.some((c) => /\.local /.test(c)) && a.got.some((c) => c.indexOf(" " + lanIp + " ") > 0), "the phone got the hidden address and a real copy");
 check(a.status === "connected", "the phone linked up (" + a.seconds.toFixed(1) + " s)" + (a.status !== "connected" ? ": " + a.msg + " " + a.why : ""));
 if (a.status === "connected") {
-  await a.ph.waitForFunction(() => window.NGRemote.state().channels > 5, null, { timeout: 5000 }).catch(() => {});
+  await a.ph.waitForFunction(() => window.NGRemote.state().channels >= 197, null, { timeout: 5000 }).catch(() => {});
+  check((await a.ph.evaluate(() => window.NGRemote.state().channels)) >= 197, "the phone received the complete default dial");
   const before = await a.tv.evaluate(() => window.NP.state().channel);
   await a.ph.click('[data-key="chup"]');
   await a.tv.waitForFunction((b) => window.NP.state().channel !== b, before, { timeout: 5000 }).catch(() => {});

@@ -1,6 +1,6 @@
 // Channel packs with direct links (sources[].urls, packs.js buildLinkPrograms), on the web path:
-//   The Pack Builder's example (CH 142 and 143 from Archive items, CH 144 only links) loads through Menu ▸
-//   Load a channel pack; CH 144 tunes, is in the guide, and plays both links in turn from their own
+//   The Pack Builder's example (CH 242 and 243 from Archive items, CH 244 only links) loads through Menu ▸
+//   Load a channel pack; CH 244 tunes, is in the guide, and plays both links in turn from their own
 //   addresses. A mixed channel rotates Archive programs and links together. A dead link and a YouTube page
 //   are left out with the reason (in the "Load these packs?" screen and after loading), and the rest of
 //   the channel plays.
@@ -71,21 +71,22 @@ const builder = {
   pack: "Pack Builder example",
   version: 1,
   channels: [
-    { name: "Archive One", number: 142, minMinutes: 0, sources: [{ items: ["test_link_a"] }] },
-    { name: "Archive Two", number: 143, minMinutes: 0, sources: [{ items: ["test_link_b"] }] },
-    { name: "Open Movies — via URL", number: 144, minMinutes: 0, sources: [{ urls: [BUNNY, DREAM] }] },
+    { name: "Archive One", number: 242, minMinutes: 0, sources: [{ items: ["test_link_a"] }] },
+    { name: "Archive Two", number: 243, minMinutes: 0, sources: [{ items: ["test_link_b"] }] },
+    { name: "Open Movies — via URL", number: 244, minMinutes: 0, sources: [{ urls: [BUNNY, DREAM] }] },
   ],
 };
 const mixed = {
   pack: "Mixed links",
   version: 1,
-  channels: [{ name: "Mixed Bag", number: 145, minMinutes: 0, sources: [{ items: ["test_link_a", "test_link_c"] }, { urls: [BUNNY, DEAD, YT] }] }],
+  channels: [{ name: "Mixed Bag", number: 245, minMinutes: 0, sources: [{ items: ["test_link_a", "test_link_c"] }, { urls: [BUNNY, DEAD, YT] }] }],
 };
 
 const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
 await ctx.addInitScript(() => {
   window.NostalGemRelayBrokers = [];
+  localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
   localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
 });
 await ctx.route(/^https:\/\/archive\.org\//, archive);
@@ -138,17 +139,17 @@ async function okAndWait(want) {
 // ---------- the Pack Builder's example ----------
 const zip = Buffer.from(makeZip([{ name: "builder-example.json", data: JSON.stringify(builder) }]));
 await loadFile("builder-example.zip", zip, "application/zip");
-let asked = await okAndWait([142, 143, 144]);
-check(/Open Movies/.test(asked) && /CH 144/.test(asked) && !/Heads up/.test(asked), "the Pack Builder's example loads clean: " + asked.replace(/\s+/g, " ").slice(0, 140));
-const p144 = await page.evaluate(() => window.NP.programs(144));
-check(!!p144 && p144.length === 2 && p144.every((p) => p.u) && p144.some((p) => p.u === BUNNY) && p144.some((p) => p.u === DREAM), "CH 144, built only from links, is on the dial with both: " + JSON.stringify((p144 || []).map((p) => p.t)));
-check(!!(await page.evaluate(() => window.NP.programs(142))) && !!(await page.evaluate(() => window.NP.programs(143))), "…and CH 142 and 143 from Archive items load beside it");
-for (const d of "144") await press(d);
-await page.waitForFunction(() => window.NP.state().channel === 144 && window.NP.state().mode === "playing", null, { timeout: 15000 }).catch(() => {});
+let asked = await okAndWait([242, 243, 244]);
+check(/Open Movies/.test(asked) && /CH 244/.test(asked) && !/Heads up/.test(asked), "the Pack Builder's example loads clean: " + asked.replace(/\s+/g, " ").slice(0, 140));
+const p244 = await page.evaluate(() => window.NP.programs(244));
+check(!!p244 && p244.length === 2 && p244.every((p) => p.u) && p244.some((p) => p.u === BUNNY) && p244.some((p) => p.u === DREAM), "CH 244, built only from links, is on the dial with both: " + JSON.stringify((p244 || []).map((p) => p.t)));
+check(!!(await page.evaluate(() => window.NP.programs(242))) && !!(await page.evaluate(() => window.NP.programs(243))), "…and CH 242 and 243 from Archive items load beside it");
+for (const d of "244") await press(d);
+await page.waitForFunction(() => window.NP.state().channel === 244 && window.NP.state().mode === "playing", null, { timeout: 15000 }).catch(() => {});
 let s = await st();
 let src = await page.evaluate(() => document.querySelector("video.main, #video, video") && document.querySelector("video").getAttribute("src"));
 const first = s.link;
-check(s.channel === 144 && s.mode === "playing" && [BUNNY, DREAM].includes(first) && (src || "").startsWith(first), `CH 144 tunes and plays a link from its own address (${s.program}, ${s.mode})`);
+check(s.channel === 244 && s.mode === "playing" && [BUNNY, DREAM].includes(first) && (src || "").startsWith(first), `CH 244 tunes and plays a link from its own address (${s.program}, ${s.mode})`);
 // Past this program and its break: the other link is on.
 await page.clock.fastForward(Math.max(1000, s.slotEnd - (await page.evaluate(() => Date.now())) + 1500));
 await page.waitForFunction((f) => window.NP.state().link && window.NP.state().link !== f && window.NP.state().mode === "playing", first, { timeout: 15000 }).catch(() => {});
@@ -158,7 +159,7 @@ check([BUNNY, DREAM].includes(s.link) && s.link !== first && s.mode === "playing
 await press("g");
 await page.waitForFunction(() => window.NP.state().overlay === "guide", null, { timeout: 3000 }).catch(() => {});
 const guide = await page.evaluate(() => document.getElementById("guide").textContent);
-check(/Open Movies/.test(guide) && /(Big Buck Bunny|Ed 1024)/.test(guide), "CH 144 is in the guide with its programs");
+check(/Open Movies/.test(guide) && /(Big Buck Bunny|Ed 1024)/.test(guide), "CH 244 is in the guide with its programs");
 await press("Escape");
 
 // ---------- a mixed channel, a dead link and a YouTube page ----------
@@ -166,19 +167,19 @@ fetched.length = 0;
 await loadFile("mixed-links.json", Buffer.from(JSON.stringify(mixed)), "application/json");
 asked = await dialogText();
 check(/Heads up/.test(asked) && /left out www\.youtube\.com\/watch\?v=dQw4w9WgXcQ — a YouTube page, not a video file/.test(asked), "a YouTube page in urls is flagged on the Load screen: " + (asked.match(/Heads up.*/) || [""])[0].slice(0, 120));
-await okAndWait([145]);
+await okAndWait([245]);
 await page.waitForFunction(() => /left out/.test(document.getElementById("dialog").textContent), null, { timeout: 15000 }).catch(() => {});
 const after = await dialogText();
 check(/1 link|2 links/.test(after) && /files\.example\.org\/films\/gone\.mp4 — /.test(after) && /YouTube page/.test(after), "after loading, the TV says which links were left out and why: " + after.replace(/\s+/g, " ").slice(0, 200));
-const p145 = await page.evaluate(() => window.NP.programs(145));
-check(!!p145 && p145.length === 3 && p145.filter((p) => p.u).length === 1 && p145.filter((p) => !p.u).length === 2, "the mixed channel loads with its Archive films and the good link, the bad ones left out: " + JSON.stringify((p145 || []).map((p) => p.t)));
+const p245 = await page.evaluate(() => window.NP.programs(245));
+check(!!p245 && p245.length === 3 && p245.filter((p) => p.u).length === 1 && p245.filter((p) => !p.u).length === 2, "the mixed channel loads with its Archive films and the good link, the bad ones left out: " + JSON.stringify((p245 || []).map((p) => p.t)));
 check(!fetched.some((u) => /youtube/.test(u)), "the YouTube page was never loaded");
 check(fetched.some((u) => /files\.example\.org/.test(u)), "the dead link was tried, and left out");
 await press("Escape");
-for (const d of "145") await press(d);
-await page.waitForFunction(() => window.NP.state().channel === 145 && window.NP.state().mode === "playing", null, { timeout: 15000 }).catch(() => {});
+for (const d of "245") await press(d);
+await page.waitForFunction(() => window.NP.state().channel === 245 && window.NP.state().mode === "playing", null, { timeout: 15000 }).catch(() => {});
 s = await st();
-check(s.channel === 145 && s.mode === "playing", `the mixed channel plays (${s.program})`);
+check(s.channel === 245 && s.mode === "playing", `the mixed channel plays (${s.program})`);
 // Its rotation: the link among the films, both kinds airing on the one schedule.
 const kinds = [];
 for (let i = 0; i < 4; i++) {

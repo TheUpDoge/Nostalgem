@@ -6,7 +6,7 @@ import { Player, FF_SPEEDS, RW_STEPS, RW_AGAIN_MS } from "./player.js";
 import { Static } from "./static.js";
 import { actionFor, isTypingTarget, registerTvKeys } from "./remote.js";
 import { load, save } from "./store.js";
-import { archiveLinkQuery, buildChannel, browserFetchJson, metadataUrl } from "./archive.js";
+import { detailsUrl, archiveLinkQuery, buildChannel, browserFetchJson, metadataUrl } from "./archive.js";
 import { archiveAboutHtml } from "./about.js";
 import { asPack, buildItemsChannel, buildLinkPrograms, mixPrograms, packChannelDef, packFilesFromZip, packIndexLine, packSkipLists, parsePack, parsePackIndex, shortLink, validatePack } from "./packs.js";
 import { channelForDigits, moreToType, packNumberFor, typedLabel } from "./dial.js";
@@ -46,13 +46,14 @@ import { parseSent, archivePlan, whyNot, QUEUE_MAX } from "./sendto.js";
 import { playlistIds } from "./youtube.js";
 import { escapeHtml as esc, slugify, fmtClock, fmtDuration, hash32, chLabel, chKey, chOrder, numberText } from "./util.js";
 
+import { defaultDial, defaultSlug, expandedEnabled, fetchExpanded, setExpanded } from "./defaults.js";
 import { withSpecials } from "./specials.js";
 import { installSet, eraPage, eraById } from "./eras.js";
 import { homeBroadcast } from "./broadcast.js";
 import { createTonight } from "./tonight.js";
 import { desktopControls } from "./desktop.js";
 
-const VERSION = "1.22.0";
+const VERSION = "1.23.1";
 const desktop = desktopControls(window.__TAURI__, V.toast);
 const BUNDLED_DESKTOP = desktop.length > 0;
 const NAME = "NostalGem";
@@ -69,6 +70,9 @@ const LINEUP_RECHECK = 3 * 3600 * 1000; // coming back to the app after this lon
 const DEFAULTS = { era: "original", cabinet: true, shape: "wide", crt: "light", fit: "contain", cc: "off", staticFx: "sound", bug: true, clock24: false, surf: "all", phone: false, region: "auto", look: "off", mix: "off", ambience: "off", lookQuality: "auto", liteLooks: {}, readMode: "auto", readPaper: "day", packIndex: "" };
 const SLEEP_STEPS = [0, 15, 30, 45, 60, 90, 120];
 // Whether this TV had used NostalGem before this start (for a welcome, or "what's new").
+const CATALOG_KEY = "expandedCatalog.v1";
+const savedCatalog = load(CATALOG_KEY, null);
+let catalogChoice = typeof savedCatalog === "boolean" ? savedCatalog : null;
 const HAD_USED = load("settings", null) != null || load("last", null) != null || load("favs", null) != null;
 const STILL_AFTER = 4 * 3600 * 1000; // no button pressed for four hours: ask
 const STILL_GRACE = 2 * 60 * 1000; // then switch off two minutes later
@@ -513,10 +517,15 @@ function staticBurst(ms) {
   if (s.staticFx !== "off") fx.burst(ms, !player.muted);
 }
 
+// Session only. Keep slugs so schedule refreshes always resolve fresh rows.
+let recentChannels = [];
 function tuneTo(ch, opts) {
   const o = opts || {};
   const i = app.channels.indexOf(ch);
   if (i < 0) return;
+  if (isGuideVisible(ch, app.hidden)) {
+    recentChannels = [ch.slug].concat(recentChannels.filter(slug=>slug!==ch.slug)).slice(0, 9);
+  }
   receiver.tune(chLabel(ch), ch.number);
   if (i !== app.idx) {
     app.last = app.idx;
@@ -1972,6 +1981,7 @@ function playBox(key) {
   const box = boxFor(lib, key);
   const series = findSeries(key);
   if (!box || !series) return;
+  if (box.expanded && !expandedEnabled()) return V.toast("Enable Expanded catalog to play this box set.");
   if (app.tape) ejectTape();
   if (app.box && app.box !== key) ejectBox();
   closeOverlays();
@@ -2169,6 +2179,7 @@ function playTape(key) {
   const loan = loanFor(lib, key);
   const film = findFilm(key);
   if (!loan || !film) return;
+  if (loan.expanded && !expandedEnabled()) return V.toast("Enable Expanded catalog to play this tape.");
   if (app.tape && app.tape !== key) ejectTape(); // the other tape comes out first, keeping its place
   if (app.box) ejectBox();
   closeOverlays();
@@ -2807,7 +2818,7 @@ function openBookBox(entry) {
         if (app.boxToken === token) app.boxToken++;
       },
     });
-    if (book && (book.restricted || !book.volumes.length)) drawDonateQr();
+    if (book && (book.restricted || !book.volumes.length)) drawDialogQr();
   };
   show(null);
   bookMeta(entry.id).then(
@@ -3336,6 +3347,44 @@ function cycler(label, key, options, after) {
   };
 }
 
+function recentPage() {
+  return {
+    title: "Recent channels",
+    sub: "This session · OK tunes live",
+    items: function () {
+      const channels = visibleChannels();
+      const rows = recentChannels.map(slug=>channels.find(c=>c.slug===slug))
+        .filter(c=>c && c!==current()).slice(0,8).map(function (ch) {
+          const slot = slotAt(timelineFor(ch), Date.now());
+          return {
+            label: "CH " + chLabel(ch) + " · " + ch.name,
+            value: slot ? slot.item.t : "",
+            ok: function () { tuneTo(ch); return "close"; },
+          };
+        });
+      rows.push({label:"Clear recent channels", ok:function () { recentChannels=[]; return "close"; }});
+      return rows;
+    },
+  };
+}
+
+function programSource(item) {
+  if (!item || item.local || item.u || !item.id) return "";
+  if (/^yt:[a-zA-Z0-9_-]{11}$/.test(item.id)) return "https://www.youtube.com/watch?v=" + item.id.slice(3);
+  return /^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(item.id) ? detailsUrl(item.id) : "";
+}
+
+function showSource(item, url) {
+  dialog.open({
+    title: "Program source",
+    html: '<div class="donate-qr"><div class="link-qr" data-url="' + esc(url) +
+      '"></div>Scan to open</div><b>' + esc(item.t) + '</b><br><br><a target="_blank" rel="noopener noreferrer" href="' +
+      esc(url) + '">' + esc(url) + '</a>',
+    buttons: [{label:"Close",action:function (d) { d.close(); }}],
+  });
+  drawDialogQr();
+}
+
 function rootPage() {
   return {
     stableLabels: true,
@@ -3490,6 +3539,21 @@ function rootPage() {
         ok: function () {
           menu.push(stacksPage());
         },
+      });
+      list.push({
+        label: "Expanded catalog",
+        value: expandedEnabled() ? "Yes" : "No",
+        ok: function () { askCatalog(); return "close"; },
+      });
+      list.push({
+        label: "Recent channels", sub: true,
+        ok: function () { menu.push(recentPage()); },
+      });
+      const source = programSource(it);
+      if (source && watching) list.push({
+        label: "Program source",
+        value: it.f === "yt" ? "YouTube" : "Internet Archive",
+        ok: function () { showSource(it, source); return "close"; },
       });
       list.push({
         label: "Channel lineup",
@@ -3913,7 +3977,7 @@ function fetchChannelPrograms(def, onProgress) {
 function addBuiltChannel(def, res, opts) {
   const o = opts || {};
   const existing = app.channels.filter(function (c) {
-    return c.slug === def.slug;
+    return defaultSlug(c.slug) === defaultSlug(def.slug);
   })[0];
   // A pack channel loaded twice is skipped; a search made twice is simply another channel.
   if (existing && o.number != null) return { skipped: "CH " + chLabel(existing) + " " + existing.name + " is already on this TV" };
@@ -3998,7 +4062,7 @@ function buildCustom(def) {
     });
 }
 
-function drawDonateQr() {
+function drawDialogQr() {
   loadScript("vendor/qrcode.js")
     .then(function () {
       const box = document.querySelector("#dialog .link-qr");
@@ -4039,9 +4103,56 @@ function showWhatsNew(force) {
     buttons: buttons,
     onClose: function () {
       save("seenVersion", VERSION);
+      if (catalogChoice === null) setTimeout(promptCatalog, 0);
     },
   });
   return true;
+}
+
+function askCatalog() {
+  const spec = {
+    title: "Enable the expanded catalog?",
+    html: "<b>Yes</b> adds 125 Internet Archive channels to the standard 72. " +
+      "These include copyrighted shows and films. NostalGem has not verified permission for every title. " +
+      "Choosing Yes does not grant you a license.<br><br>" +
+      "<b>No</b> keeps the standard lineup. Your personal channels stay either way. Change this in <b>Menu → Expanded catalog</b>.",
+    buttons: [
+      {label:"No", action: function (d) { choose(false, d); }},
+      {label:"Yes", action: function (d) { choose(true, d); }},
+    ],
+  };
+  async function choose(yes, d) {
+    const changed = expandedEnabled() !== yes;
+    let rows = [];
+    if (yes && changed) {
+      d.busy = true;
+      d.status("Loading the expanded catalog…");
+      try {
+        rows = await fetchExpanded();
+      } catch (err) {
+        if (d.spec !== spec) return;
+        d.busy = false;
+        d.status("Catalog unavailable. Choose Yes to retry or No to keep the standard lineup.");
+        return;
+      }
+      if (d.spec !== spec) return; // Back while the request was in flight.
+    }
+    catalogChoice = yes;
+    const saved = save(CATALOG_KEY, yes);
+    if (!yes && !saved) {
+      // If a full store rejected the update, remove an old Yes if possible.
+      try { window.localStorage.removeItem("nostalgem:" + CATALOG_KEY); } catch (err) { /* session only */ }
+    }
+    d.close();
+    if (changed) {
+      setExpanded(rows);
+      swapLineup(app.lineup, app.lineupSource);
+      if (!yes) save("last", current().slug);
+    }
+    const message = yes ? "Expanded catalog on" : "Standard lineup on";
+    V.toast(message + (saved ? "" : " · Setting could not be saved on this device"), 4200);
+  }
+  dialog.open(spec);
 }
 
 function showArchiveAbout() {
@@ -4057,7 +4168,7 @@ function showArchiveAbout() {
       },
     ],
   });
-  drawDonateQr();
+  drawDialogQr();
 }
 
 // ---------- channel packs ----------
@@ -5266,16 +5377,16 @@ function showAbout() {
     title: NAME,
     html:
       "<b>" +
-      app.channels.length +
-      " channels</b>, " +
+      visibleChannels().length +
+      " visible channels</b>, " +
       programs.toLocaleString() +
       " programs, about " +
       Math.round(hours).toLocaleString() +
       " hours before anything repeats. " +
       "Every channel is a 24/7 schedule set by the clock, so every TV tuned in sees the same thing at the same time.<br><br>" +
-      "All programming streams from the <b>Internet Archive</b> (archive.org), a non-profit library. " +
-      "Most of it is in the public domain or openly licensed. If you enjoy it, consider donating at <b>archive.org/donate</b>. " +
-      "Channels 50 and up air official uploads from the studios' own <b>YouTube</b> channels, in YouTube's player." +
+      "Archive programs stream from the <b>Internet Archive</b> (archive.org), a non-profit library. " +
+      "The lineup includes public-domain works and copyrighted programs hosted by the Archive. If you enjoy it, consider donating at <b>archive.org/donate</b>. " +
+      "The YouTube stations on CH 50–90 air official uploads from the studios' own <b>YouTube</b> channels, in YouTube's player." +
       (app.country && app.country !== "US" ? " What YouTube doesn't allow in " + esc(countryName(app.country)) + " is left out of the schedule." : "") +
       "<br><br>" +
       "A program that won't play is skipped on this TV for a day. Lineup built " +
@@ -5960,11 +6071,8 @@ function applyLineup(lineup, source) {
   customs.forEach(function (c) {
     Object.assign(app.about, c.about || {});
   });
-  app.channels = lineup.channels.concat(home.channels(),
-    customs.map(function (c) {
-      return Object.assign({}, c, { custom: true });
-    })
-  );
+  const stations = defaultDial(lineup.channels.concat(LINK_CHANNELS, SECRET_STATIONS), customs);
+  app.channels = lineup.channels.concat(home.channels(), stations);
   app.channels.sort(chOrder);
   // The secret link-out stations (420, 555, 777): tuned by number only, never listed, never scheduled.
   LINK_CHANNELS.forEach(function (c) {
@@ -6001,6 +6109,10 @@ function skipTurnOn() {
   return true;
 }
 
+function promptCatalog() {
+  if (catalogChoice === null && app.state === "on" && !overlayOpen()) askCatalog();
+}
+
 function endTurnOn() {
   if (app.turnOnEnded) return;
   app.turnOnEnded = true;
@@ -6015,7 +6127,7 @@ function endTurnOn() {
   }
   // What's new waits until the picture is actually on screen.
   setTimeout(function () {
-    if (app.state === "on" && !overlayOpen()) showWhatsNew(false);
+    if (app.state === "on" && !overlayOpen() && !showWhatsNew(false)) promptCatalog();
   }, 1100);
 }
 
@@ -6143,6 +6255,14 @@ async function boot() {
       if (waitEl) waitEl.textContent = "NO SIGNAL · RETRYING";
       await wait(5000);
       if (waitEl) waitEl.textContent = "";
+    }
+  }
+  if (catalogChoice === true) {
+    try {
+      setExpanded(await fetchExpanded());
+    } catch (err) {
+      // A slow or missing catalog must never prevent the standard TV starting.
+      catalogChoice = null;
     }
   }
   await home.restore();

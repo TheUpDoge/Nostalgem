@@ -47,6 +47,7 @@ const phCtx = await browser.newContext({ viewport: { width: 390, height: 844 } }
 for (const ctx of [tvCtx, phCtx]) {
   await ctx.addInitScript((b) => {
     window.NostalGemRelayBrokers = b;
+    localStorage.setItem("nostalgem:expandedCatalog.v1", "true");
     localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0")); // no What's new page in the way
     // No WebRTC at all: the relay is the only way.
     window.RTCPeerConnection = undefined;
@@ -75,6 +76,7 @@ await ph.waitForFunction(() => window.NGRemote && window.NGRemote.state().status
 check((await ph.evaluate(() => window.NGRemote.state().status)) === "connected", "the phone links up through the relay");
 check(/via relay/.test(await ph.textContent("#link")), "…and says so: " + (await ph.textContent("#link")));
 await ph.waitForTimeout(800);
+await ph.waitForFunction(() => window.NGRemote.state().channels >= 197, null, {timeout:5000});
 check((await tv.evaluate(() => window.NP.state().phone.phones)) === 1, "the TV counts one phone");
 check(!!(await ph.evaluate(() => window.NGRemote.state().tv)), "the phone shows what's on the TV");
 

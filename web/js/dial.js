@@ -4,7 +4,7 @@
 //   A channel is typed as its number: 7, 33, 101, 202.
 //   A sub-channel as its number (two digits at least), then its sub: 5 0 1 is CH 50-1, 1 5 2 is CH 15-2,
 //   0 3 2 is CH 3-2 (as the guide writes it, 03-2). The short way, 3 2, still reaches CH 3-2 on a TV with
-//   no CH 32 of its own. 2 0 2 is CH 20-2 until a pack owns CH 202; then it is the pack. Channel up and
+//   no CH 32 of its own. 2 0 2 is CH 20-2. Old saves can contain both numbers. Channel up and
 //   down still reach CH 20-2 either way.
 //
 // The numbers: built-in channels 1–29 (with sub-channels), viewer-added 30–49, YouTube sub-channels 50–90,
@@ -102,23 +102,17 @@ export function typedLabel(channels, typed, missed) {
   return typed;
 }
 
-// Is a number already on this dial? It is when a channel has it, or when typing it reaches another
-// channel: 152 is how CH 15-2 is typed. CH 20's sub-channels are the exception. 202 is how CH 20-2 is
-// typed, but 200–209 stay free for packs: once a pack owns 202, typing it tunes the pack, and CH 20-2
-// stays on channel up and down.
+// Reserve 219 for the planned station. Protect every sub-channel's remote
+// digits, including 20-2 through 20-4, when allocating new pack numbers.
 export function numberTaken(channels, n) {
-  const k = String(n);
-  return channels.some(function (c) {
-    if (c.number === n) return true;
-    if (chKey(c) !== k) return false;
-    if (c.sub && c.number === 20 && n >= 200 && n <= 209) return false;
-    return true;
+  return n === 219 || channels.some(function (c) {
+    return c.number === n || chKey(c) === String(n);
   });
 }
 
 // Where a pack channel goes: the number it asks for when that's free. Otherwise the next free number after
 // it in its own range (wrapping around to the start of the range), then the other pack ranges: a pack's
-// channels stay together. null when every pack number is taken. A CH 20 sub-channel does not take 200–209.
+// channels stay together. null when every pack number is taken.
 export function packNumberFor(channels, wanted) {
   if (packNumberOk(wanted) && !numberTaken(channels, wanted)) return wanted;
   const home = PACK_RANGES.filter(function (r) {
