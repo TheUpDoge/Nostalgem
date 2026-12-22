@@ -97,6 +97,61 @@ export function typingDiff(was, now) {
   return { del: was.length - i, add: now.slice(i) };
 }
 
+// PeerJS JSON connections reject messages >= 16,300 UTF-8 bytes. Keep each
+// part well under that, even for emoji, and replace the phone list atomically.
+let guideSerial = 0;
+export function guideFrames(list) {
+  const encode = new TextEncoder();
+  const groups = [[]];
+  let size = 0;
+  for (const row of list) {
+    let item = row;
+    let bytes = encode.encode(JSON.stringify(item)).length + 1;
+    if (bytes > 12000) {
+      // A very long program title should not disconnect a phone.
+      item = Object.assign({}, row, {now: String(row.now || "").slice(0, 500)});
+      bytes = encode.encode(JSON.stringify(item)).length + 1;
+      if (bytes > 12000) continue;
+    }
+    if (size + bytes > 12000) {
+      groups.push([]);
+      size = 0;
+    }
+    groups[groups.length - 1].push(item);
+    size += bytes;
+  }
+  if (groups.length === 1) return [{t:"channels", list:groups[0]}];
+  const id = ++guideSerial;
+  return groups.map((part, index) => ({t:"channels", id, index, total:groups.length, list:part}));
+}
+
+// Relay messages can arrive out of order. Ignore duplicates and never show
+// an incomplete refresh. A new connection starts a new sequence.
+export function guideReceiver() {
+  let id = -1, parts = [], count = 0;
+  return function (msg) {
+    if (!Array.isArray(msg.list)) return null;
+    if (msg.total == null) {
+      parts = [];
+      return msg.list;
+    }
+    if (!Number.isInteger(msg.total) || msg.total < 2 || msg.total > 512 ||
+        !Number.isInteger(msg.index) || msg.index < 0 || msg.index >= msg.total ||
+        !Number.isInteger(msg.id) || msg.id < id) return null;
+    if (msg.id !== id) {
+      id = msg.id;
+      parts = new Array(msg.total);
+      count = 0;
+    }
+    if (parts.length !== msg.total || parts[msg.index]) return null;
+    parts[msg.index] = msg.list;
+    if (++count !== parts.length) return null;
+    const list = [].concat.apply([], parts);
+    parts = [];
+    return list;
+  };
+}
+
 // A file from the phone (a channel pack): at most FILE_MAX bytes, sent at most FILE_CHUNK base64 characters
 // at a time over the direct link, and RELAY_CHUNK through the relay, whose public brokers are less forgiving.
 // When not one piece gets answered the phone tries again in smaller pieces, down to FILE_SMALLEST. The TV
@@ -554,7 +609,7 @@ export class TvLink {
       if (self.o.onCalling) self.o.onCalling("");
       self.phonesChanged();
       self.sendTo(conn, Object.assign({ t: "state", clock: Date.now() }, self.o.snapshot()));
-      self.sendTo(conn, { t: "channels", list: self.o.channels() });
+      guideFrames(self.o.channels()).forEach(frame => self.sendTo(conn, frame));
     };
     if (conn.open) ready();
     else conn.on("open", ready);
@@ -619,7 +674,7 @@ export class TvLink {
       const list = JSON.stringify(this.o.channels());
       if (list !== this.lastChannels) {
         this.lastChannels = list;
-        this.send({ t: "channels", list: JSON.parse(list) });
+        guideFrames(JSON.parse(list)).forEach(frame => this.send(frame));
       }
     }
   }

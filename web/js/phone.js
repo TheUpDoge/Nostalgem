@@ -2,7 +2,7 @@
 // sends button presses straight to it over WebRTC, or through the relay (relay.js) when the two can't
 // reach each other directly, and shows what the TV reports back.
 
-import { cleanCode, peerIdFor, prettyCode, peerClass, peerOptions, linkReport, PROTOCOL, FILE_CHUNK, RELAY_CHUNK, FILE_SMALLEST, FILE_MAX, typingDiff } from "./link.js";
+import { guideReceiver, cleanCode, peerIdFor, prettyCode, peerClass, peerOptions, linkReport, PROTOCOL, FILE_CHUNK, RELAY_CHUNK, FILE_SMALLEST, FILE_MAX, typingDiff } from "./link.js";
 import { relayConnect, relaySupported, probeBrokers, pathsText } from "./relay.js";
 import { escapeHtml as esc, fmtDuration, pad2 } from "./util.js";
 import { parseSent, sentUrl, sentLabel, sharedLink, isAdult } from "./sendto.js";
@@ -269,6 +269,7 @@ function startRelay() {
 }
 
 // The link that carries messages from now on. The direct one is preferred: it replaces the relay.
+let receiveGuide = guideReceiver();
 function adopt(conn, kind) {
   if (r.conn === conn) return;
   const was = r.conn && r.conn.open ? r.conn : null;
@@ -282,6 +283,7 @@ function adopt(conn, kind) {
     }
     return;
   }
+  receiveGuide = guideReceiver();
   r.conn = conn;
   r.connKind = kind;
   if (was) {
@@ -386,7 +388,9 @@ function receive(m) {
     renderChannels();
     renderSearchStatus();
   } else if (m.t === "channels" && Array.isArray(m.list)) {
-    r.channels = m.list;
+    const rows = receiveGuide(m);
+    if (!rows) return;
+    r.channels = rows;
     renderChannels();
   } else if (m.t === "toast" && typeof m.text === "string") {
     toast(m.text);
