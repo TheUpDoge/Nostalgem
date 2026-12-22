@@ -158,9 +158,13 @@ class MainActivity : Activity() {
         }
         setContentView(stage)
         hideSystemBars()
-        web.loadUrl(SITE_URL)
-        // A slow network: don't sit on a black screen.
-        main.postDelayed({ if (!siteLoaded) useBundled() }, SITE_TIMEOUT_MS)
+        if (packageName.endsWith(".preview")) {
+            useBundled()
+        } else {
+            web.loadUrl(SITE_URL)
+            // A slow network: don't sit on a black screen.
+            main.postDelayed({ if (!siteLoaded) useBundled() }, SITE_TIMEOUT_MS)
+        }
         web.requestFocus()
     }
 

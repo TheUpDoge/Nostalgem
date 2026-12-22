@@ -54,6 +54,15 @@ android {
     }
 
     buildTypes {
+        // Preview builds install beside the normal TV app and use the bundled UI.
+        // CI generates a throwaway debug key, isolated from the release identity.
+        create("preview") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".preview"
+            versionNameSuffix = "-preview"
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+        }
         release {
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("sideload")

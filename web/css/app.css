@@ -3150,6 +3150,7 @@ body {
   line-height: 1;
 }
 .g-detail {
+  cursor: pointer;
   display: flex;
   gap: 1.4rem;
   padding: 1rem 0;
@@ -5613,3 +5614,56 @@ body {
 .card.cv-marquee .card-countlabel {
   align-self: start;
 }
+
+/* A twilight sky with the horizontal bands of a cable listings channel. */
+.menu.place-tonight {
+  background: radial-gradient(ellipse at 98% 0, #572660 0, transparent 49%),
+    linear-gradient(165deg, #122650, #100921 68%);
+  border-left-color: #70e6ff;
+}
+.place-tonight .m-title {
+  color: #ffe1a1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+.place-tonight .m-sub {
+  border-bottom: .13rem solid #ff7b99;
+  padding-bottom: .65rem;
+}
+.place-tonight .m-item:not(.focus):nth-child(odd) { background: rgba(127,206,255,.07); }
+.place-tonight .m-item.focus {
+  background: linear-gradient(100deg, #76305e, #41265d);
+  box-shadow: inset .25rem 0 #ffba86;
+  color: white;
+}
+.place-tonight .m-item .v {
+  max-width: 48%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu.place-home {
+  background: linear-gradient(165deg, #123647, #0b1d31 42%, #0c1024);
+  border-left: .18rem solid #83e7fb;
+}
+.place-home .m-title {
+  color: #a0ecff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+.place-home .m-sub {
+  padding-bottom: .65rem;
+  border-bottom: .12rem solid #ff994e;
+}
+.place-home .m-item.head { color: #ffb075; }
+.place-home .m-item:not(.focus):nth-child(odd) { background: rgba(95,191,230,.065); }
+.place-home .m-item.focus {
+  box-shadow: inset .25rem 0 #ff9c55;
+  background: #21546b;
+  color: white;
+}
+.place-home .m-item .v { color: #adeeff; }

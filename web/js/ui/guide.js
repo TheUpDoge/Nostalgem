@@ -59,6 +59,10 @@ export class Guide {
     });
     root.addEventListener("click", function (e) {
       if (self.drag.dragged()) return;
+      if (e.target.closest && e.target.closest(".g-detail")) {
+        self.handle({ type: "info" });
+        return;
+      }
       const cell = e.target.closest ? e.target.closest("[data-row]") : null;
       if (!cell) return;
       self.row = Number(cell.getAttribute("data-row"));
@@ -120,6 +124,7 @@ export class Guide {
   handle(a) {
     const n = this.deps.channels().length;
     const now = Date.now();
+    if (this.focusTime < now) this.focusTime = now;
     const f = this.focusedCell();
     switch (a.type) {
       case "up":
@@ -140,6 +145,9 @@ export class Guide {
       case "right":
         if (f && f.slotEndMs + 1 < now + MAX_AHEAD) this.focusTime = f.slotEndMs + 1;
         break;
+      case "info":
+        if (f) this.deps.onOptions(this.deps.channels()[this.row], f.progs);
+        return true;
       case "ok":
         this.select();
         return true;
@@ -164,6 +172,10 @@ export class Guide {
     const channels = d.channels();
     const now = Date.now();
     const len = this.winLen();
+    if (this.focusTime < now) {
+      this.focusTime = now;
+      this.winStart = Math.max(floor30(now), this.winStart);
+    }
     const winEnd = this.winStart + len;
     const h24 = d.clock24();
 
@@ -175,8 +187,9 @@ export class Guide {
     let detail = "";
     if (f && f.prog) {
       const it = f.prog.item;
-      const onNow = f.prog.startMs <= now && now < f.prog.slotEndMs;
-      const when = onNow
+      const onNow = f.prog.startMs <= now && now < f.prog.endMs;
+      const inBreak = f.prog.endMs <= now && now < f.prog.slotEndMs;
+      const when = inBreak ? "<b>STATION BREAK</b>" : onNow
         ? "<b>ON NOW</b> · " + Math.max(1, Math.ceil((f.prog.endMs - now) / 60000)) + " min left"
         : fmtClock(new Date(f.prog.startMs), h24) + " – " + fmtClock(new Date(f.prog.endMs), h24);
       const cell = this.focusedCell();
@@ -279,7 +292,7 @@ export class Guide {
         ["▲▼", "Channels"],
         ["◀▶", "Time"],
         ["OK", "Watch"],
-        ["CH±", "Page"],
+        ["Info", "Options"],
         ["Back", "Close"],
       ]) +
       "</div>";

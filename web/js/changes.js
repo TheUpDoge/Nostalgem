@@ -4,6 +4,32 @@
 
 export const CHANGES = [
   {
+    v: "1.22.0",
+    title: "Television eras and seven new channels",
+    items: [
+      "Menu ▸ Television eras or E on a keyboard. Pick a set from the 1970s through the 2000s, Neon Nights or Sodium. Turn Cabinet off for a full picture with the same guide.",
+      "CH 06-2 and 06-3 bring Case Files and Marquee Matinee. Try Shop Class, Gulf Wire and Open Water on 15-3 through 15-5.",
+      "On the radio dial, tune to 20-3 for Edgar Allan Poe or 20-4 for Dracula in chapter order. Read by LibriVox volunteers.",
+    ],
+  },
+  {
+    v: "1.21.0",
+    title: "Home Broadcast",
+    items: [
+      "Menu ▸ Home Broadcast turns your files into a TV or radio channel on CH 300–399. Pick filename order or shuffle. Your station keeps playing on the clock while you surf.",
+      "On Windows desktop the library remembers your folders. Rescan to update a station. In a supported browser, stations last until you reload or close the tab.",
+    ],
+  },
+  {
+    v: "1.20.0",
+    title: "Tonight on NostalGem",
+    items: [
+      "Menu ▸ Tonight shows what’s playing, what starts in the next hour and an evening pick per channel. Join live or start a recorded show from the top.",
+      "Guide ▸ Info opens program options. Tap the detail panel to do the same. Groups of shorts open into individual titles.",
+      "Choose an upcoming show to set a reminder. It appears on this set while it’s on, without changing the channel.",
+    ],
+  },
+  {
     v: "1.19.0",
     title: "Fast-forward, box sets, and packs from the web",
     items: [

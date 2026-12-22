@@ -27,14 +27,22 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
+      - name: Build a side-by-side preview from this pull request
+        if: github.event_name == 'pull_request'
+        run: |
+          gradle --no-daemon -p android-tv assemblePreview
+          cp android-tv/app/build/outputs/apk/preview/app-preview.apk nostalgem-preview.apk
       - name: Build the APK (bundles web/ inside it)
+        if: github.event_name != 'pull_request'
         run: gradle --no-daemon -p android-tv assembleRelease
       - name: Name it
+        if: github.event_name != 'pull_request'
         run: cp android-tv/app/build/outputs/apk/release/app-release.apk nostalgem.apk && ls -l nostalgem.apk
       - uses: actions/upload-artifact@v4
         with:
           name: nostalgem-apk
-          path: nostalgem.apk
+          path: nostalgem*.apk
+          if-no-files-found: error
       # Actions → Android TV app → Run workflow publishes a release, so this link always has the newest APK:
       #   https://github.com/<owner>/<repo>/releases/latest/download/nostalgem.apk
       - name: Publish a release

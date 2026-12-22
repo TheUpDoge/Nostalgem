@@ -46,7 +46,15 @@ import { parseSent, archivePlan, whyNot, QUEUE_MAX } from "./sendto.js";
 import { playlistIds } from "./youtube.js";
 import { escapeHtml as esc, slugify, fmtClock, fmtDuration, hash32, chLabel, chKey, chOrder, numberText } from "./util.js";
 
-const VERSION = "1.19.0";
+import { withSpecials } from "./specials.js";
+import { installSet, eraPage, eraById } from "./eras.js";
+import { homeBroadcast } from "./broadcast.js";
+import { createTonight } from "./tonight.js";
+import { desktopControls } from "./desktop.js";
+
+const VERSION = "1.22.0";
+const desktop = desktopControls(window.__TAURI__, V.toast);
+const BUNDLED_DESKTOP = desktop.length > 0;
 const NAME = "NostalGem";
 const params = new URLSearchParams(window.location.search);
 const ANDROID = params.get("tv") === "android";
@@ -55,10 +63,10 @@ const ON_TV = ANDROID || /SMART-TV|SmartTV|Web0S|WebOS|Tizen|NetCast|BRAVIA|HbbT
 // The TV app opens the published site, and falls back to its own copy when it can't reach it. That
 // copy's lineup is as old as the app, while the published one is rebuilt daily, so the copy asks for it.
 const ON_PAGES = window.location.href.indexOf(PAGES_BASE) === 0;
-const LIVE_LINEUP = ANDROID && !ON_PAGES ? PAGES_BASE + "data/lineup.json" : "";
+const LIVE_LINEUP = (ANDROID || BUNDLED_DESKTOP) && !ON_PAGES ? PAGES_BASE + "data/lineup.json" : "";
 const LINEUP_RECHECK = 3 * 3600 * 1000; // coming back to the app after this long: look for a newer lineup
 
-const DEFAULTS = { shape: "wide", crt: "light", fit: "contain", cc: "off", staticFx: "sound", bug: true, clock24: false, surf: "all", phone: false, region: "auto", look: "off", mix: "off", ambience: "off", lookQuality: "auto", liteLooks: {}, readMode: "auto", readPaper: "day", packIndex: "" };
+const DEFAULTS = { era: "original", cabinet: true, shape: "wide", crt: "light", fit: "contain", cc: "off", staticFx: "sound", bug: true, clock24: false, surf: "all", phone: false, region: "auto", look: "off", mix: "off", ambience: "off", lookQuality: "auto", liteLooks: {}, readMode: "auto", readPaper: "day", packIndex: "" };
 const SLEEP_STEPS = [0, 15, 30, 45, 60, 90, 120];
 // Whether this TV had used NostalGem before this start (for a welcome, or "what's new").
 const HAD_USED = load("settings", null) != null || load("last", null) != null || load("favs", null) != null;
@@ -141,6 +149,19 @@ const s = app.s;
 document.documentElement.classList.toggle("shape-43", s.shape === "43");
 
 const fx = new Static($("static"));
+const receiver = installSet(tv, s, fx, function (type) { handleAction({ type: type }); });
+function changeEra() {
+  receiver.apply();
+  saveSettings();
+  canvasLook.set(null);
+  applyLook();
+}
+function chooseEra() {
+  hideBanner();
+  guide.close();
+  menu.open(eraPage(s, changeEra));
+  updateBug();
+}
 const ambience = new Ambience();
 // Filter quality "auto": a filter that keeps the frame rate down gets its light version on this TV.
 const frameWatch = new FrameWatch(function (key) {
@@ -293,6 +314,11 @@ const guide = new Guide($("guide"), {
   clock24: function () {
     return s.clock24;
   },
+  onOptions: function (ch, programs) {
+    guide.close();
+    tonight.guideOptions(ch, programs);
+    updateBug();
+  },
   onTune: function (ch, prog) {
     guide.close();
     const now = Date.now();
@@ -309,7 +335,50 @@ const guide = new Guide($("guide"), {
   },
 });
 const menu = new Menu($("menu"), updateBug);
+const tonight = createTonight({
+  channels: visibleChannels, timeline: timelineFor, time: airingText,
+  open: function (page) { menu.open(page); },
+  push: function (page) { menu.push(page); },
+  pop: function () { menu.pop(); },
+  tune: tuneTo, play: watchFromStart, toast: V.toast,
+});
 const dialog = new Dialog($("dialog"));
+const home = homeBroadcast({
+  core: BUNDLED_DESKTOP ? window.__TAURI__.core : null,
+  menu: menu, dialog: dialog, toast: V.toast, tune: tuneTo, play: watchFromStart,
+  all: function () { return app.channels; },
+  replace: replaceLocal,
+});
+
+function replaceLocal(old, next) {
+  const cur = current();
+  const last = app.channels[app.last];
+  clearTimeout(app.surfTimer);
+  app.pendingIdx = -1;
+  if (old) {
+    app.channels = app.channels.filter(function (ch) { return ch !== old; });
+    delete app.timelines[old.slug];
+    if (!next) {
+      tonight.removeStation(old.slug);
+      app.favs.delete(old.slug);
+      app.hidden.delete(old.slug);
+    }
+    old.items.forEach(function (it) { delete app.bad[programKey(it)]; });
+    save("bad", app.bad);
+    app.badSet = null;
+  }
+  if (next) {
+    app.channels.push(next);
+    app.hidden.delete(next.slug);
+  }
+  app.channels.sort(chOrder);
+  if (!visibleChannels().length) app.hidden.delete(app.channels[0].slug);
+  app.idx = app.channels.indexOf(cur);
+  app.last = app.channels.indexOf(last);
+  if (next || app.idx < 0) tuneTo(next || visibleChannels()[0]);
+  saveLists();
+}
+
 // The Reading Room's reader (see the Reading Room below).
 const reader = new Reader($("reader"), {
   pages: loadPages,
@@ -426,7 +495,7 @@ function toggleRegion() {
 function timelineFor(ch) {
   let tl = app.timelines[ch.slug];
   if (!tl) {
-    tl = makeTimeline(ch, { gap: app.lineup.gap, epoch: Date.parse(app.lineup.epoch), skip: badSet() });
+    tl = makeTimeline(ch, { gap: app.lineup.gap, epoch: (ch.local && ch.epoch) || Date.parse(app.lineup.epoch), skip: badSet() });
     app.timelines[ch.slug] = tl;
   }
   return tl;
@@ -441,13 +510,14 @@ function sortChannels() {
 
 // ---------- tuning ----------
 function staticBurst(ms) {
-  if (s.staticFx !== "off") fx.burst(ms);
+  if (s.staticFx !== "off") fx.burst(ms, !player.muted);
 }
 
 function tuneTo(ch, opts) {
   const o = opts || {};
   const i = app.channels.indexOf(ch);
   if (i < 0) return;
+  receiver.tune(chLabel(ch), ch.number);
   if (i !== app.idx) {
     app.last = app.idx;
     app.idx = i;
@@ -3268,6 +3338,7 @@ function cycler(label, key, options, after) {
 
 function rootPage() {
   return {
+    stableLabels: true,
     title: function () {
       const ch = current();
       return "CH " + chLabel(ch) + " · " + ch.name;
@@ -3373,7 +3444,18 @@ function rootPage() {
           return "close";
         },
       });
+      list.push({
+        label: "Television eras", sub: true,
+        value: function () { return eraById(s.era).name; },
+        ok: function () { menu.push(eraPage(s, changeEra)); },
+      });
+      desktop.forEach(function (item) { list.push(item); });
       list.push({ head: true, label: "Channels" });
+      list.push({
+        label: "Tonight", sub: true,
+        value: "Shows & reminders",
+        ok: function () { menu.push(tonight.home()); },
+      });
       list.push({
         label: "🔢 Number pad",
         ok: function () {
@@ -3418,6 +3500,11 @@ function rootPage() {
         ok: function () {
           menu.push(channelsPage());
         },
+      });
+      if (!ON_TV || BUNDLED_DESKTOP || appCan("files")) list.push({
+        label: "Home Broadcast", sub: true,
+        value: BUNDLED_DESKTOP ? "Local library" : "Local files",
+        ok: function () { menu.push(home.page()); },
       });
       list.push({
         label: "Add a channel",
@@ -5139,6 +5226,7 @@ function showHelp() {
     ["", "Back to live after pausing or rewinding", "L"],
     ["⏪ ⏩", "Rewind (10 s, 30 s) and fast-forward (2×, 4×, 8×)", "[ and ]"],
     ["", "Sound on / off", "M"],
+    ["TV", "Television eras and cabinet", "E"],
     ["🎨", "Next picture filter (a controller's Y button too)", "V"],
     ["📱", "Use your phone as the remote: Menu ▸ Phone remote", ""],
   ];
@@ -5416,6 +5504,9 @@ function rootAction(a) {
       cycleCc(1);
       V.toast("Subtitles: " + ccValue());
       break;
+    case "era":
+      chooseEra();
+      break;
     case "look":
       setLook(nextLook(lookId(), 1).id);
       break;
@@ -5686,7 +5777,7 @@ function resume() {
 // Back in the app after a while: if the website has a newer lineup, switch to it now, while the viewer
 // is just settling in. A late answer is kept for the next start instead of interrupting a program.
 function refreshLineup() {
-  if (!ANDROID || !app.lineup || Date.now() - app.lineupCheckedAt < LINEUP_RECHECK) return;
+  if ((!ANDROID && !BUNDLED_DESKTOP) || !app.lineup || Date.now() - app.lineupCheckedAt < LINEUP_RECHECK) return;
   app.lineupCheckedAt = Date.now();
   const asked = Date.now();
   loadLineup({ bundled: "data/lineup.json", live: LIVE_LINEUP })
@@ -5729,7 +5820,7 @@ window.NP = {
     })[0];
     return ch
       ? (ch.items || []).map(function (it) {
-          return { t: it.t, u: it.u || "", id: it.id };
+          return { t: it.t, u: it.local ? "" : it.u || "", id: it.id };
         })
       : null;
   },
@@ -5752,7 +5843,7 @@ window.NP = {
       label: ch ? chLabel(ch) : "",
       name: ch ? ch.name : "",
       program: it ? it.t : "",
-      link: it && it.u ? it.u : "",
+      link: it && !it.local && it.u ? it.u : "",
       slotEnd: player.slot ? player.slot.slotEndMs : 0,
       channels: app.channels.length,
       overlay: dialog.isOpen ? "dialog" : menu.isOpen ? "menu" : guide.isOpen ? "guide" : "",
@@ -5805,6 +5896,7 @@ function tick() {
   ambience.setActive(app.state === "on" && !app.suspended && !player.muted);
   watchFrames();
   clubTick(now);
+  if (app.state === "on" && !app.suspended) tonight.tick(now);
   sentTick();
   syncTouch();
   if (app.pairOpen && app.ticks % 4 === 0) pairStatus(); // relay servers coming and going
@@ -5845,6 +5937,7 @@ function tick() {
 
 // ---------- lineup ----------
 function applyLineup(lineup, source) {
+  lineup = withSpecials(lineup);
   app.lineup = lineup;
   app.country = tvCountry();
   app.badSet = null;
@@ -5867,7 +5960,7 @@ function applyLineup(lineup, source) {
   customs.forEach(function (c) {
     Object.assign(app.about, c.about || {});
   });
-  app.channels = lineup.channels.concat(
+  app.channels = lineup.channels.concat(home.channels(),
     customs.map(function (c) {
       return Object.assign({}, c, { custom: true });
     })
@@ -6052,6 +6145,7 @@ async function boot() {
       if (waitEl) waitEl.textContent = "";
     }
   }
+  await home.restore();
   applyLineup(got.lineup, got.source);
   // The tuner no longer waits for the start-up card, so a station break can be on screen before these two
   // files are in: when one arrives, a break card that's up is drawn again with it.
@@ -6112,7 +6206,7 @@ async function boot() {
   setInterval(tick, 500);
   if (s.phone) link.start();
 
-  if ("serviceWorker" in navigator && window.location.protocol === "https:" && !ANDROID) {
+  if ("serviceWorker" in navigator && window.location.protocol === "https:" && !ANDROID && !BUNDLED_DESKTOP) {
     navigator.serviceWorker.register("sw.js").catch(function () {
       /* works without it */
     });

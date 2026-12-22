@@ -15,15 +15,18 @@ export class Static {
     this.raf = 0;
     this.last = 0;
     this.sound = true;
+    this.frequency = 3200;
+    this.speed = 1;
     this.audio = null;
     this.noiseBuf = null;
   }
 
-  // Show snow for at least `ms`.
-  burst(ms) {
+  // Era sets the length and timbre of the initial tuning burst.
+  burst(ms, audible) {
+    ms = (ms || 350) * this.speed;
     this.until = Math.max(this.until, now() + (ms || 350));
     this.start();
-    if (this.sound) this.hiss(Math.min(ms || 350, 600));
+    if (this.sound && audible !== false) this.hiss(Math.min(ms || 350, 600));
   }
 
   // Keep snowing until release(): while a channel is still tuning.
@@ -89,7 +92,7 @@ export class Static {
       src.buffer = this.noiseBuf;
       const filter = ctx.createBiquadFilter();
       filter.type = "bandpass";
-      filter.frequency.value = 3200;
+      filter.frequency.value = this.frequency;
       filter.Q.value = 0.6;
       const gain = ctx.createGain();
       const t0 = ctx.currentTime;
