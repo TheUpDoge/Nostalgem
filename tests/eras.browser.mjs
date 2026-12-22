@@ -101,6 +101,20 @@ try {
   await page.keyboard.press("Enter");
   await page.keyboard.press("Escape");
   assert.equal(await page.getAttribute("#tv","data-era"),"original");
+  for (const [key,name] of [["151","Nickelodeon: SNICK Night"],["167","Saturday Night Live"],["170","Dragon Ball Z Kai"],["182","The Addams Family"],["183","The Munsters"],["199","Dick Van Dyke"]]) {
+    for (const digit of key) await page.keyboard.press(digit);
+    await page.waitForFunction(expected=>window.NP.state().name===expected,name,{timeout:4500});
+  }
+  await page.keyboard.press("o");
+  await select("Recent channels");
+  await select("CH 183");
+  await page.waitForFunction(()=>window.NP.state().name==="The Munsters");
+  await boot();
+  await page.waitForFunction(()=>window.NP.state().mode==="playing");
+  await page.keyboard.press("o");
+  await select("Program source");
+  await page.waitForSelector("#dialog .link-qr svg",{timeout:5000});
+  assert.match(await page.getAttribute("#dialog a","href"),/^https:\/\/archive\.org\/details\//);
   assert.deepEqual(errors, []);
-  console.log("Receiver controls, reload, portrait layout and all seven new channels passed.");
+  console.log("Receiver controls, built-ins, default packs, recent channels and source QR passed.");
 } finally { await browser.close(); }

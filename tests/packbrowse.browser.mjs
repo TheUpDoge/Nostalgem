@@ -26,14 +26,14 @@ const LIST = {
   title: "Test add-ons",
   updated: "2026-11-14",
   packs: [
-    { name: "Browse Westerns", file: "browse-westerns.json", channels: [{ number: 44, name: "Browse Westerns" }], programs: 1, about: "Cowboys, from a list." },
-    { name: "Browse Bundle", file: "bundle.zip", channels: [{ number: 45, name: "Bundle One" }, { number: 43, name: "Bundle Two" }], programs: 2 },
+    { name: "Browse Westerns", file: "browse-westerns.json", channels: [{ number: 30, name: "Browse Westerns" }], programs: 1, about: "Cowboys, from a list." },
+    { name: "Browse Bundle", file: "bundle.zip", channels: [{ number: 31, name: "Bundle One" }, { number: 32, name: "Bundle Two" }], programs: 2 },
   ],
 };
 const FILES = {
   "/list/index.json": JSON.stringify(LIST),
-  "/list/browse-westerns.json": pack("Browse Westerns", 44, "test_browse_a"),
-  "/list/bundle.zip": Buffer.from(makeZip([{ name: "one.json", data: pack("Bundle One", 45, "test_browse_a") }, { name: "two.json", data: pack("Bundle Two", 43, "test_browse_b") }])),
+  "/list/browse-westerns.json": pack("Browse Westerns", 30, "test_browse_a"),
+  "/list/bundle.zip": Buffer.from(makeZip([{ name: "one.json", data: pack("Bundle One", 31, "test_browse_a") }, { name: "two.json", data: pack("Bundle Two", 32, "test_browse_b") }])),
 };
 const site = createServer(async (q, s) => {
   const path = new URL(q.url, "http://x").pathname;
@@ -111,24 +111,24 @@ check(/doesn't look like a web address/.test(await dialogText()), "an address th
 await page.fill("#dialog input", base + "list/index.json");
 await btn(/Save/, 1200);
 menuText = await page.textContent("#menu");
-check(/Test add-ons/.test(menuText) && /Browse Westerns\s*CH 44 · 1 program/.test(menuText) && /Browse Bundle\s*CH 45, 43 · 2 programs/.test(menuText) && /2 packs · updated 2026-11-14/.test(menuText), "saved, the list opens: its packs with their channels and programs: " + menuText.replace(/\s+/g, " ").slice(0, 140));
+check(/Test add-ons/.test(menuText) && /Browse Westerns\s*CH 30 · 1 program/.test(menuText) && /Browse Bundle\s*CH 31, 32 · 2 programs/.test(menuText) && /2 packs · updated 2026-11-14/.test(menuText), "saved, the list opens: its packs with their channels and programs: " + menuText.replace(/\s+/g, " ").slice(0, 140));
 check((await st()).overlay === "menu", "…as a page of the menu, scrolled with the remote like the rest");
 
 // ---------- a pack from it ----------
 await page.click('#menu .m-item:has-text("Browse Westerns")');
 await page.waitForTimeout(300);
 let d = await dialogText();
-check(/Cowboys, from a list\./.test(d) && /CH 44 · Browse Westerns/.test(d) && /Load this pack/.test(d), "a pack's page says what it is and what it adds");
+check(/Cowboys, from a list\./.test(d) && /CH 30 · Browse Westerns/.test(d) && /Load this pack/.test(d), "a pack's page says what it is and what it adds");
 await btn(/Load this pack/, 1500);
 d = await dialogText();
-check(/Load this pack\?/.test(d) && /Browse Westerns/.test(d) && /CH 44/.test(d), "Load this pack fetches it and asks the same \"Load this pack?\" as a file: " + d.replace(/\s+/g, " ").slice(0, 100));
+check(/Load this pack\?/.test(d) && /Browse Westerns/.test(d) && /CH 30/.test(d), "Load this pack fetches it and asks the same \"Load this pack?\" as a file: " + d.replace(/\s+/g, " ").slice(0, 100));
 await page.evaluate(() => {
   const b = Array.from(document.querySelectorAll("#dialog button")).find((x) => /^Load/.test(x.textContent.trim()));
   if (b) b.click();
 });
-await page.waitForFunction(() => window.NP.state().channel === 44, null, { timeout: 20000 }).catch(() => {});
+await page.waitForFunction(() => window.NP.state().channel === 30, null, { timeout: 20000 }).catch(() => {});
 let s = await st();
-check(s.channel === 44 && s.name === "Browse Westerns", `…and OK puts it on the air (CH ${s.channel} ${s.name})`);
+check(s.channel === 30 && s.name === "Browse Westerns", `…and OK puts it on the air (CH ${s.channel} ${s.name})`);
 
 // ---------- a .zip from it, from the menu again (the list is kept for a while) ----------
 await toPacks();

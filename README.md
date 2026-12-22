@@ -2,10 +2,10 @@
 
 [2.0 development preview and Windows build notes](PREVIEW.md)
 
-Retro cable TV. 72 channels that run 24/7, with Westerns at the top of the dial, plus serials, noir,
+Retro cable TV. 197 scheduled channels that run 24/7, with Westerns at the top of the dial, plus serials, noir,
 creature features, cartoons, sitcoms, game shows, newsreels, Apollo films, *The Computer Chronicles* and
 old-time radio streamed from the [Internet Archive](https://archive.org)'s public collections, and a block
-of official YouTube channels from CH 50 up. Free and non-commercial: see the [Disclaimer](#disclaimer).
+of official YouTube channels on CH 50–90. Free and non-commercial: see the [Disclaimer](#disclaimer).
 
 Like real broadcast TV, every channel follows a schedule set by the clock. Tune in and you join
 whatever's already on, mid-scene, at the same moment as every other TV tuned to that channel.
@@ -453,15 +453,15 @@ pack ▸ Browse the pack list. The full format is in [PACKS.md](PACKS.md), with 
 example in [packs/example-pack.json](packs/example-pack.json) (a western-features channel
 built from the same Archive query as CH 1 High Noon).
 
-Two packs ship with the repo: [1980s Sci-Fi — Public Domain](packs/1980s-sci-fi-pd.json)
+The [default pack index](packs/PACK-INDEX.md) lists 125 additional channels compiled from 94 packs. These are built in. Menu → Recent channels revisits up to eight stations from this session. During playback, Menu → Program source shows the Archive or YouTube page and a QR code for your phone.
+
+Two optional packs also ship with the repo: [1980s Sci-Fi — Public Domain](packs/1980s-sci-fi-pd.json)
 (CH 30: 33 public-domain sci-fi features; CH 31: 45 Shuttle-era NASA and space-age films)
 and [1990s Horror — Public Domain](packs/1990s-horror-pd.json) (CH 32: 36 public-domain
 horror features), plus a [library catalog](web/data/library-catalog.json) of public-domain
-books and Golden Age comics, on the Reading Room's catalog shelves. The 1980s/90s features
-themselves are still under copyright, so they can't ship in a public pack — those live
-on your own TV by pack, if you choose.
+books and Golden Age comics, on the Reading Room's catalog shelves.
 
-Packs are your choice on your own TV. They never change `web/data/lineup.json`.
+Additional packs you import stay on your TV. If you previously installed a default pack, your saved copy keeps its programs and moves to the new number where needed.
 
 ### House bumpers
 
@@ -623,12 +623,7 @@ channel work.
 
 ## About the programming
 
-Everything on the Archive channels plays straight from the Internet Archive. Most of it is in the
-public domain or openly licensed. The lineup builder skips lending-library items, anything dated after
-1977 (except NASA and Creative Commons sources), and items whose files carry the fingerprints of ripped
-commercial releases. It also keeps adult titles and a short list of notoriously hateful cartoons and
-films off the air. That filtering is a good-faith effort, not a guarantee. To take something off, add it
-to `exclude` in `channels.json` and rebuild.
+The Archive channels stream directly from the Internet Archive. The search builder uses a 1977 cutoff with exceptions and skips likely commercial rips. The default packs are separate, curated lists of specific item IDs. They include later copyrighted material and complete series, use their own year limits and retain content and access filters. Neither the presence of an Archive item nor a metadata license field establishes permission. Check rights before distribution. To remove a curated item, remove its ID from all entries in `packs/defaults.json` and regenerate the pack schedule. Content filters cannot review individual scenes.
 
 Some of these films are a century old and show the attitudes of their time.
 

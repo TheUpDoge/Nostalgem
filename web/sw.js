@@ -1,6 +1,6 @@
 // Keeps a copy of the set itself (HTML, CSS, JS, fonts, lineup) so it still starts on a flaky
 // connection. Programs stream from archive.org and are never cached.
-const VERSION = "ng-1.22.0";
+const VERSION = "ng-1.23.0";
 const SHELL = [
   "./",
   "index.html",
@@ -8,6 +8,8 @@ const SHELL = [
   "css/eras.css",
   "js/eras.js",
   "js/specials.js",
+  "js/defaults.js",
+  "js/default-stations.js",
   "css/boot-treasure.css",
   "js/main.js",
   "js/tonight.js",

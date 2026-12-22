@@ -64,11 +64,9 @@ work, then delete the channel from Menu ▸ Channel lineup if you don't want it.
   TV, the channel takes the next free number after it in the same range (then the other ranges)
   instead, and the TV says so. Taken includes what typing a number reaches: **111** is a secret
   station, and **152** and **172** are how CH 15-2 and CH 17-2 are typed, so a pack asking for one
-  of those moves along too. **200–209 are not taken by CH 20's sub-channels.** CH 20-2 (The Witching
-  Hour) is typed 2 0 2, but a pack that asks for 202 lands on 202. Typing 2 0 2 tunes that pack;
-  with no pack on that number, it still tunes CH 20-2. Channel up and down still reach the
-  sub-channel either way. A three-digit channel reads as itself on the TV: typing 1 0 1 shows
-  **CH 101**, and 2 0 2 shows **CH 202** when a pack owns it.
+  of those moves along too. CH 20-2 to 20-4 also reserve 202–204. CH 219 is held for a future
+  station. See the [default pack index](packs/PACK-INDEX.md) for current assignments.
+  Home Broadcast uses 300–399.
 - `kind` — `"video"` (MP4) or `"audio"` (MP3, shown as radio). Default `"video"`.
 - `tagline`, `icon`, `color` — as in `web/data/channels.json`. `color` should look like `#ff9f1c`.
 - `minMinutes`, `maxMinutes` — programs shorter or longer than these are left out.

@@ -4,6 +4,15 @@
 
 export const CHANGES = [
   {
+    v: "1.23.0",
+    title: "Channel packs on the dial",
+    items: [
+      "Find the new TV, film and radio stations in the guide. No ZIP import needed.",
+      "Recent channels shows your last eight stops. Program source gives you a QR code for the original listing.",
+      "Type 151 for SNICK Night, 167 for Saturday Night Live and 170 for Dragon Ball Z Kai. Existing imports keep their own programs.",
+    ],
+  },
+  {
     v: "1.22.0",
     title: "Television eras and seven new channels",
     items: [

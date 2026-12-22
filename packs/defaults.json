@@ -1,0 +1,4200 @@
+{
+  "1980s-action-personal.json": {
+    "channels": [
+      {
+        "color": "#ff7b00",
+        "filesPerItem": 1,
+        "icon": "💥",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 200,
+        "maxYear": 1990,
+        "minMinutes": 40,
+        "name": "80s Action Features",
+        "number": 43,
+        "sources": [
+          {
+            "items": [
+              "first-blood-1982-2160p-4-k-blu-ray-5.1",
+              "rambo-first-blood-part-2-1985",
+              "Popcornarchive-ramboIii1988",
+              "beverly-hills-cop-720p",
+              "big-trouble-little-china",
+              "bloodsport.-1988",
+              "kickboxer_202508",
+              "karate-kid-nbc-sunday-night-movie-march-2-1987",
+              "the.-karate.-kid.-part.-ii.-1986.2160p.-4-k.-blu-ray.x-265.10bit.-aac-5.1-yts.-mx",
+              "the.-karate.-kid.-part.-iii.-1989.2160p.-4-k.-blu-ray.x-265.10bit.-aac-5.1-yts.-mx",
+              "rocky-iii-hd-720p",
+              "watch-movie-rocky-iv-1985-on-lookmovie-2-in-1080p-high-definition",
+              "raidersofthelostarkchektvvictoriabcwoc",
+              "red-heat",
+              "licence-to-kill_202502",
+              "the-living-daylights_202502",
+              "octopussy_202501",
+              "a-view-to-a-kill_202502",
+              "missing-in-action_202404",
+              "missing-in-action-2-the-beginning-1985",
+              "missing-in-action-3-1987-88_202202041",
+              "the-delta-force-1986",
+              "delta-force-2-operation-stranglehold",
+              "invasion-u.-s.-a",
+              "code-of-silence_202312",
+              "nico-above-the-law-1988",
+              "movihub.net-hard.-to.-kill.-1990",
+              "videos-marked-for-death-1990-welcome-to-the-movies-and-television-ok.-ru-3",
+              "3_20260530",
+              "cobra-1986-film",
+              "next-of-kin-1989-1hr-48min",
+              "SLYSOFRR",
+              "american-ninja-1985",
+              "best-of-the-best-1989-blu-ray-v-2-high-fzmovies.net-4790d-049e-7d-0fb-392e-4a-6024a-6f-7875b_202408",
+              "no-retreat-no-surrender-u.-s.-cut",
+              "no.-retreat-no-surrender-3-blood-brothers-1990",
+              "stakeout-1987-vhs-rip",
+              "48hrs-kdlt-3.2.86deraq",
+              "lone-wolf-mc-quade-philly-57-1991"
+            ]
+          }
+        ],
+        "tagline": "The big 80s action — Rambo, Rocky, Bond, Seagal, Van Damme, Stallone"
+      }
+    ],
+    "pack": "1980s Action — Personal",
+    "version": 1
+  },
+  "1980s-cult-sci-fi-horror-personal.json": {
+    "pack": "1980s Cult Sci-Fi & Horror — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "name": "80s Cult Shelf",
+        "number": 34,
+        "kind": "video",
+        "tagline": "Videodrome, Repo Man, Re-Animator, Lost Boys, Near Dark, Fright Night, Poltergeist",
+        "icon": "📼",
+        "color": "#ff9f1c",
+        "minMinutes": 40,
+        "maxMinutes": 200,
+        "maxItems": 50,
+        "filesPerItem": 1,
+        "maxYear": 1990,
+        "sources": [
+          {
+            "items": [
+              "el-vuelo-del-navegante-1986",
+              "Repo.Man.ZOV",
+              "videodrome-1983_202601",
+              "buckaroobanzai",
+              "night.-of.-the.-comet.-1984",
+              "cherry-2000-1987_202412",
+              "leviathan_202102",
+              "monstervision-critters",
+              "the-hidden-1987_202504",
+              "TheReturnOfTheLivingDead",
+              "re-animator_202402",
+              "fright.-night.-1985.1080p.-blu-ray.x-264-yts.-ag",
+              "near-dark-1987_202403",
+              "the-lost-boys-1987_202511",
+              "7.0-hell-raiser-1987-clive-barker",
+              "the-monster-squad-1987_202509",
+              "gate_20221003",
+              "Poltergeist1982.MP4"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "1980s-horror-personal.json": {
+    "channels": [
+      {
+        "color": "#8b0000",
+        "filesPerItem": 1,
+        "icon": "🔪",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 200,
+        "maxYear": 1990,
+        "minMinutes": 40,
+        "name": "80s Horror Features",
+        "number": 44,
+        "sources": [
+          {
+            "items": [
+              "halloween-ii-1981-544p-24",
+              "halloween.iii.season.of.the.witch.1982",
+              "friday-the-13th-1980_202601",
+              "friday-the-13th-part-ii-amc-fear-fest-woc",
+              "friday-the-13th-part-iii-amc-fear-fest-woc",
+              "a-nightmare-on-elm-street-1984_20260131",
+              "a-nightmare-on-elm-street-2-freddys-revenge_202411",
+              "a-nightmare-on-elm-street-3-dream-warriors_1987",
+              "evil-dead-1981-vhs-rip",
+              "evil-dead-ii-dead-by-dawn-1987-widescreen",
+              "childs-play-1988_202605",
+              "creepshow-1982_202606",
+              "creepshow-2-1983",
+              "the.-fog.-1980.720p.-blu-ray.x-264.-yify",
+              "thehowling1981_202002",
+              "an-american-werewolf-in-london-1981-35mm-4-k-transfer-1920x-1080-24fps-progressive-25mb",
+              "pumpkinhead-1989",
+              "night-of-the-demons-1988",
+              "the.-burning.-1981.1080p.-blu-ray.x-264.-yify",
+              "my-bloody-valentine-1981_202408",
+              "slumber-party-massacre_202404",
+              "silent-night-deadly-night_202306",
+              "the-prowler_202602",
+              "pieces-1982_202509",
+              "chopping-mall-1986_202408",
+              "house-1986-vhs-riip",
+              "waxwork-1988_202510",
+              "the-hitcher",
+              "the-mutilator-1984_202507",
+              "the-initiation-1984-movie",
+              "april-fools-day-1986_202604",
+              "the-funhouse-1981_202509",
+              "motel-hell-1980",
+              "untitled-9_202109",
+              "poltergeist-3-1988"
+            ]
+          }
+        ],
+        "tagline": "Slashers and screams — Halloween, Friday the 13th, Nightmare, Evil Dead"
+      }
+    ],
+    "pack": "1980s Horror — Personal",
+    "version": 1
+  },
+  "1980s-sci-fi-personal.json": {
+    "pack": "1980s Sci-Fi — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "name": "80s Sci-Fi Features",
+        "number": 33,
+        "kind": "video",
+        "tagline": "The big ones — BTTF, Terminator, E.T., Ghostbusters, RoboCop, Tron, Dune",
+        "icon": "🚀",
+        "color": "#ff5a3c",
+        "minMinutes": 40,
+        "maxMinutes": 200,
+        "maxItems": 50,
+        "filesPerItem": 1,
+        "maxYear": 1990,
+        "sources": [
+          {
+            "items": [
+              "back-to-the-future-trilogy",
+              "back.-to.-the.-future.-part.-ii.-1989.2160p.-4-k.-blu-ray.x-265.10bit.-aac-5.1-yts.-mx",
+              "back.-to.-the.-future.-part.-iii.-1990.2160p.-4-k.-blu-ray.x-265.10bit.-aac-5.1-yts.-mx",
+              "TheTerminator-1984",
+              "e.-t.-l-extra-terrestre-1982",
+              "star-wars-the-empire-strikes-back-1995-vhs-rip",
+              "return-of-the-jedi-4-k-83",
+              "robocop-1987_202511",
+              "the-thing_202010",
+              "tron-1982-4-k-hdr",
+              "dune_20230407",
+              "mad-max-2-the-road-warrior-1981",
+              "ghostbusters-from-the-original-vhs-release-in-1985",
+              "the-fly-1986_202204",
+              "FlashGordonTheMovie",
+              "escape-from-new-york-1981-john-carpenter-1080p",
+              "the-running-man_202510",
+              "they-live_202404",
+              "1990-total-recall-1990-carolco-vhs-480p-h-264",
+              "vhs-tape-innerspace-1987",
+              "the.-abyss.-1989.1080p.-webrip.x-264.-aac-5.1-yts.-mx",
+              "short.circuit.1986.2160p",
+              "batteries-not-included-1987_202605",
+              "the-last-starfighter-1984_202601",
+              "explorers_202301",
+              "spaceballs1987",
+              "the-philadelphia-experiment-1984-svengoolie-clean-copy",
+              "enemy-mine_202501",
+              "brazil_20240527",
+              "2010.the.year.we.make.contact.1984",
+              "cocoon-1985-1080p",
+              "weird.-science.-1985.720p.-blu-ray.x-264.-yify",
+              "real-genius-1985-rca-vhs-rip"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "1990s-action-personal.json": {
+    "channels": [
+      {
+        "color": "#ff9f1c",
+        "filesPerItem": 1,
+        "icon": "🧨",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 200,
+        "maxYear": 2000,
+        "minMinutes": 40,
+        "name": "90s Action Features",
+        "number": 45,
+        "sources": [
+          {
+            "items": [
+              "terminator-2_202607",
+              "speed-1994_202410",
+              "the-rock-1996-rated-r-full-movie",
+              "con-air-1997",
+              "face-off-1997",
+              "true-lies-1994-d-theater",
+              "bad-boys-1995_202601",
+              "the-fugitive-1993_202409",
+              "1996-02-01-patriot-games-abc-thursday-night-movie-full-movie-with-commercials-katu-2-portland-or",
+              "air-force-one-1997_202409",
+              "demolition.-man.-1993.720p.-brrip.x-264.-yify",
+              "last-action-hero.720p.-blu-ray.x-264.-yify",
+              "last-boy-scout",
+              "tokeletes-celpont-1993-hard-target",
+              "timecop_1994",
+              "under-siege-1992-remastered-1080p-blu-ray-hevc-x-265-5.1-bone",
+              "14211_202509",
+              "tomorrow-never-dies_202502",
+              "mission-impossible-1_202606",
+              "heat-1995_202610",
+              "desperado-1995_202409",
+              "el-mariachi-vhs-1993",
+              "the.-long.-kiss.-goodnight.-1996.720p.-blu-ray.x-264.950-mb-pahe.in",
+              "the-specialist-1994_202402",
+              "judgment-night-1993",
+              "striking-distance-khoang-cach-tri-mang-1993-netflix-version",
+              "low-down-dirty-shame",
+              "cliffhanger-1993_202309",
+              "point-break_202312",
+              "robocop-2_202411",
+              "rush-hour-1998_202606",
+              "the-mask-of-zorro-1998-720p-antonio-banderas-catherine-zeta-jones-anthony-hopkins",
+              "passenger-57"
+            ]
+          }
+        ],
+        "tagline": "90s action — T2, Speed, The Rock, Face/Off, True Lies"
+      }
+    ],
+    "pack": "1990s Action — Personal",
+    "version": 1
+  },
+  "1990s-horror-personal.json": {
+    "pack": "1990s Horror — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "name": "90s Horror Features",
+        "number": 35,
+        "kind": "video",
+        "tagline": "Scream, Blair Witch, Candyman, Se7en, Silence of the Lambs, The Craft, Halloween 4–6, F13 VII–VIII",
+        "icon": "🔪",
+        "color": "#c1121f",
+        "minMinutes": 40,
+        "maxMinutes": 200,
+        "maxItems": 50,
+        "filesPerItem": 1,
+        "maxYear": 2000,
+        "sources": [
+          {
+            "items": [
+              "scream-1996-unrated-dir-cut-blu-ray-10-bit-1080p-dd-5.1-h-265-d-3g",
+              "i-know-what-you-did-last-summer-1997",
+              "blairwitch-project_202409",
+              "TheSixthSense1999720pWWW.DesiPirates.TKBRRipDualAudioHindiEnglish",
+              "candyman-1992-1080p",
+              "candyman-farewell-to-the-flesh-1995-vhs-rip",
+              "the-craft-1996_202508",
+              "dracula.-1992.1080p.-blu-ray.x-264.-yify",
+              "the-silence-of-the-lambs-1991_202405",
+              "se7en.1995.remastered.720p.bluray.x264.yify_202404",
+              "misery-1990-1080p-blu-ray",
+              "stephen-kings-it-1990-2023-restoration",
+              "childs-play-2_202503",
+              "cp3_20220506",
+              "bride-of-chucky-1998-gregory-two-hd",
+              "hellraiser-ii-hellbound",
+              "hellraiser-iii-hell-on-earth",
+              "a-nightmare-on-elm-street-4-the-dream-master-1988-media-vhs-rip",
+              "a-nightmare-on-elm-street-5-dream-child-1989-uncut",
+              "usa-up-all-night-friday-the-13th-part-vii-jason-takes-manhattan-1989-vhs-woc",
+              "friday-the-13th-part-viii-jason-takes-manhattan-1989-720p-blu-ray",
+              "halloween-4--the-return-of-michael-myers--1988--2025-10-01",
+              "halloween-5--the-revenge-of-michael-myers--1989--2025-10-01",
+              "halloween-6--the-curse-of-michael-myers--1995--2025-10-01",
+              "7.-leprechaun-returns-2018-1080p",
+              "the-faculty-1994-vhs",
+              "mimic-1997-the-directors-cut-720p-blu-ray-hevc-h-265-bone",
+              "bordello-of-blood-1996_202408",
+              "from.-dusk.-till.-dawn.-1996.720p.-br-rip.x-264.-yify_202505",
+              "joe-bob-briggs-people-under-the-stairs",
+              "arachnophobia.-1990.720p.-br-rip.x-264.-bokutox.-yify-bg_202505",
+              "the-tremors-collection-1990-2020-dvd-rips",
+              "the-blob-hd-720p",
+              "the-serpent-and-the-rainbow_202610",
+              "in-the-mouth-of-madness_202510",
+              "The_Prophecy_UPN33_WOC_2000-10.mkv",
+              "1999.-the-ninth-gate"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "1990s-sci-fi-personal.json": {
+    "channels": [
+      {
+        "color": "#00e5ff",
+        "filesPerItem": 1,
+        "icon": "🛸",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 200,
+        "maxYear": 2000,
+        "minMinutes": 40,
+        "name": "90s Sci-Fi Features",
+        "number": 46,
+        "sources": [
+          {
+            "items": [
+              "jurassic.-park.-1993.1080p.-uhd.-blu-ray.x-265.-dd-5.1-pahe.in",
+              "stargate-1994_202510",
+              "the-truman-show-1998-web-dl-1080p-dual",
+              "12-monkeys-1995_202510",
+              "the.-thirteenth.-floor.-1999.1080p.-blu-ray.x-264.-yify",
+              "armageddon-1998-criterion-dvd-rip",
+              "Popcornarchive-starTrekInsurrection1998",
+              "the-x-files-movie",
+              "johnny.-mnemonic.-extended.-japanese.-cut.-1995.-dvdrip.-ru.-en.-btt-team",
+              "cube_20200423",
+              "freejack-1992",
+              "sphere-1998-wb-vhs-rip",
+              "23.-godzilla-1998",
+              "spaceage-film-apollo-1995",
+              "titan-a.-e.-2000",
+              "frequency.-2000.720p.-brrip.-lq.x-265.-opus-6-ch.-h-2-dsky",
+              "lawnmower-man-2-beyond-cyberspace-aka-jobes-war-1996-movie",
+              "the.-guyver.-1991.1080p.-blu-ray.x-265",
+              "the-rocketeer",
+              "darkman-trilogy-1990"
+            ]
+          }
+        ],
+        "tagline": "Jurassic Park, Stargate, 12 Monkeys, Armageddon, Truman Show, Cube, Apollo 13"
+      }
+    ],
+    "pack": "1990s Sci-Fi — Personal",
+    "version": 1
+  },
+  "1990s-thrills-personal.json": {
+    "pack": "1990s Thrills & More — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "name": "90s Thrills",
+        "number": 36,
+        "kind": "video",
+        "tagline": "The Matrix, Fifth Element, Army of Darkness, Starship Troopers, Gattaca, eXistenZ, Galaxy Quest",
+        "icon": "🛸",
+        "color": "#7b2cbf",
+        "minMinutes": 40,
+        "maxMinutes": 200,
+        "maxItems": 50,
+        "filesPerItem": 1,
+        "maxYear": 2000,
+        "sources": [
+          {
+            "items": [
+              "army-of-darkness-directors-cut",
+              "the-crow-workprints-1994_202204",
+              "the-lawnmower-man-1992-dvd",
+              "night-of-the-living-dead-1990-workprint",
+              "Popcornarchive-theMatrix1999",
+              "TheFifthElement_201405",
+              "men-in-black_202312",
+              "Gattaca",
+              "dvd-video_202103",
+              "anaconda-1997_202201",
+              "2000009",
+              "title-01_20220430",
+              "eXistenZ.1999.1080p.Bluray.DTS.x264-NTb_201806",
+              "the-haunting_202303"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "78-rpm-personal.json": {
+    "pack": "78 RPM Jukebox — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 189,
+        "name": "78 RPM Jukebox",
+        "icon": "📻",
+        "color": "#8d6b3f",
+        "kind": "audio",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "filesPerItem": 20,
+        "tagline": "1906–1932 shellac — Armstrong, Ellington, Django, Jolson, Crosby.",
+        "sources": [
+          {
+            "items": [
+              "78_sophisticated-lady_hutch-leslie-a.-hutchinson-howard-barnes-mills-parish-elling_gbia0002815a",
+              "78_tears_king-olivers-jazz-band-hardin-armstrong-joe-oliver-louis-armstrong-johnny-do_gbia0001053a",
+              "78_night-wind_rex-stewarts-big-four-django-reihardt-barney-bigard-rex-stewart-billy-t_gbia0487114b",
+              "78_red-moon-waltz_cameo-dance-orchestra-de-martini-kortlander_gbia0350031a",
+              "78_midnight-blues_don-messmer-bara-la-bary_gbia0190602a",
+              "78_my-cousin-louella_eddy-howard-and-his-orchestra-eddy-howard-bierman-monus_gbia0114805a",
+              "78_you-made-me-love-you_louis-armstrongs-hot-five-louis-armstrong-johnny-dodds-kid-or_gbia0190849b",
+              "78_whos-it_louis-armstrong-and-his-hot-five-louis-armstrong-kid-ory-johnny-dodds-lil_gbia0249126b",
+              "78_wait-till-you-see-my-baby_louis-armstrong-clarence-williams-blue-five-louis-armstro_gbia0254050b",
+              "78_youre-a-real-sweetheart_louis-armstrong-and-his-hot-4_gbia0253697a",
+              "78_no-papa-no_louis-armstrong-his-orch-spivey_gbia0385114a",
+              "78_pratt-city-blues_bertha-chippie-hill-louis-armstrong-richard-m-jones-hill-jones_gbia0386795a",
+              "78_rum-tum-tiddle_al-jolson-madden_schwartz_gbia0223877b",
+              "78_yodlin-jive-joe-venuti-and-his-orchestra-bing-crosby-with-the-andrew",
+              "78_mix-the-lot-what-have-you-got-magnolia_bing-crosby-and-the-rhythm-boys-paul-wh_gbia0285561a",
+              "edison-50650_01_7103",
+              "edison-50714_01_7533",
+              "edison-50304_01_4142",
+              "78_16-pretend-17-hot-toddy-18-no-help-wanted_fred-normans-orchestra-mal-williams_gbia0351570b",
+              "78_six-hits-of-the-day-no-35-intro_primo-scalas-accordeon-band",
+              "78_winter-wonderland_walsh-and-barker",
+              "78_serenade-in-blue_frances-langford_wave"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "80s-action-cartoons-personal.json": {
+    "pack": "80s Action Cartoons — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 121,
+        "name": "ThunderCats",
+        "icon": "⚔️",
+        "color": "#e63946",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 300,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "ThunderCats — Season 1 complete plus the 1990 VHS volume.",
+        "sources": [
+          {
+            "items": [
+              "thunder-cats-season-01-1985",
+              "thundercats-1990-volume-1"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 122,
+        "name": "G.I. Joe",
+        "icon": "🎖️",
+        "color": "#2b9348",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "G.I. Joe — classic animated adventures on VHS.",
+        "sources": [
+          {
+            "items": [
+              "g.i.-joe-a-real-american-hero-sunbow-dvd-rips",
+              "g.-i.-joe-extreme-s-01-e-08-crawling-from-the-wreckage",
+              "gi-joe_202502"
+            ]
+          },
+          {
+            "items": [
+              "g.-i.-joe-vol.-11-12-f.h.e.",
+              "g.-i.-joe-vol.-7-10-f.h.e.",
+              "g.-i.-joe-arise-serpentor-arise-f.h.e."
+            ]
+          }
+        ]
+      },
+      {
+        "number": 123,
+        "name": "He-Man",
+        "icon": "💪",
+        "color": "#f77f00",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "He-Man and the Masters of the Universe — Seasons 1–2, the movie, the Christmas special.",
+        "sources": [
+          {
+            "items": [
+              "he-man_83",
+              "he-man-and-she-ra-the-secret-of-the-sword-1985",
+              "he-man-she-ra-christmas-comes-to-eternia"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "80s-action-tv-personal.json": {
+    "pack": "80s Action TV — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 124,
+        "name": "MacGyver",
+        "icon": "🔧",
+        "color": "#9c6644",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "MacGyver — missions from season three.",
+        "sources": [
+          {
+            "items": [
+              "macgyver-collection-1985--to-1994"
+            ]
+          },
+          {
+            "items": [
+              "macgyver-s-03e-19-the-endangered"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 125,
+        "name": "Knight Rider",
+        "icon": "🚗",
+        "color": "#4361ee",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Knight Rider — 20 episodes across all four seasons. KITT included.",
+        "sources": [
+          {
+            "items": [
+              "Popcornarchive-knightRiderS01E04GoodDayAtWhiteRock",
+              "Popcornarchive-knightRiderS01E15GiveMeLiberty...OrGiveMeDeath",
+              "Popcornarchive-knightRiderS02E08CustomK.i.t.t.",
+              "knight.-rider.-s-02-e-13.-blu-ray.-1080p.-ac-3.-h-265-d-3g",
+              "knight.-rider.-s-04-e-17.-blu-ray.-1080p.-ac-3.-h-265-d-3g",
+              "Popcornarchive-knightRiderS01E19WhiteBird",
+              "Popcornarchive-knightRiderS01E20KnightMoves",
+              "Popcornarchive-knightRiderS01E16TheTopazConnection",
+              "Popcornarchive-knightRiderS01E22ShortNotice",
+              "Popcornarchive-knightRiderS02E14DiamondsArentAGirlsBestFriend",
+              "knight.-rider.-s-04-e-22.-blu-ray.-1080p.-ac-3.-h-265-d-3g",
+              "knight.-rider.-s-01-e-07.-blu-ray.-1080p.-ac-3.-h-265-d-3g",
+              "Popcornarchive-knightRiderS02E07K.i.t.t.TheCat",
+              "Popcornarchive-knightRiderS02E20AGoodKnightsWork",
+              "knight.-rider.-s-01-e-08.-blu-ray.-1080p.-ac-3.-h-265-d-3g",
+              "knight.-rider.-s-01-e-18.-blu-ray.-1080p.-ac-3.-h-265-d-3g",
+              "knight.-rider.-s-01-e-12.-blu-ray.-1080p.-ac-3.-h-265-d-3g",
+              "knight.-rider.-s-04-e-21.-blu-ray.-1080p.-ac-3.-h-265-d-3g",
+              "knight.-rider.-s-03-e-21.-blu-ray.-1080p.-ac-3.-h-265-d-3g",
+              "knight.-rider.-s-01-e-21.-blu-ray.-1080p.-ac-3.-h-265-d-3g"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 126,
+        "name": "The A-Team",
+        "icon": "🅰️",
+        "color": "#606c38",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "The A-Team — the pilot movie and four more episodes. Thin but real.",
+        "sources": [
+          {
+            "items": [
+              "the-a-team-s-01-e-01-e-02-mexican-slayride_202312",
+              "the-a-team-s-03-e-06-double-heat",
+              "the-a-team-s-03-e-10-sheriffs-of-rivertown",
+              "the-a-team-s-04-e-04-the-road-to-hope"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 127,
+        "name": "Miami Vice",
+        "icon": "🌴",
+        "color": "#ff70a6",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Miami Vice — the Season 1 pilot plus nine episodes.",
+        "sources": [
+          {
+            "items": [
+              "miami-vice-s-01-e-01-02",
+              "miami-vice-s-01-e-03-heart-of-darkness-720p-blu-ray-eng-x-2-audio",
+              "miami-vice-s-01-e-04-cool-runnin-720p-blu-ray-eng-x-2-audio",
+              "miami-vice-s-01-e-05-the-hit-list-720p-blu-ray-eng-x-2-audio",
+              "miami-vice-s-01-e-08-no-exit-a.k.a.-three-eyed-turtle-720p-blu-ray-eng-x-2-audio",
+              "miami-vice-s-01-e-09-the-great-mc-carthy-720p-blu-ray-eng-x-2-audio",
+              "miami-vice-definitley-miami-season-2-episode-12",
+              "miamiviceseason2episode21trustfundpiratesmay286",
+              "miami-vice-se-3-ep-19-hd-watch-1",
+              "miami-vice-s-04-e-07-missing-hours"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 128,
+        "name": "Airwolf",
+        "icon": "🚁",
+        "color": "#4a4e69",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Airwolf — Season 3 plus Moffett's Ghost.",
+        "sources": [
+          {
+            "items": [
+              "airwolf-s-03e-01-1-bix-contenido-digital",
+              "airwolf-s-03e-02-2-bix-contenido-digital",
+              "airwolf-s-03e-04-4-bix-contenido-digital",
+              "airwolf-s-03e-10-10-bix-contenido-digital",
+              "airwolf-s-03e-11-11-bix-contenido-digital",
+              "airwolf-s-03e-14-14-bix-contenido-digital",
+              "airwolf-s-03e-19-19-bix-contenido-digital",
+              "airwolf-moffetts-ghost"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 129,
+        "name": "The Fall Guy",
+        "icon": "🤠",
+        "color": "#bc6c25",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "The Fall Guy — 110 of 111 episodes, 1981–1986.",
+        "sources": [
+          {
+            "items": [
+              "the-fall-guy-1981-1986"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "addams-family-personal.json": {
+    "pack": "The Addams Family — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 182,
+        "name": "The Addams Family",
+        "icon": "🖤",
+        "color": "#3a3a4a",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "The 1964 series, complete, plus films",
+        "sources": [
+          {
+            "items": [
+              "the-addams-family__season-1",
+              "the-addams-family__season-2",
+              "addams-family-reunion"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ambient-personal.json": {
+    "pack": "Ambient — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 195,
+        "name": "Ambient",
+        "icon": "🌌",
+        "color": "#118ab2",
+        "kind": "audio",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 5,
+        "filesPerItem": 20,
+        "tagline": "Drones, soundscapes and deep listening — drift for hours.",
+        "sources": [
+          {
+            "items": [
+              "ambient-sounds-music-for-dreams_202011",
+              "ambientcollective003",
+              "009Remoraambientdronesforoneguitar",
+              "v-a-dark-ambient-fields",
+              "FNet012",
+              "ambient-chillwave-synthwave-retrowave-music",
+              "v-a-innocent-species",
+              "egyptian-ambient-music-16"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "anime-action.json": {
+    "pack": "Anime Action — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "name": "Anime Action",
+        "number": 39,
+        "kind": "video",
+        "tagline": "70s–90s action anime — Gatchaman, Escaflowne, Yu Yu Hakusho",
+        "icon": "⚔️",
+        "color": "#ff2a6d",
+        "minMinutes": 15,
+        "maxMinutes": 150,
+        "maxItems": 100,
+        "filesPerItem": 20,
+        "maxYear": 1999,
+        "sources": [
+          {
+            "items": [
+              "gatchaman-001_202303",
+              "Scienceninjateamgatchaman2",
+              "gatchaman-003_202303",
+              "escaflowne_202609",
+              "Yu-Yu-Hakusho-Movie2-Singecku"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "anime-cyberpunk.json": {
+    "pack": "Anime Cyberpunk — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "name": "Anime Cyberpunk",
+        "number": 42,
+        "kind": "video",
+        "tagline": "Oedo 808, M.D. Geist, Cybernetics Guardian, Black Magic M-66, Venus Wars",
+        "icon": "🌃",
+        "color": "#00e5ff",
+        "minMinutes": 15,
+        "maxMinutes": 150,
+        "maxItems": 25,
+        "filesPerItem": 20,
+        "maxYear": 1999,
+        "sources": [
+          {
+            "items": [
+              "Cyber-City-Oedo-808-cat",
+              "md_geist_retranslated",
+              "cybernetics-guardian-sub",
+              "black-magic-m-66-1987-eng-sub",
+              "venus-wars"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "anime-films-modern-personal.json": {
+    "pack": "Anime Films Modern — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 185,
+        "name": "Anime Films Modern",
+        "icon": "🎬",
+        "color": "#4361ee",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 150,
+        "minMinutes": 40,
+        "filesPerItem": 20,
+        "tagline": "Modern anime films — Shinkai, Ghibli, Hosoda",
+        "sources": [
+          {
+            "items": [
+              "db-tenki-no-ko-dual-audio-10bit-bd-1080p-x-265",
+              "your.-name.-2016",
+              "weathering-with-you_202409",
+              "suzume-dub",
+              "db-a-silent-voice-dual-audio-10bit-bd-1080p-x-265",
+              "wolf-children-2012-eng",
+              "howls-moving-castle_202506",
+              "ponyo_202601",
+              "spirited-away-2001-1080p-dual-2-mp-4_202609"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "anime-films.json": {
+    "pack": "Anime Films — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "name": "Anime Films",
+        "number": 40,
+        "kind": "video",
+        "tagline": "70s–90s anime films — Ghibli, Patlabor, Roujin Z, Cagliostro",
+        "icon": "🎬",
+        "color": "#ff9f1c",
+        "minMinutes": 40,
+        "maxMinutes": 150,
+        "maxItems": 50,
+        "filesPerItem": 20,
+        "maxYear": 1999,
+        "sources": [
+          {
+            "items": [
+              "the-cat-returns_202508",
+              "laputa-magnum-dub-remastered",
+              "nonton-whisper-of-the-heart-1995",
+              "patlabor-1-the-movie-1989",
+              "patlabor-2-english-dub",
+              "roujin-z-1991_202401",
+              "CastleofCagliostroIndo"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "anime-kids.json": {
+    "pack": "Anime Kids — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "name": "Anime Kids",
+        "number": 41,
+        "kind": "video",
+        "tagline": "70s–90s kids' anime — Pokémon, Digimon, DBZ, Yu-Gi-Oh!, Candy Candy",
+        "icon": "🌈",
+        "color": "#2ec4b6",
+        "minMinutes": 15,
+        "maxMinutes": 150,
+        "maxItems": 150,
+        "filesPerItem": 20,
+        "sources": [
+          {
+            "items": [
+              "pokemon-indigo-league-season-1-1998",
+              "pokemon-kanto-movie-collection",
+              "digimon-adventure-S01",
+              "dbz-westwood-remaster",
+              "yu-gi-oh-s0-hd",
+              "candy.candy_202109",
+              "kinnikuman-1983-hn-g-muscle-subs",
+              "episode-1_202312"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "anime-mech.json": {
+    "pack": "Anime Mech — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "name": "Anime Mech",
+        "number": 37,
+        "kind": "video",
+        "tagline": "70s–90s mecha — Gundam, Grendizer, Casshan, Tekkaman, Patlabor",
+        "icon": "🤖",
+        "color": "#05d9e8",
+        "minMinutes": 15,
+        "maxMinutes": 150,
+        "maxItems": 200,
+        "filesPerItem": 20,
+        "maxYear": 1999,
+        "sources": [
+          {
+            "items": [
+              "mobile-suit-gundam0079",
+              "zeta-gundam-720p-eng-sub",
+              "mobile-suit-zz-gundam",
+              "mobile-suit-gundam-0080-war-in-the-pocket-theatrical-version-v-3-1080p",
+              "msg83",
+              "Mobile_Suit_Gundam_Chars_Counterattack",
+              "mobile.-suit.-gundam.-i.-1981.1080p.-blu-ray.x-264-px-hd",
+              "mobile-suit-gundam-ii-soldiers-of-sorrow-1981-1080p-blu-ray-x-265-sampa",
+              "mobile-suit-gundam-iii-encounters-in-space-1982-1080p-blu-ray-x-265-sampa",
+              "gundam-wing-sub-english",
+              "DonovanLewis",
+              "grendizer_202007",
+              "casshan-robot-hunter-anime-english-dubbed",
+              "tekkaman-02-1",
+              "patlabor-the-new-files-6-english-subbed-all-manga"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "anime-scifi.json": {
+    "pack": "Anime Sci-Fi — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "name": "Anime Sci-Fi",
+        "number": 38,
+        "kind": "video",
+        "tagline": "70s–90s sci-fi anime — Bebop, Lain, LOGH, Alita, Ghost in the Shell",
+        "icon": "🛰️",
+        "color": "#b967ff",
+        "minMinutes": 15,
+        "maxMinutes": 150,
+        "maxItems": 150,
+        "filesPerItem": 20,
+        "maxYear": 1999,
+        "sources": [
+          {
+            "items": [
+              "db-bebop-of-the-cowboys-1080p",
+              "serial-experiments-lain-english",
+              "LOGH-LD-CA",
+              "gunnm-battle-angel-alita-1993-1080p",
+              "magnetic-rose",
+              "neo-tokyo_202607",
+              "robot-carnival-1987-subs",
+              "angels-egg-jpn",
+              "01-1_20220915",
+              "ghost-in-the-shell-1995-3-d-sbs-japanese-english"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "audiobooks-personal.json": {
+    "pack": "Audiobooks — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 196,
+        "name": "Audiobooks",
+        "icon": "📖",
+        "color": "#588157",
+        "kind": "audio",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 5,
+        "filesPerItem": 20,
+        "tagline": "LibriVox classics — Austen, Doyle, Stoker, Shelley, Melville, Wells.",
+        "sources": [
+          {
+            "items": [
+              "pride_and_prejudice_librivox",
+              "adventures_holmes",
+              "dracula_librivox",
+              "frankenstein_1107_librivox",
+              "moby_dick_librivox",
+              "timemachine_sjm_librivox",
+              "aliceinwonderland_drama_1310_librivox"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "barney-miller-personal.json": {
+    "pack": "Barney Miller — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 207,
+        "name": "Barney Miller",
+        "icon": "🚔",
+        "color": "#4a6fa5",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "The 12th Precinct — the complete series",
+        "sources": [
+          {
+            "items": [
+              "barney-miller",
+              "vts-10-1_202303"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "blood-thirst-personal.json": {
+    "channels": [
+      {
+        "color": "#8B0000",
+        "filesPerItem": 20,
+        "icon": "🩸",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "name": "Blood Thirst",
+        "number": 212,
+        "sources": [
+          {
+            "items": [
+              "lady-snowblood-1973-720p.-brrip",
+              "as3-lady-snowblood-2-hd",
+              "lone-wolf-and-cub",
+              "1977-suspiria",
+              "deep-red-576i-x-264-pcm",
+              "the-beyond-1981-by-lucio-fulci-1080p-cc-available",
+              "zombie-1979-001",
+              "the-texas-chain-saw-massacre-1080p-23",
+              "braindead-1992-classic-cult-comedy-1080p-upscale",
+              "riki-oh-the-story-of-ricky_202211",
+              "saw-2004_202604",
+              "the.-burning.-1981.1080p.-blu-ray.x-264.-yify",
+              "Versus_Napalm_Films_2000",
+              "tenebrae-1982",
+              "city-of-the-living-dead-special-edition",
+              "nkb_20250907",
+              "kill-bill-vol.-2_2004",
+              "reservoir-dogs.-1992.-blu-ray.-1080p.x-264.-yify_202307"
+            ]
+          }
+        ],
+        "tagline": "Heavy blood, best in Sin City red — Lady Snowblood, Fulci, Argento, splatter."
+      }
+    ],
+    "pack": "Blood Thirst — Personal",
+    "version": 1
+  },
+  "blues-personal.json": {
+    "pack": "Blues — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 194,
+        "name": "Blues",
+        "icon": "🎸",
+        "color": "#073b4c",
+        "kind": "audio",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "filesPerItem": 20,
+        "tagline": "Robert Johnson, Muddy Waters, B.B. King — Delta to Chicago blues.",
+        "sources": [
+          {
+            "items": [
+              "robert-johnson-centennial-collection",
+              "robert-johnson-crossroad-the-legendary-recordings-remastered",
+              "TheMuddyWatersEp",
+              "b.b.king-1977-wlir-my-fathers-place-ny",
+              "DeltaBlues",
+              "CapitolBlues",
+              "blind_blake_police_dog_blues",
+              "Tommy_Johnson-Big_Road_Blues",
+              "Charlie_Patton-A_Spoonful_Blues",
+              "78_35th-street-blues_jelly-roll-morton-morton_gbia0031612b",
+              "78_basin-street-blues_herb-jeffries-buddy-baker-and-his-orchestra-les-robinson-spenc_gbia0110586a",
+              "78_alligator-blues-louis-armstrong-his-hot-seven"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cartoon-network-90s-personal.json": {
+    "pack": "Cartoon Network 90s — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 117,
+        "name": "Dexter's Laboratory",
+        "icon": "🧪",
+        "color": "#4cc9f0",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 4,
+        "maxYear": null,
+        "filesPerItem": 20,
+        "tagline": "Dexter's Laboratory — animated shorts and Ego Trip.",
+        "sources": [
+          {
+            "items": [
+              "s-01-e-02-babysitter-blues-vall-hallens-room-dream-machine",
+              "dexters-laboratory-ego-trip_20230227"
+            ]
+          },
+          {
+            "items": [
+              "s-01-e-01c-magmanamus"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 118,
+        "name": "Batman: Animated Series",
+        "icon": "🦇",
+        "color": "#1b263b",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Batman: The Animated Series — Season 1, episode by episode.",
+        "sources": [
+          {
+            "items": [
+              "batman-the-animated-series-1992-season-1"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 119,
+        "name": "Spider-Man Animated",
+        "icon": "🕷️",
+        "color": "#c1121f",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Spider-Man: The Animated Series (1994) — Season 1 and the Venom Saga.",
+        "sources": [
+          {
+            "items": [
+              "spider-man.-the.-animated.-series.-s-01-e-11.-dsnp.-web-dl.-aac-2.0.-h.-264-lazy",
+              "the-venom-saga"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 120,
+        "name": "Pinky and the Brain",
+        "icon": "🐭",
+        "color": "#ff70a6",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Pinky and the Brain — the complete series. Narf!",
+        "sources": [
+          {
+            "items": [
+              "pinky-and-the-brain-web-dl"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "casshan-personal.json": {
+    "pack": "Casshan — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 214,
+        "name": "Casshan",
+        "icon": "🤖",
+        "color": "#C62828",
+        "tagline": "Casshan: Robot Hunter and the 1973 series — best in Sin City red.",
+        "kind": "video",
+        "minMinutes": 2,
+        "maxMinutes": 240,
+        "maxItems": 50,
+        "filesPerItem": 20,
+        "sources": [
+          {
+            "items": [
+              "casshan-robot-hunter-anime-english-dubbed",
+              "casshan-01-sub-480p",
+              "as-3-archive-casshern-2004-cut-reconstruction-2004-1920x-800p-japanese-dts-5.1-c"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cbs-classics-personal.json": {
+    "pack": "CBS Classics — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 106,
+        "name": "CBS: Ed Sullivan Show",
+        "icon": "🎤",
+        "color": "#4361ee",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 2,
+        "maxYear": null,
+        "filesPerItem": 20,
+        "tagline": "The Ed Sullivan Show — the Beatles, the Stones, Topo Gigio and more.",
+        "sources": [
+          {
+            "items": [
+              "Ed_Sullivan_Rock-n-Roll_Forever_1999_Vol_1",
+              "the-virtual-ed-sullivan-show-1998",
+              "ed-sullivan-presents-muppets-magic-2003",
+              "ed-sullivan-beatles-mirror-spock",
+              "therollingstones19651969edsullivanshow1965nmeconcert",
+              "topo-gigio-ed-sullivan",
+              "the-beatles-complete-ed-sullivan-show-mccd509-510"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 107,
+        "name": "CBS: Captain Kangaroo",
+        "icon": "🦘",
+        "color": "#588157",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Captain Kangaroo — the Captain's Treasure House, 1955–1984.",
+        "sources": [
+          {
+            "items": [
+              "n-ko-s-1-e-0-lly-n-its-",
+              "dvd_Captain_Kangaroo",
+              "captain-kangaroo-1977",
+              "captain-kangaroo-1983",
+              "youtube-rVRUreX7cnI",
+              "Videoplayback13_201610",
+              "circus-fantastic-on-tv-1977-480p"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "clash-of-champions-personal.json": {
+    "pack": "Clash of the Champions — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 148,
+        "name": "Clash of the Champions",
+        "icon": "🏆",
+        "color": "#f48c06",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Clash of the Champions I–XXIX, 1988–1994.",
+        "sources": [
+          {
+            "items": [
+              "nwa-clash-of-the-champions-1-27-03-1988",
+              "nwa-clash-of-the-champions-2-miami-mayhem-08-06-1988",
+              "nwa-clash-of-the-champions-3-fall-brawl-07-09-1988",
+              "nwa-clash-of-the-champions-4-seasons-beatings-07-12-1988",
+              "nwa-clash-of-the-champions-5-st.-valentines-massacre-15-02-1989",
+              "nwa-clash-of-the-champions-6-ragin-cajun-02-04-1989",
+              "nwa-clash-of-the-champions-7-guts-and-glory-14-06-1989",
+              "nwa-clash-of-the-champions-8-fall-brawl-1989-12-09-1989",
+              "nwa-clash-of-the-champions-9-new-york-knock-out-15-11-1989",
+              "nwa-clash-of-the-champions-10-texas-shootout-06-02-1990",
+              "nwa-clash-of-the-champions-11-coastal-crush-13-06-1990",
+              "nwa-clash-of-the-champions-12-fall-brawl-1990-mountain-madness-05-09-1990",
+              "nwa-clash-of-the-champions-13-thanksgiving-thunder-20-11-1990",
+              "wcw-clash-of-the-champions-14-dixie-dynamite-30-01-1991",
+              "wcw-clash-of-the-champions-15-knocksville-usa-12-06-1991",
+              "wcw-clash-of-the-champions-16-fall-brawl-1991-05-09-1991",
+              "wcw-clash-of-the-champions-17-19-11-1991",
+              "wcw-clash-of-the-champions-18-21-01-1992",
+              "wcw-clash-of-the-champions-19-nwa-world-tag-team-title-tournament-16-06-1992",
+              "wcw-clash-of-the-champions-20-the-20th-anniversary-on-tbs-02-09-1992",
+              "wcw-clash-of-the-champions-21-18-11-1992",
+              "wcw-clash-of-the-champions-22-13-01-1993",
+              "wcw-clash-of-the-champions-23-16-06-1993",
+              "wcw-clash-of-the-champions-24-18-08-1993",
+              "wcw-clash-of-the-champions-25-10-11-1993",
+              "wcw-clash-of-the-champions-26-27-01-1994",
+              "wcw-clash-of-the-champions-27-23-06-1994",
+              "wcw-clash-of-the-champions-28-24-08-24",
+              "wcw-clash-of-the-champions-29-16-11-1994"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "classic-cartoons-personal.json": {
+    "pack": "Classic Cartoons — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 130,
+        "name": "Looney Tunes",
+        "icon": "🐰",
+        "color": "#f9c74f",
+        "kind": "video",
+        "maxItems": 200,
+        "maxMinutes": 150,
+        "minMinutes": 2,
+        "maxYear": null,
+        "filesPerItem": 20,
+        "tagline": "Looney Tunes — 100+ shorts from the Golden Collection era.",
+        "sources": [
+          {
+            "items": [
+              "looneytunesvol6folks",
+              "looney-tunes-collectors-choice-volume-3-1934-1963",
+              "ltgc-vol-2-disc-1"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 131,
+        "name": "Tom & Jerry",
+        "icon": "🐱",
+        "color": "#577590",
+        "kind": "video",
+        "maxItems": 200,
+        "maxMinutes": 150,
+        "minMinutes": 2,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Tom & Jerry — 161 classic shorts, Tales, and the 1992 movie.",
+        "sources": [
+          {
+            "items": [
+              "tom-and-jerry-mansour-alawadhi",
+              "tom-and-jerry-tales-s-01-e-01-tiger-cat-feeding-time",
+              "tom-and-jerry-the-movie-1992_202206"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 132,
+        "name": "DuckTales",
+        "icon": "🦆",
+        "color": "#90be6d",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "DuckTales — Season 1 complete plus two VHS adventures.",
+        "sources": [
+          {
+            "items": [
+              "ducktales-s-01",
+              "duck-tales-space-invaders-1990-vhs-better-bitrate",
+              "duck-tales-high-flying-hero-1988-vhs"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 133,
+        "name": "Jem and the Holograms",
+        "icon": "🎸",
+        "color": "#f72585",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Jem and the Holograms — episodes and Truly Outrageous!",
+        "sources": [
+          {
+            "items": [
+              "s-03-e-04-video-wars",
+              "jem-truly-outrageous-extended"
+            ]
+          },
+          {
+            "items": [
+              "s-01-e-08-starbright-pt.-3-rising-star",
+              "s-02-e-18-rock-n-roll-express",
+              "s-02-e-09-aztec-enchantment",
+              "1986-jem-truly-outrageous"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 134,
+        "name": "TMNT: Next Mutation",
+        "icon": "🐢",
+        "color": "#2a9d8f",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 200,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Teenage Mutant Ninja Turtles — the 1997 Next Mutation series plus the 1990 movie on USA.",
+        "sources": [
+          {
+            "items": [
+              "teenage-mutant-ninja-turtles-the-next-mutation-complete-series-1997",
+              "teenage-mutant-ninja-turtles-1990-usa-movie-woc"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "classic-commercials-personal.json": {
+    "pack": "Classic Commercials — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 213,
+        "name": "Classic Commercials",
+        "icon": "📺",
+        "color": "#E65100",
+        "tagline": "Old TV spots, 1948-1999 — Prelinger gold, best between shows.",
+        "kind": "video",
+        "minMinutes": 0,
+        "maxMinutes": 120,
+        "maxItems": 51,
+        "filesPerItem": 20,
+        "sources": [
+          {
+            "items": [
+              "ClassicT1948",
+              "ClassicT1948_2",
+              "ClassicT1948_3",
+              "ClassicT1948_4",
+              "ClassicT1948_5",
+              "ClassicT1948_6",
+              "ClassicT1948_7",
+              "ClassicT1948_8",
+              "Televisi1960",
+              "LuckyStr1948",
+              "LuckyStr1948_2",
+              "Wonderfu1960",
+              "Cheerios1960",
+              "FolgersCoffe_3",
+              "MennenBabyMa",
+              "Early_1970s_Television_Commercials",
+              "Television_Commercials_Toy_Reel",
+              "4096_Misc_TV_Commercials_Ivory_Soap",
+              "4096_Misc_TV_Commercials_Crisco",
+              "4096_Misc_TV_Commercials_Household_Cleansers",
+              "201670_Television_Commercials_Jingles_and_Songs",
+              "202292_Television_Commercials_Soft_Drinks_Celebrities_R3"
+            ]
+          },
+          {
+            "items": [
+              "0567_Coca-Cola_Fanta_Simba_Santiba_Commercials_17_24_00_00",
+              "1990s-US-commercials-kids",
+              "1990s-US-commercials-christmas",
+              "1990s-tv-commercials-volume-812-february-6-1994",
+              "TheVistaGroup-TVCommercialsfromApril1992onKOMO4ABCandKIRO7CBSinSeattleWA",
+              "1999-tv-land-commercials-audio-fixed",
+              "tupperware",
+              "tupperware_2",
+              "us_steel",
+              "us_steel_2",
+              "newport_8",
+              "newport_3",
+              "post_grape-nuts_flakes",
+              "swing_wing",
+              "aurora_drag_race_set",
+              "folgers_12",
+              "johnsons_shampoo",
+              "labatts_beer",
+              "kelloggs_variety_pak",
+              "sunbeam_commercial_5",
+              "sunbeam_commercial_1",
+              "rca_victor",
+              "sanka_coffee",
+              "wonder_bread",
+              "ivory_soap",
+              "oldsmobile",
+              "loop_a_lot",
+              "PledgeCommer",
+              "RinseAwayCom"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "classical-hall-personal.json": {
+    "pack": "Classical Hall — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 192,
+        "name": "Classical Hall",
+        "icon": "🎼",
+        "color": "#6d6875",
+        "kind": "audio",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "filesPerItem": 20,
+        "tagline": "Beethoven, Mozart, Bach, Chopin, Vivaldi — symphonies and sonatas.",
+        "sources": [
+          {
+            "items": [
+              "BeethovenSymphony6",
+              "beethoven9",
+              "BeethovenOpenSource",
+              "LudwigVanBeethovenMoonlightSonataAdagioSostenutogetTune.net",
+              "TheBestOfClassicalMusicMozartBeethovenBachChopin...ClassicalMusicPianoPlaylistMix",
+              "WolfgangAmadeusMozartClarinetConcertoInAMajorK.622II.Adagio",
+              "FredericChopinBalladeNo.1InGMinorOp.23FromThePianist",
+              "Vivaldi-The_Four_Seasons",
+              "MOZARTSerenadeEineKleineNachtmusikK.525-NEWTRANSFER01.I.Allegro",
+              "JohannSebastianBach-CantataHerzUndMundUndTatUndLebenBWV147FromMonaLisaSmile",
+              "onclassical-OC1R"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cowboy-bebop-personal.json": {
+    "pack": "Cowboy Bebop — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 175,
+        "name": "Cowboy Bebop",
+        "icon": "🚀",
+        "color": "#e63946",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Cowboy Bebop — Spike, Jet, Faye, Ed and Ein",
+        "sources": [
+          {
+            "items": [
+              "cowboy_bebop_202607",
+              "noob-subs-cowboy-bebop-13-1080p-blu-ray-8bit-ac-3",
+              "3asqUploadTeamCowboyBebopMovieTengokuNoTobiraBD720p",
+              "cowboy-bebop-session-xx",
+              "cowboy-bebop-s-01-e-01-asteroid-blues-1080p-as-web-dl-kobe-b."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "crude-cartoons-personal.json": {
+    "pack": "Crude Cartoons — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 112,
+        "name": "Beavis and Butt-Head",
+        "icon": "🤘",
+        "color": "#8d0801",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 5,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Beavis and Butt-Head — uh huh huh, Seasons 2, 4 and 5.",
+        "sources": [
+          {
+            "items": [
+              "beavis-and-butt-head-project-buffcoat-s-02-e-02-burger-world-baby-makes-uh-three",
+              "s-2-ep-04-baby-makes-uhh-3",
+              "s-2-ep-10-11-way-down-mexico-way",
+              "s-2-ep-24-washing-the-dog",
+              "s-2-ep-26-be-all-you-can-be",
+              "s-4-ep-18-date-bait",
+              "s-4-ep-19-butt-is-it-art",
+              "s-4-ep-02-cow-tipping",
+              "s-5-ep-09-dude-a-reward",
+              "s-5-ep-25-whats-the-deal",
+              "s-5-ep-38-tired",
+              "butt-bowl-iv"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 113,
+        "name": "The Critic",
+        "icon": "🎬",
+        "color": "#6d28d9",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "The Critic — Jay Sherman, the full series plus webisodes.",
+        "sources": [
+          {
+            "items": [
+              "the-critic-animated-series",
+              "the-critic-s-01-e-06"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 114,
+        "name": "King of the Hill",
+        "icon": "⛽",
+        "color": "#bc6c25",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "King of the Hill — propane and propane accessories, Seasons 3, 5 and 10.",
+        "sources": [
+          {
+            "items": [
+              "king-of-the-hill-s-03-e-17-escape-from-party-island",
+              "king-of-the-hill-s-05-e-20-kidney-boy-and-hamster-girl-a-love-story",
+              "king-of-the-hill-christmas",
+              "king-of-the-hill-s-10-e-07-you-gotta-believe-in-moderation",
+              "2005-0418-tv-abc-vtnyqc-wvny-king-of-the-hill"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 115,
+        "name": "Celebrity Deathmatch",
+        "icon": "💀",
+        "color": "#5a189a",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Celebrity Deathmatch — MTV airings, S05E08 on VHS, behind the scenes.",
+        "sources": [
+          {
+            "items": [
+              "ytdown.com-you-tube-celebrity-deathmatch-lindsay-lohan-vs-hi-media-h-0o-mb-yay-p-g-001-720p",
+              "6-b_20260421",
+              "celebrity-deathmatch-behind-the-scenes-vhs-2000"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 116,
+        "name": "Duckman",
+        "icon": "🦆",
+        "color": "#f77f00",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 10,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Duckman — the 1992 pilot and USA Network tapes. Thin but real.",
+        "sources": [
+          {
+            "items": [
+              "duckman-pilot-1992-vhs",
+              "usa-duckman-tape-part-1",
+              "vts-01-1_20260722_1307"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dbz-kai-personal.json": {
+    "pack": "Dragon Ball Z Kai — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 170,
+        "name": "Dragon Ball Z Kai",
+        "icon": "⚡",
+        "color": "#ffd60a",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "DBZ Kai — the recut, Saiyan to Buu",
+        "sources": [
+          {
+            "items": [
+              "dragon-ball-kai",
+              "dragon-ball-kai-recut-ep-48-82",
+              "dragon-ball-kai-recut-season-2",
+              "dragon.-ball.-kai.-recut.",
+              "anime-kaizoku-dragon-ball-kai-44-a-battle-breaking-all-limits-goku-freeza-and-gi",
+              "dragon-ball-kai-04_202609",
+              "dragon-ball-kai-07_202609",
+              "dragon-ball-kai-14_202609",
+              "dragon-ball-kai-18_202609"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dbz-ocean-personal.json": {
+    "pack": "Dragon Ball Z (Ocean Dub) — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 171,
+        "name": "Dragon Ball Z (Ocean)",
+        "icon": "🐉",
+        "color": "#ff7a00",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Ocean-dub DBZ — Saiyan to Buu, the Canadian cast",
+        "sources": [
+          {
+            "items": [
+              "dragon-ball-z-ocean-dub-mastered-complete",
+              "dbz-westwood-dub-108-276",
+              "dragon-ball-z-ocean-dub-hd-remastered",
+              "dragon-ball-z-ocean-dub-remastered",
+              "dragon-ball-z-movies-1-3-ocean-dub-uncut-dvd",
+              "jolen-dragon-ball-z-movie-3-the-tree-of-might-ocean-dub-remastered",
+              "dragon-ball-z-ocean-dub-rtd-s-01-e-01",
+              "dragon-ball-z-257-time-struggle",
+              "dragon-ball-z-186-ocean",
+              "img-0394_202202",
+              "img-0395_202202"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dick-van-dyke-personal.json": {
+    "pack": "The Dick Van Dyke Show — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 199,
+        "name": "Dick Van Dyke",
+        "icon": "🎩",
+        "color": "#3a6ea5",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "The complete series, 1961–1966",
+        "sources": [
+          {
+            "items": [
+              "the-dick-van-dyke-show-the-complete-series-1961-1966"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "digimon-personal.json": {
+    "pack": "Digimon — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 178,
+        "name": "Digimon",
+        "icon": "🥚",
+        "color": "#06d6a0",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Digimon Adventure 02 — the DigiDestined return",
+        "sources": [
+          {
+            "items": [
+              "digimon-adventure-zero-two-the-complete-series-2000-01-english-dub",
+              "digimon-adventure-zero-two-hurricane-touchdown-the-golden-digimentals-2000-disne",
+              "ep.-39.360p-1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "digimon-tamers-personal.json": {
+    "pack": "Digimon Tamers — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 173,
+        "name": "Digimon Tamers",
+        "icon": "🦊",
+        "color": "#2ec4b6",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Digimon Tamers — Takato, Guilmon and the D-Reaper",
+        "sources": [
+          {
+            "items": [
+              "digimon-tamers-",
+              "digimon-tamers-the-singapore-english-dub",
+              "digimon-tamers-the-first-6-episodes-2001-singaporean-english-dub",
+              "animax-digimon-tamers-episode-48-singapore-english-7825975-d-tube-ripper.com",
+              "digimon-tamers-runaway-locomon-2002",
+              "digimon-tamers-2004-full-dvd-uk-promotional-release"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ecw-personal.json": {
+    "pack": "ECW Hardcore — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 145,
+        "name": "ECW Hardcore",
+        "icon": "💀",
+        "color": "#6a040f",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 5,
+        "filesPerItem": 20,
+        "tagline": "ECW — Barely Legal to One Night Stand, Hardcore TV and fan cams.",
+        "sources": [
+          {
+            "items": [
+              "ecw-barely-legal-1997",
+              "ecw-dec-17th-1996",
+              "ecw-hardcore-heaven-1996.06.22.",
+              "1163376200235",
+              "ecw.1997.06.07.wrestlepalooza.97.v2.igdown.cc",
+              "ecw.2000.10.01.anarchy.rulz.igdown.cc",
+              "1163018635819",
+              "ecwguiltyascharged1999",
+              "ECW1995.04.08ThreeWayDance",
+              "ECW1995.02.25ReturnOfTheFunker",
+              "ecw-hardcore-tv-1996-02-20",
+              "ecw-hardcore-tv-1999-10-02-rhino-vs-chris-daniels",
+              "ecw-hardcore-tv-january-4-1994",
+              "ecw-hardcore-tv-september-19th-1995",
+              "ecw-one-night-stand-2005-hd",
+              "ecw-one-night-stand-2006-hd",
+              "ecw-november-to-remember-1994-uncut-fan-cam-fanbootleg",
+              "ecw-world-title-tournament",
+              "ecw-when-worlds-collide-original-vhs",
+              "the-doctor-is-in-august-3-1996-igdown.cc",
+              "1215151550-1-16",
+              "ecw-extreme-warfare-vol.1-june-16-1995-steptodown.com",
+              "ecw-extreme-warfare-vol-1",
+              "ecw-vs-uswa-civil-war-of-the-90s-disc-1",
+              "ecw-vs-uswa-civil-war-of-the-90s-disc-2",
+              "uswa-versus-ecw-wrestling-1997-comp-vhs-rip",
+              "ecw-1998.05.14-it-aint-seinfeld-part-01_202012",
+              "ecw-1998.05.16-a-matter-of-respect-part-02",
+              "twa-nwa-ecw-battle-of-the-belts-fan-cam",
+              "ecw-hardcore-tv-pilot-28-11-92",
+              "ecw-hardcore-tv-e-1",
+              "1994.12.10-ecw-fan-cam-fairless-hills-pa"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "escaflowne-personal.json": {
+    "pack": "Vision of Escaflowne — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 174,
+        "name": "Escaflowne",
+        "icon": "🗡️",
+        "color": "#7b2fbe",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "The Vision of Escaflowne — Hitomi, Van and the dragon",
+        "sources": [
+          {
+            "items": [
+              "the-vision-of-escaflowne",
+              "escaflowne_english-subtitled",
+              "Escaflowne_Movie",
+              "getvid9",
+              "fox-kids-escaflowne-edited-volume-1-dragons-and-destiny-vhs-2000-eps-2-5"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "forensic-files-personal.json": {
+    "pack": "Forensic Files — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 158,
+        "name": "Forensic Files",
+        "icon": "🔬",
+        "color": "#2e7d32",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 60,
+        "minMinutes": 5,
+        "filesPerItem": 20,
+        "tagline": "True crime — the full collection, S1–S7+.",
+        "sources": [
+          {
+            "items": [
+              "forensic-files-collection",
+              "forensic-files-eight-men-out-rare-episode",
+              "forensic-files-season-7-episode-28-elephant-tracks-full-episode-film-rise-true-crime"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "game-soundtracks-personal.json": {
+    "pack": "Video Game Soundtracks — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 190,
+        "name": "Game Soundtracks",
+        "icon": "🎮",
+        "color": "#7b2cbf",
+        "kind": "audio",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "filesPerItem": 20,
+        "tagline": "Final Fantasy, Zelda, Mario, Sonic — the original soundtracks.",
+        "sources": [
+          {
+            "items": [
+              "final-fantasy-vii-remake-original-soundtrack-special-edit-version-sqex-10768",
+              "sonicthehedgehog2006originalsoundtrack",
+              "the-legend-of-zelda-majoras-mask-original-soundtrack",
+              "mario-sonic-at-the-olympic-games-tokyo-2020-original-soundtrack-mp3",
+              "super-mario-bros.-3-snes-soundtrack",
+              "final-fantasy-IV-official-music-final-fantasy-chronicles"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "golden-girls-personal.json": {
+    "pack": "The Golden Girls — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 201,
+        "name": "The Golden Girls",
+        "icon": "🍰",
+        "color": "#e8a2c0",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Thank you for being a friend — season one.",
+        "sources": [
+          {
+            "items": [
+              "the-golden-girls-complete-480p-x264"
+            ]
+          },
+          {
+            "items": [
+              "the-golden-girls-season-01"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "goosebumps-personal.json": {
+    "pack": "Goosebumps — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 197,
+        "name": "Goosebumps",
+        "icon": "👻",
+        "color": "#7b2fbe",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "R.L. Stine's 90s scare-fest — the complete series",
+        "sources": [
+          {
+            "items": [
+              "GTVSeries1995",
+              "goosebumps-complete-season-4"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "grateful-dead-personal.json": {
+    "pack": "Grateful Dead — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 188,
+        "name": "Grateful Dead",
+        "icon": "🌹",
+        "color": "#2a9d8f",
+        "kind": "audio",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 5,
+        "filesPerItem": 20,
+        "tagline": "The Dead, live — 30 Days of Dead, WNEW 1978, Haight St 1968, 1969 shows.",
+        "sources": [
+          {
+            "items": [
+              "grateful-dead-30-days-of-dead-2016",
+              "grateful-dead-1978-passaic-nj-wnew",
+              "grateful-dead-haight-street-concert-sf-1968-kpfa",
+              "gd_1969-07-04_electric_resbd",
+              "gd-1969-12-13"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "green-acres-personal.json": {
+    "pack": "Green Acres — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 205,
+        "name": "Green Acres",
+        "icon": "🐷",
+        "color": "#6a9a4f",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "The complete series + reunion movie",
+        "sources": [
+          {
+            "items": [
+              "GreenAcresCompleteSeries",
+              "green-acres-return-to-green-acres-1990-eddie-albert-eva-gabor",
+              "green-acres-we-are-there"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "hamtaro-personal.json": {
+    "pack": "Hamtaro — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 184,
+        "name": "Hamtaro",
+        "icon": "🐹",
+        "color": "#ffb703",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Hamtaro — the Ham-Hams, eps 1-104 and movies",
+        "sources": [
+          {
+            "items": [
+              "hamtaro-enhanced-720p-episodes-1-104",
+              "hamtaromovies_202005",
+              "hamovaeng",
+              "hamhamsheadseaward",
+              "who-stole-my-shoe",
+              "hamtarothesupersleuththeslipperchasemaxwellsbigscoop"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "haunting-hour-personal.json": {
+    "pack": "The Haunting Hour — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 198,
+        "name": "The Haunting Hour",
+        "icon": "🕯️",
+        "color": "#4a3b8c",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "R.L. Stine's Haunting Hour — the full series",
+        "sources": [
+          {
+            "items": [
+              "rl-stines-the-haunting-hour-full-series",
+              "r.-l.-stines-the-haunting-hour"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "james-bond-personal.json": {
+    "pack": "James Bond: 007 — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 104,
+        "name": "James Bond: 007",
+        "icon": "🎯",
+        "color": "#2b2d42",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 1,
+        "tagline": "Dr. No, the 1954 Casino Royale, and Bond on film.",
+        "sources": [
+          {
+            "items": [
+              "dr.-no.-1962.720p.-blu-ray.x-264.-ac-3-ozlem",
+              "climax-casino-royale-tv-1954-james-bond-barry-nelson",
+              "casino-royale-1954",
+              "james-bond-at-the-movies",
+              "james-bond-1-23-1962-2012"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "jazz-lounge-personal.json": {
+    "pack": "Jazz Lounge — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 191,
+        "name": "Jazz Lounge",
+        "icon": "🎷",
+        "color": "#4361ee",
+        "kind": "audio",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "filesPerItem": 20,
+        "tagline": "Django, Billie, Bill Evans, Goodman — swing to cool, 1920s–1980s.",
+        "sources": [
+          {
+            "items": [
+              "Django_Reinhardt_Tape_1_1935-1937",
+              "Billie_Holiday_Tape_3_1937-1938",
+              "Bill_Evans_Tape_3_1961-1963",
+              "Benny_Goodman_Tape_32_1975-1986",
+              "Lester_Young_Tape_5_1946-1949",
+              "Johnny_Hodges_Tape_22_1956",
+              "Jelly_Roll_Morton_Tape_4_1929-1930",
+              "Scott_Hamilton_Tape_1_1977-1978",
+              "Roaring20sJazzIshamJonesOrchestraSomebodySWrong",
+              "the-best-jazz-audiophile-recommended-collection-vol.1-5",
+              "100-jazz-sessions"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "jerry-springer-personal.json": {
+    "pack": "Jerry Springer — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 160,
+        "name": "Jerry Springer",
+        "icon": "🪑",
+        "color": "#c62828",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 150,
+        "minMinutes": 5,
+        "filesPerItem": 20,
+        "tagline": "Trash TV — full episodes and hundreds of segments.",
+        "sources": [
+          {
+            "items": [
+              "jerry-springer-1998",
+              "jerry-springer-1991-2018-part-1",
+              "jerry-springer-segments",
+              "jerry-springer-racist-kids",
+              "jerry-springer-a-racist-family-season-4-episode-101",
+              "jerry-springer-attack-of-the-crazed-daughters-2007",
+              "jerry-springer-devious-deeds-02-24-2004",
+              "jerry-springer-secrets-and-surprises",
+              "jerry-springer-uk-october-1999-partial",
+              "jerry-springer-wild-relationships"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "leave-it-to-beaver-personal.json": {
+    "pack": "Leave It to Beaver — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 206,
+        "name": "Leave It to Beaver",
+        "icon": "⚾",
+        "color": "#7a9cc6",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "The complete series, 1957–1963",
+        "sources": [
+          {
+            "items": [
+              "leave-it-to-beaver-the-complete-series-1957-1963"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "live-concert-personal.json": {
+    "pack": "Live in Concert — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 187,
+        "name": "Live in Concert",
+        "icon": "🎤",
+        "color": "#f4a261",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "filesPerItem": 20,
+        "tagline": "Full concerts — Queen, Whitney, Elvis, Dylan, Boney M and more.",
+        "sources": [
+          {
+            "items": [
+              "queen-live-in-montreal",
+              "queen-live-in-rio-1993-uk-vhs",
+              "queen-live-at-wembley-1986-arte",
+              "whitney-houston-live-in-concert-1991-uk-vhs",
+              "cinderella-cinderella-shakes-japan-live-in-concert-1987",
+              "far2here-boney-m.-live-in-concert-1979-bootleg",
+              "van-der-graaf-generator-live-in-concert-at-metropolis-studios-2012",
+              "elvis-presley-my-way-aloha-from-hawaii-live-in-honolulu-1973",
+              "knockin-on-heavens-door-live-from-the-rolling-th"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "married-with-children-personal.json": {
+    "pack": "Married... with Children — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 102,
+        "name": "Married... with Children",
+        "icon": "🍺",
+        "color": "#d62828",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Al Bundy, Peg, Kelly and Bud — Seasons 1, 2, 3, 4 and 6.",
+        "sources": [
+          {
+            "items": [
+              "01x-08-the-poker-game",
+              "02x-01-buck-can-do-it",
+              "married...-with-children-3x-06-her-cups-runneth-over",
+              "married-with-children-s-4",
+              "married-with-children-s-6",
+              "married-with-children-3x-10-ill-see-you-in-court-banned-episode",
+              "married-with-children-its-bundyful-life-1992-vhs-full-sony-pictures",
+              "fox-4-10-94"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "mash-personal.json": {
+    "pack": "M*A*S*H — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 200,
+        "name": "M*A*S*H",
+        "icon": "🚁",
+        "color": "#4a7c59",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "The 4077th — the complete series, film & doc",
+        "sources": [
+          {
+            "items": [
+              "mash-complete-series_202511",
+              "mash-the-movie-1970",
+              "making-m.-a.-s.-h-pbs"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "mexican-news-novelas-personal.json": {
+    "channels": [
+      {
+        "color": "#2E7D32",
+        "filesPerItem": 20,
+        "icon": "🇲🇽",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "name": "México — Noticias",
+        "number": 216,
+        "sources": [
+          {
+            "items": [
+              "telediario-2020-04-09",
+              "youtube-0URCmGv9014",
+              "youtube-mzRsG3Iupgs",
+              "cobcov-Noticiero_Boulder_-_8_de_noviembre_del_2024",
+              "capitulo-11-el-pronostico-del-tiempo-20240823173621-c9be25c2481646a3a66ca69a379b486a",
+              "cinola-9_12_2020_Tropical_Storm_Sally_-Spanish",
+              "rosa-salvaje-capitulo-001",
+              "cuna-de-lobos-capitulo-03",
+              "corazon-salvaje-1977-capitulo-01",
+              "maria-la-del-barrio-1995-episodios-03_04-completo-las-estrellas-mexico",
+              "mldb-hd-87-1",
+              "LaUsurpadoraCaptulo1Televisa",
+              "la-usurpadora_202405",
+              "el-chavo-del-8-episodios-completos-tv-8182",
+              "el-chavo-del-ocho-goteras-en-casa-de-don-ramon-1973",
+              "cobcov-Noticiero_Boulder_-_21_de_junio_del_2024",
+              "cobcov-Noticiero_Boulder_-_9_de_julio_del_2021",
+              "el-noticiero-de-la-gente-24-01-2024-tplay-1080p",
+              "auscitx-Conferencia_de_prensa_virtual_sobre_la_actualizacion_del_pronostico_del_tiempo_invernal_-_",
+              "rvtv-Huracan_Erick_-_actualizacion-riesgos_I_Putin-Netanyahu_-_posturas_belicas_I_Ebrard_-_acue"
+            ]
+          }
+        ],
+        "tagline": "Noticias, el clima y telenovelas — para la hora del almuerzo."
+      }
+    ],
+    "pack": "México — Noticias y Novelas — Personal",
+    "version": 1
+  },
+  "mid-south-personal.json": {
+    "pack": "Mid-South Wrestling — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 146,
+        "name": "Mid-South Wrestling",
+        "icon": "🤠",
+        "color": "#9c6644",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 5,
+        "filesPerItem": 20,
+        "tagline": "Mid-South Wrestling — Bill Watts territory, 1981–1986.",
+        "sources": [
+          {
+            "items": [
+              "msw.-1981.12.23-mid-south-wrestling-ep-120-restored",
+              "msw.-houston-disc-11.x-265",
+              "uwf.-1986.06.21-power-pro-wrestling-restored-k-81.x-265",
+              "19840114midsouthwrestlingwwenetwork",
+              "19840209e231midsouthwrestling",
+              "19840202e230midsouthwrestling",
+              "mid-south-promos-hd"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "mitchs-picks-personal.json": {
+    "channels": [
+      {
+        "color": "#7B1FA2",
+        "filesPerItem": 20,
+        "icon": "👻",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "name": "Mitch's Picks",
+        "number": 215,
+        "sources": [
+          {
+            "items": [
+              "ghost-in-the-shell-1995-3-d-sbs-japanese-english",
+              "appleseed.-1988.-unrated.-bdrip.-1080p.x-264",
+              "angel-cop",
+              "dominion-tank-police-english-dubbed-master",
+              "new-dominion-tank-police-english-dubbed-master",
+              "darkstalkers-episode-01-out-of-the-dark",
+              "elvira-movie-macabre",
+              "ElviraThrillerVideo12",
+              "nalvara-2022-10-27_elvira-mistress-of-the-dark-1990",
+              "bubblegum-crisis-01-bdrip-1440x1080p-x265-hevc-truehd-aac-dual-audio-sxales-v2",
+              "armitage-iii-01",
+              "armitage-iii-dual-matrix-2002",
+              "ytdown-you-tube-vampire-hunter-d-1985-original-english-d-media-jhn-wgyt-qip-a-001-1080p",
+              "reaktor-vampire-hunter-d-bloodlust-1080px-265-10-bit-dual-audio",
+              "AnimeTheater30GokuMidnightEyeHD_201810",
+              "goku-midnight-eye-ii-1989-english-dub-1080p-retro-anime-world-1080p"
+            ]
+          }
+        ],
+        "tagline": "Shirow cyberpunk, Angel Cop and Elvira."
+      }
+    ],
+    "pack": "Mitch's Picks — Personal",
+    "version": 1
+  },
+  "modern-action-personal.json": {
+    "channels": [
+      {
+        "color": "#C0392B",
+        "filesPerItem": 20,
+        "icon": "💥",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "name": "Modern Action",
+        "number": 161,
+        "sources": [
+          {
+            "items": [
+              "movies-collection-1080p",
+              "fast-furious-9-2021_202111",
+              "atomic-blonde-2017-eng",
+              "olympus.-has.-fallen.-2013.720p.-blu-ray.x-264.-yify",
+              "rambo_202611",
+              "the.-bourne.-identity.-2002.720p.-br-rip.x-264.-yify",
+              "sicario-2_202608",
+              "fast.-x.-2023.1080p.-blu-ray"
+            ]
+          }
+        ],
+        "tagline": "John Wick, Mission: Impossible, Bourne, Rambo — modern action"
+      }
+    ],
+    "pack": "Modern Action — Personal",
+    "version": 1
+  },
+  "modern-drama-personal.json": {
+    "channels": [
+      {
+        "color": "#6C3483",
+        "filesPerItem": 20,
+        "icon": "🎭",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "name": "Modern Drama",
+        "number": 162,
+        "sources": [
+          {
+            "items": [
+              "the-godfather-1972-blu-ray-720p-hindi-2.0-english-5.1-aac-x-264-esub-vegamovies.to",
+              "sijjhub-media-3426125020-1794646485",
+              "The-Godfather-III_1990_AI_Remastered.1080p.BluRay.10b.HEVC.DTS-HD.MA.TrueHD.5.1_",
+              "the-shawshank-redemption_1994_ai_1080p.bluray.10b.hevc.dts-ma.5.1_bluduaine_202610",
+              "the-irishman-voo-2019",
+              "glass.-onion.-a.-knives.-out.-mystery.-2022.-webrip.x-264-ion-10",
+              "goodfellas-tv-dubbed-version-e-network-60fps",
+              "egy-best.-django.-unchained.-2012.-blu-ray.-1080p.x-264"
+            ]
+          }
+        ],
+        "tagline": "The Godfather trilogy, Shawshank, Irishman, Django"
+      }
+    ],
+    "pack": "Modern Drama — Personal",
+    "version": 1
+  },
+  "modern-family-personal.json": {
+    "channels": [
+      {
+        "color": "#2E86C1",
+        "filesPerItem": 20,
+        "icon": "🧸",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "name": "Family Films",
+        "number": 164,
+        "sources": [
+          {
+            "items": [
+              "paddington-2-2017-family-adventure-360p",
+              "despicable-me-3-2017-fixed",
+              "despicable-me-4-2024-fixed",
+              "spider-man.-into.the.-spider-verse.-2018.720p.-blu-ray.x-264.-yify",
+              "Disney-Pixar-Movie-finding-nemo-full-screen",
+              "kung.-fu.-panda.-3.2016.-web-dl.-xvi-d.-mp-3-rarbg_20260512",
+              "5-ice-age-movies",
+              "zootopia.-2.2025.1080p.-webrip.x-264.-aac-5.1-yts.-bz"
+            ]
+          }
+        ],
+        "tagline": "Paddington, Despicable Me, Spider-Verse, Ice Age, Nemo"
+      }
+    ],
+    "pack": "Family Films — Personal",
+    "version": 1
+  },
+  "modern-horror-personal.json": {
+    "channels": [
+      {
+        "color": "#E67E22",
+        "filesPerItem": 20,
+        "icon": "🎃",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "name": "Modern Horror",
+        "number": 163,
+        "sources": [
+          {
+            "items": [
+              "hereditary-2018-4-k",
+              "the-ring-2003-vhs-rip",
+              "the-babadook-814p-23",
+              "midsommar-2019_202509",
+              "the-black-phone",
+              "black.-phone.-2.2025.1080p.-webrip.x-264.-aac-5.1-yts.-mx",
+              "roosterteeth-40551",
+              "roosterteeth-44286",
+              "sinister-2012x",
+              "insidious.-2010.720p.-bluray.x-264-esub.-hollymoviehd"
+            ]
+          }
+        ],
+        "tagline": "Hereditary, The Ring, Babadook, Conjuring, Black Phone"
+      }
+    ],
+    "pack": "Modern Horror — Personal",
+    "version": 1
+  },
+  "modern-premiere-personal.json": {
+    "channels": [
+      {
+        "color": "#F1C40F",
+        "filesPerItem": 20,
+        "icon": "⭐",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "name": "Premiere Picks",
+        "number": 166,
+        "sources": [
+          {
+            "items": [
+              "the-gray-man_2022",
+              "13-hours-the-secret-soldiers-of-benghazi-2016-1080p-atvp-web-dl-h-264-pi-ra-te-s_202611",
+              "equalizer-2-2018",
+              "the-equalizer-3-2023_202601"
+            ]
+          }
+        ],
+        "tagline": "Gray Man, 13 Hours, Equalizer 2 & 3"
+      }
+    ],
+    "pack": "Modern Premiere — Personal",
+    "version": 1
+  },
+  "modern-scifi-personal.json": {
+    "channels": [
+      {
+        "color": "#1ABC9C",
+        "filesPerItem": 20,
+        "icon": "🚀",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "name": "Modern Sci-Fi",
+        "number": 165,
+        "sources": [
+          {
+            "items": [
+              "gravity_2013",
+              "martian-2015",
+              "rogue-one-a-star-wars-story-2016-1080p-blu-ray-h-264-aac-5.1_202610"
+            ]
+          }
+        ],
+        "tagline": "Gravity, The Martian, Rogue One — thin but real"
+      }
+    ],
+    "pack": "Modern Sci-Fi — Personal",
+    "version": 1
+  },
+  "mtv-reality-personal.json": {
+    "pack": "MTV Reality Vault — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 156,
+        "name": "MTV Reality Vault",
+        "icon": "🤘",
+        "color": "#e60023",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 150,
+        "minMinutes": 5,
+        "filesPerItem": 20,
+        "tagline": "The Osbournes complete + Jackass — stunts, swearing, chaos.",
+        "sources": [
+          {
+            "items": [
+              "the-osbournes-season-1-4-complete-series",
+              "jackass-1x01-ext",
+              "jackass-too-hot-for-mtv_202409",
+              "jackass-the-lost-tapes-2009_202502",
+              "jackass-s1-3-iso",
+              "jackass-promotional-video-countdown-2000"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "munsters-personal.json": {
+    "pack": "The Munsters — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 183,
+        "name": "The Munsters",
+        "icon": "🏚️",
+        "color": "#5a7d4a",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "The 1964 series complete, plus the films",
+        "sources": [
+          {
+            "items": [
+              "the-munsters_202510",
+              "here_come_the_munsters_1995.webrip___653ec321d8c5b"
+            ]
+          }
+        ],
+        "maxYear": 1999
+      }
+    ]
+  },
+  "murder-she-wrote-personal.json": {
+    "pack": "Murder, She Wrote — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 208,
+        "name": "Murder She Wrote",
+        "icon": "🔎",
+        "color": "#8a2f3c",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Jessica Fletcher — S01–S12 + TV movies",
+        "sources": [
+          {
+            "items": [
+              "murder-she-wrote_202402",
+              "murder-she-wrote-s-11",
+              "murder-she-wrote-s-12",
+              "jessica_fletcher_tvfilms"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "music-videos-personal.json": {
+    "pack": "Music Videos — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 186,
+        "name": "Music Videos",
+        "icon": "🎵",
+        "color": "#e63946",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "filesPerItem": 20,
+        "tagline": "Top of the Pops, Soul Train and the Midnight Special — performances and full episodes.",
+        "sources": [
+          {
+            "items": [
+              "totp-1993",
+              "the-midnight-special-august-24-1973-loretta-lynn-marty-robbins",
+              "my-midnight-special-part-1",
+              "Gary_Wright_Dream_Weaver_From_The_Midnight_Special",
+              "Crystal_Gayle_Dont_It_Make_My_Brown_Eyes_Blue_From_The_Midnight_Special",
+              "Frankie_Valli_Swearin_To_God_From_The_Midnight_Special",
+              "Fleetwoods_Mr._Blue_From_The_Midnight_Special",
+              "soul-train-season-2-episode-5",
+              "soul-train-1983-marvin-gaye-joy",
+              "soul-train-1986-03-29",
+              "elton-john-soul-train-1975",
+              "top-of-the-pops-1982-04-15-bbc-david-kid-jenson-x-264-kes-cvrt",
+              "top-of-the-pops-1981-11-19-bbc-steve-wright-xvi-d-kes-cvrt",
+              "take-that-on-top-of-the-pops-i-found-heaven-1992-full-version",
+              "streetband-toast-top-of-the-pops-1978"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "naruto-personal.json": {
+    "pack": "Naruto — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 179,
+        "name": "Naruto",
+        "icon": "🍥",
+        "color": "#ff6b35",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Naruto — believe it, from ep 3 to the movies",
+        "sources": [
+          {
+            "items": [
+              "anime-pahe-naruto-003-bd-800p-df-68",
+              "anime-pahe-naruto-014-bd-800p-df-68",
+              "anime-pahe-naruto-021-bd-800p-df-68",
+              "anime-pahe-naruto-025-bd-800p-df-68",
+              "anime-pahe-naruto-038-bd-800p-df-68",
+              "anime-pahe-naruto-050-bd-800p-df-68",
+              "anime-pahe-naruto-054-bd-800p-df-68",
+              "anime-pahe-naruto-058-bd-800p-df-68",
+              "anime-pahe-naruto-066-bd-800p-df-68",
+              "anime-pahe-naruto-072-bd-800p-df-68",
+              "anime-pahe-naruto-077-bd-800p-df-68",
+              "anime-pahe-naruto-083-bd-800p-df-68",
+              "anime-pahe-naruto-090-bd-800p-df-68",
+              "anime-pahe-naruto-100-bd-800p-df-68",
+              "anime-pahe-naruto-107-bd-800p-df-68",
+              "anime-pahe-naruto-112-bd-800p-df-68",
+              "anime-pahe-naruto-119-bd-800p-df-68",
+              "anime-pahe-naruto-129-bd-800p-df-68",
+              "anime-pahe-naruto-139-bd-800p-df-68",
+              "anime-pahe-naruto-144-bd-800p-df-68",
+              "anime-pahe-naruto-150-bd-800p-df-68",
+              "db-naruto-shippuuden-001-002-75-f-021-ea",
+              "naruto-the-movie-ninja-clash-in-the-land-of-snow-english-dub",
+              "road-to-ninja-naruto-the-movie-english-dub",
+              "naruto-shippuden-the-movie-inheritors-of-the-will-of-fire-english-dub",
+              "naruto-shippuden-the-movie-blood-prison-english-dub"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "nickelodeon-90s-personal.json": {
+    "pack": "Nickelodeon 90s — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 108,
+        "name": "Legends: Hidden Temple",
+        "icon": "🗿",
+        "color": "#ffb703",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Legends of the Hidden Temple — the full series, S01E01–S03E40.",
+        "sources": [
+          {
+            "items": [
+              "legends.-of.-the.-hidden.-temple.-s"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 109,
+        "name": "Are You Afraid?",
+        "icon": "🔦",
+        "color": "#7209b7",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Are You Afraid of the Dark? — 10 midnight tales from the campfire.",
+        "sources": [
+          {
+            "items": [
+              "are-you-afraid-of-the-dark-s-02e-09-the-tale-of-the-full-moon-x-264-480-p-bix-contenido-digital",
+              "are-you-afraid-of-the-dark-s-03e-05-the-tale-of-the-dollmaker-x-264-480-p-bix-contenido-digital",
+              "are-you-afraid-of-the-dark-s-01e-02-the-tale-of-laughing-in-the-dark-x-264-480-p",
+              "are-you-afraid-of-the-dark-s-01e-05-the-tale-of-the-hungry-hounds-x-264-480-p-bix-contenido-digital",
+              "are-you-afraid-of-the-dark-s-02e-12-the-tale-of-the-hatching-x-264-480-p-bix-contenido-digital",
+              "are-you-afraid-of-the-dark-s-01e-06-the-tale-of-the-super-specs-x-264-480-p-bix-contenido-digital",
+              "are-you-afraid-of-the-dark-s-02e-03-the-tale-of-locker-22-x-264-480-p-bix-contenido-digital",
+              "are-you-afraid-of-the-dark-s-02e-06-the-tale-of-the-dark-dragon-x-264-480-p-bix-contenido-digital",
+              "are-you-afraid-of-the-dark-s-03e-08-the-tale-of-the-guardian-s-curse-x-264-480-p",
+              "are-you-afraid-of-the-dark-s-03e-07-the-tale-of-the-carved-stone-x-264-480-p-bix-contenido-digital"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 110,
+        "name": "Salute Your Shorts",
+        "icon": "🏕️",
+        "color": "#2a9d8f",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Salute Your Shorts — Camp Anawanna, the full series plus the unaired pilot.",
+        "sources": [
+          {
+            "items": [
+              "SaluteYourShortsS01E01MichaelComesToCamp",
+              "salute-your-shorts-pilot_202302",
+              "salute-your-shorts-pilot-1990",
+              "salute-your-shorts-budnick-loves-dina",
+              "salute-your-shorts-original-1990-pilot-unaired"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 151,
+        "name": "Nickelodeon: SNICK Night",
+        "icon": "🌙",
+        "color": "#3a0ca3",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "SNICK — Saturday night Nick, October 1993 and Halloween 1993.",
+        "sources": [
+          {
+            "items": [
+              "snick-october-1993",
+              "snick-or-treat-1993"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "office-personal.json": {
+    "pack": "The Office — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 150,
+        "name": "The Office",
+        "icon": "💼",
+        "color": "#3b6ea5",
+        "kind": "video",
+        "maxItems": 100,
+        "maxMinutes": 90,
+        "minMinutes": 5,
+        "filesPerItem": 20,
+        "tagline": "Dunder Mifflin Scranton — S1–S3 singles, S5–S6 full seasons, UK originals.",
+        "sources": [
+          {
+            "items": [
+              "the-office-s-01-e-01",
+              "the-office-s-01-e-06",
+              "the-office-s-02-e-01",
+              "the-office-s-02-e-02",
+              "the-office-s-02-e-03",
+              "the-office-s-02-e-04",
+              "the-office-s-02-e-05",
+              "the-office-s-02-e-06",
+              "the-office-s-02-e-07",
+              "the-office-s-02-e-08",
+              "the-office-s-02-e-09",
+              "the-office-s-02-e-10",
+              "the-office-s-02-e-11",
+              "the-office-s-02-e-12",
+              "the-office-s-02-e-13",
+              "the-office-s-02-e-14",
+              "the-office-s-02-e-15",
+              "the-office-s-02-e-16",
+              "the-office-s-02-e-17",
+              "the-office-s-02-e-18",
+              "the-office-s-02-e-19",
+              "the-office-s-02-e-20",
+              "the-office-s-02-e-21",
+              "the-office-s-02-e-22",
+              "the-office-s-03-e-01",
+              "the-office-s-03-e-02",
+              "the-office-s-03-e-03",
+              "the-office-s-05-e-01-720p-x-265",
+              "the-office-s-06x-e-17-18",
+              "the-office-british-01-downsize-2001",
+              "the-office-british-02-work-experience-2001",
+              "the-office-british-07-merger-2002",
+              "the-office-s-00e-02-webisodes-kevins-bank-loan",
+              "the-office-cast-reunites-for-zoom-wedding-some-good-news-with-john-krasinski-ep.-7"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "old-time-radio-personal.json": {
+    "pack": "Old-Time Radio — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 193,
+        "name": "Old-Time Radio",
+        "icon": "📻",
+        "color": "#9c6644",
+        "kind": "audio",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 5,
+        "filesPerItem": 20,
+        "tagline": "Father Knows Best, Gunsmoke, Sherlock Holmes — radio's golden age.",
+        "sources": [
+          {
+            "items": [
+              "OTRR_Father_Knows_Best_Singles",
+              "GUNSMOKE01",
+              "sherlockholmes_otr"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "one-piece-personal.json": {
+    "pack": "One Piece — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 180,
+        "name": "One Piece",
+        "icon": "🏴‍☠️",
+        "color": "#e63946",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "One Piece — East Blue to the Grand Line",
+        "sources": [
+          {
+            "items": [
+              "one-piece-s-1-e-01-1080p-hin-eng-jap-pikahd.-com",
+              "one-piece-s-1-e-02-1080p-hin-eng-jap-pikahd.-com",
+              "one-piece-s-1-e-03-1080p-hin-eng-jap-pikahd.-com",
+              "one-piece-s-1-e-04-1080p-hin-eng-jap-pikahd.-com",
+              "one-piece-s-1-e-05-1080p-hin-eng-jap-pikahd.-com",
+              "one-piece-s-1-e-06-1080p-hin-eng-jap-pikahd.-com",
+              "one-piece-s-1-e-13-1080p-hin-eng-jap-pikahd.-com",
+              "one-piece-s-1-e-16-1080p-hin-eng-jap-pikahd.-com",
+              "one-piece-s-1-e-20-1080p-hin-eng-jap-pikahd.-com",
+              "one-piece-eps-25-uvid",
+              "one-piece-eps-30-uvid",
+              "one-piece-eps-35-uvid",
+              "one-piece-eps-40-uvid",
+              "one-piece-eps-45-uvid",
+              "one-piece-eps-50-uvid",
+              "one-piece-eps-55-uvid",
+              "one-piece-eps-60-uvid",
+              "one-piece-eps-65-uvid",
+              "one-piece-eps-70-uvid",
+              "one-piece-eps-75-uvid",
+              "one-piece-eps-79-uvid",
+              "one-piece-eps-85-uvid",
+              "one-piece-eps-90-uvid",
+              "one-piece-eps-94-uvid",
+              "one-piece-555",
+              "TeamHukagyOnePiece617720HD",
+              "one-piece-episode-1007",
+              "one-piece-the-movie-english",
+              "one-piece-movie-13-film-gold",
+              "UNJ3L-OnePieceFilmZ"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ozzie-harriet-personal.json": {
+    "pack": "Ozzie & Harriet — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 209,
+        "name": "Ozzie & Harriet",
+        "icon": "📻",
+        "color": "#b08954",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "The Nelsons — S01, S03 + S08–S14 sampler",
+        "sources": [
+          {
+            "items": [
+              "the-adventures-of-ozzie-and-harriet-season-one",
+              "the-adventures-of-ozzie-and-harriet-season-three",
+              "the-adventures-of-ozzie-and-harriet-season-8-to-14"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pokemon-classic-personal.json": {
+    "pack": "Pokémon Classic — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 176,
+        "name": "Pokémon Classic",
+        "icon": "⚡",
+        "color": "#ffcb05",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Pokémon Indigo League — Season 1, subbed",
+        "sources": [
+          {
+            "items": [
+              "Pokemon-S1-Japanese-EngSubbed"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pokemon-newer-personal.json": {
+    "pack": "Pokémon Newer — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 177,
+        "name": "Pokémon Newer",
+        "icon": "🔥",
+        "color": "#ef476f",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Pokémon Advanced to Journeys — Hoenn onward",
+        "sources": [
+          {
+            "items": [
+              "pokemon-se-7-ep-349-grass-hysteria-salman-sk-silver-rg",
+              "pokemon-advanced-challenge",
+              "pokemon-black-and-white-series-14-24.-emolga-the-irresistible-p-0b-5vyqv-iplayer",
+              "pokemon-journeys-series-24-master-journeys-41.-the-gates-of-warp-m-0028bmc-original"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ren-and-stimpy-personal.json": {
+    "pack": "Ren & Stimpy — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 103,
+        "name": "Ren & Stimpy",
+        "icon": "🐶",
+        "color": "#f4a259",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 2,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Happy happy joy joy — the classic Nicktoons years, 1991–1996.",
+        "sources": [
+          {
+            "items": [
+              "the-ren-and-stimpy-show-season-3",
+              "ren-stimpy-marathon-part-1",
+              "teletoon-ren-and-stimpy-woc",
+              "more-stinky-stories",
+              "classics-ii",
+              "the-classics_202205",
+              "the-stupidest-stories",
+              "svenhoekdirectorscutfinaledit",
+              "renstimpyspecialhaveyourselfastinkylittlechristmassonofstimpy",
+              "s-04-e-05-magical-golden-singing-cheeses-a-hard-days-luck.ia"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ronin-warriors-personal.json": {
+    "channels": [
+      {
+        "color": "#1A237E",
+        "exclude": [
+          "B-A",
+          "Gareca"
+        ],
+        "filesPerItem": 20,
+        "icon": "⚔️",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 90,
+        "minMinutes": 15,
+        "name": "Ronin Warriors",
+        "number": 211,
+        "sources": [
+          {
+            "items": [
+              "RoninWarriorsUSSeries",
+              "ronin-warriors-gaiden-episode-1-sub",
+              "ronin-warriors-legend-of-kikoutei-episode-1-dub",
+              "ronin_warriors_message"
+            ]
+          }
+        ],
+        "tagline": "Yoroiden Samurai Troopers — the complete US series plus the OVAs."
+      }
+    ],
+    "pack": "Ronin Warriors — Personal",
+    "version": 1
+  },
+  "sailor-moon-personal.json": {
+    "pack": "Sailor Moon — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 181,
+        "name": "Sailor Moon",
+        "icon": "🌙",
+        "color": "#f72585",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Sailor Moon — DiC and Cloverway dubs, S1-S4",
+        "sources": [
+          {
+            "items": [
+              "sailor-moon-dic-complete",
+              "sailor-moon-s-s03_202609",
+              "sailor-moon-super-s-s04",
+              "sailor-moon-r-the-movie-uncut",
+              "sailor-moon-r-the-promise-of-the-rose",
+              "sailor-moon-s-hearts-in-ice_20260908"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sitcoms-personal.json": {
+    "channels": [
+      {
+        "color": "#f0d060",
+        "filesPerItem": 20,
+        "icon": "📺",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "maxYear": 1969,
+        "minMinutes": 15,
+        "name": "Sitcoms: Golden Age",
+        "number": 47,
+        "sources": [
+          {
+            "items": [
+              "final-seasons-i-love-lucy",
+              "vts-01-1_20220124_0030",
+              "vts-01-1_20220124_0109",
+              "vts-01-1_20220124_2321",
+              "the-honeymooners-DVD",
+              "the-dick-van-dyke-show-the-complete-series-1961-1966",
+              "leave-it-to-beaver-the-complete-series-1957-1963",
+              "The_Beverly_Hillbillies",
+              "Beverly_Hillbillies_Ep06_Trick_Or_Treat",
+              "Beverly_Hillbillies_Ep07_The_Servants",
+              "TheBeverlyHillbillies-GrannysSpringTonic-Ep1x27",
+              "TheBeverlyHillbillies-EllyNeedsAMaw-Ep2x12",
+              "TheBeverlyHillbillies-TheClampettsInCourt-Ep1x32",
+              "TheBeverlyHillbillies-JedBuysStock-Ep.1x05",
+              "GreenAcresCompleteSeries",
+              "GISeries",
+              "Gilligan",
+              "the-addams-family__season-1",
+              "the-addams-family__season-2",
+              "get-smart",
+              "the-munsters_202510",
+              "the-patty-duke-show-the-complete-series-1963-1966",
+              "f-troop-1965-complete-series",
+              "Andy-Griffith-Show_Andy-Discovers-America",
+              "theandygriffithshowcitizensarrest",
+              "the-andy-griffith-show-season-4-episode-27-fun-girls_480",
+              "01theladyinthebottleunairedpilot"
+            ]
+          }
+        ],
+        "tagline": "Lucy, Honeymooners, Dick Van Dyke, Beaver, Green Acres, Get Smart, Munsters, Addams Family"
+      },
+      {
+        "color": "#2ec4b6",
+        "filesPerItem": 20,
+        "icon": "🛋️",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "maxYear": 1989,
+        "minMinutes": 15,
+        "name": "Sitcoms: 70s & 80s",
+        "number": 48,
+        "sources": [
+          {
+            "items": [
+              "happy-days-season-4",
+              "mork-happy-days-episodes",
+              "Taxi1x14SugarMama",
+              "TaxiS02E08TheGreatRace",
+              "TaxiS03E07TheCallOfTheMild",
+              "TaxiS04E12BobbyDoesntLiveHereAnymore",
+              "Episode1TheShloogelShowLoveUnAmericanStyle",
+              "mash-complete-series_202511",
+              "all-in-the-family-1975",
+              "allinthefamily-4",
+              "JusticeForAll1968UnairedPilot",
+              "the-jeffersons-s1",
+              "od-and-so-n-06-r-01",
+              "the-golden-girls-complete-480p-x264",
+              "the-cosby-show-complete-series_202512",
+              "growing-pains-complete-series",
+              "ALF-The-Complete-Series",
+              "night-court-1984-tvland-biography-lifetime-network-logos-s2-s9",
+              "barney-miller",
+              "TheBobNewhartShow",
+              "the-mary-tyler-moore-show-s-01",
+              "the-mary-tyler-moore-show-s-02",
+              "diffrent-strokes-Lando18",
+              "perfect-strangers-Lando18",
+              "roseanne-tv-series",
+              "thewonderyear",
+              "the-munsters-today-season-1-3-complete",
+              "the-new-leave-it-to-beaver-still-the-beaver-1984-1989",
+              "vhs-tape-five-episodes-of-cheers_20231216",
+              "1x-1-2-pilot",
+              "silvspon-antennatv",
+              "dvd-6860-the-partridge-family",
+              "dvd-6861-the-partridge-family",
+              "dvd-6862-the-partridge-family",
+              "wkrp-s-1-e-20-young-master-carlson"
+            ]
+          }
+        ],
+        "tagline": "M*A*S*H, Taxi, Cheers, Golden Girls, ALF, Night Court, WKRP, Roseanne, Barney Miller"
+      },
+      {
+        "color": "#e07a5f",
+        "filesPerItem": 20,
+        "icon": "📼",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "maxYear": 1999,
+        "minMinutes": 15,
+        "name": "Sitcoms: 90s",
+        "number": 49,
+        "sources": [
+          {
+            "items": [
+              "home-improvement-complete-dvd-rip",
+              "everybody-loves-raymond-complete-series_20251121_0430",
+              "the-king-of-queens-complete-series-dvd",
+              "newsradio-1995-99"
+            ]
+          }
+        ],
+        "tagline": "Home Improvement, Everybody Loves Raymond, King of Queens, NewsRadio"
+      }
+    ],
+    "pack": "Classic Sitcoms — Personal",
+    "version": 1
+  },
+  "snl-personal.json": {
+    "pack": "Saturday Night Live — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 167,
+        "name": "Saturday Night Live",
+        "icon": "🎤",
+        "color": "#8e44ad",
+        "kind": "video",
+        "maxItems": 100,
+        "maxMinutes": 260,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Cozy binge — full seasons, best-ofs and broadcast blocks.",
+        "sources": [
+          {
+            "items": [
+              "saturday-night-live-season-16",
+              "saturday-night-live-season-19",
+              "saturday-night-live-season-27",
+              "saturday-night-live-season-28",
+              "saturday-night-live-best-of-steve-martin",
+              "saturday-night-live-best-of-john-belushi",
+              "saturday-night-live-best-of-eddie-murphy",
+              "saturday-night-live-best-of-will-ferrell-v-2-2003_202609",
+              "saturday-night-live-best-of-adam-sandler",
+              "saturday-night-live-best-of-chris-rock",
+              "saturday-night-live-best-of-mike-myers",
+              "saturday-night-live-best-of-phil-hartman",
+              "snl-oct-11-2002",
+              "snl-10.17.1987-steve-martin-sting-10.24.1987-sean-penn-ll-cool-j-police-squad-woc_202503"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "storm-watch-personal.json": {
+    "channels": [
+      {
+        "color": "#1565C0",
+        "filesPerItem": 20,
+        "icon": "⛈️",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "name": "Storm Watch",
+        "number": 217,
+        "sources": [
+          {
+            "items": [
+              "28-november-2008-weather-channel-recording-5",
+              "28-november-2008-weather-channel-recording-3",
+              "28-april-2009-weather-channel-recording",
+              "15-december-2008-weather-channel-recording",
+              "the-weather-channel-live-20251222-13001400",
+              "weather-channel-july-11-1995-with-commercials",
+              "weather-channel-june-16-1992-part-1",
+              "the-enemy-wind-early-90s-weather-channel-documentary",
+              "thechase1995",
+              "VIDEO_1992-08-25_-_1992-08-28_-_Hurricane_Andrew_-_Princess_Diana",
+              "environment-canada-weather-channel-winnipeg-july-26-1991",
+              "weatherstar-4000-with-allen-jackson-narration"
+            ]
+          }
+        ],
+        "tagline": "The Weather Channel, storm coverage, and vintage local forecasts — real weather, nothing else."
+      }
+    ],
+    "pack": "Storm Watch — Personal",
+    "version": 1
+  },
+  "tarantino-personal.json": {
+    "channels": [
+      {
+        "color": "#B71C1C",
+        "filesPerItem": 20,
+        "icon": "🎬",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "name": "Tarantino",
+        "number": 210,
+        "sources": [
+          {
+            "items": [
+              "nkb_20250907",
+              "kill-bill-vol.-2_2004",
+              "reservoir-dogs.-1992.-blu-ray.-1080p.x-264.-yify_202307",
+              "resdogsfullscreen",
+              "pulp-fiction-tv-version_2",
+              "inglourious-basterds.-720p_202510",
+              "egy-best.-django.-unchained.-2012.-blu-ray.-1080p.x-264",
+              "death-proof-2007",
+              "once-upon-a-time...-in-hollywood-2019"
+            ]
+          }
+        ],
+        "tagline": "Kill Bill, Pulp Fiction, Reservoir Dogs — the filmography, best in Sin City red."
+      }
+    ],
+    "pack": "Tarantino — Personal",
+    "version": 1
+  },
+  "the-oc-personal.json": {
+    "pack": "The O.C. — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 159,
+        "name": "The O.C.",
+        "icon": "🌊",
+        "color": "#0288d1",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 90,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "The complete series — Ryan, Marissa, Seth and Summer in Newport.",
+        "sources": [
+          {
+            "items": [
+              "the-o.c."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "tna-personal.json": {
+    "pack": "TNA Impact & NWA-TNA — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 147,
+        "name": "TNA Impact & NWA-TNA",
+        "icon": "🔥",
+        "color": "#e85d04",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "NWA-TNA weekly PPVs 2002–03 and iMPACT! 2006–2011.",
+        "sources": [
+          {
+            "items": [
+              "nwa-tna-weekly-ppv-2002",
+              "nwa-tna-weekly-ppv-2003",
+              "nwa-tna-the-hits-vol.-3-the-best-of-the-heavyweights",
+              "tna-i-mpact-2006.11.16",
+              "tna-i-mpact-2007.10.04",
+              "tna-i-mpact-2008.03.27",
+              "tna-i-mpact-2009.02.05",
+              "tna.i-mpact.-2010.01.04.-cd-2.-hdtv.-xvi-d-wb",
+              "tna.i-mpact.-2011.01.20.-hdtv.x-264-rudos"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "tnt-wcw-nitro-personal.json": {
+    "pack": "TNT: WCW Monday Nitro — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 105,
+        "name": "TNT: WCW Monday Nitro",
+        "icon": "🤼",
+        "color": "#c1121f",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 2001,
+        "filesPerItem": 20,
+        "tagline": "WCW Monday Nitro — the Monday night wars on TNT, 1999–2000.",
+        "sources": [
+          {
+            "items": [
+              "apr.-1999",
+              "jul.-2000",
+              "aug.-2000",
+              "260629-monday-nitro-hour-1",
+              "270208-monday-nitro-hour-1",
+              "270222-monday-nitro-hour-1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "variety-personal.json": {
+    "pack": "Variety Pack — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 135,
+        "name": "The Muppet Show",
+        "icon": "🎭",
+        "color": "#43aa8b",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": null,
+        "filesPerItem": 20,
+        "tagline": "The Muppet Show — best-of tapes, the 1976 pilot and the making-of.",
+        "sources": [
+          {
+            "items": [
+              "the-very-best-of-the-muppet-show-vol.-1",
+              "the-very-best-of-the-muppet-show-volume-2-1999",
+              "Best_Of_The_Muppet_Show_S05E05_S03E20_S05E09_Time_Life_2000_Tape",
+              "Best_Of_The_Muppet_Show_S04E24_S05E06_S02E13_Time_Life_2000_Tape",
+              "the-muppet-show-juliet-prowse-original-unaired-pilot-version-1976-hd-fixed-color",
+              "of-muppets-and-men-the-making-of-the-muppet-show-1981",
+              "the-muppet-show_202602"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 136,
+        "name": "Star Trek: TOS",
+        "icon": "🖖",
+        "color": "#ffd60a",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Star Trek: The Original Series — all 79 episodes, S1–S3.",
+        "sources": [
+          {
+            "items": [
+              "star-trek-tos-complete"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 137,
+        "name": "Quantum Leap",
+        "icon": "⏳",
+        "color": "#5a189a",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 400,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Quantum Leap — a favorites compilation, a couch party and Star-Crossed.",
+        "sources": [
+          {
+            "items": [
+              "quantum-leap-favorites-i",
+              "couch-party-quantum-leap-3p-1-and-2",
+              "series-1-3-quantum-leap-star-crossed"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 138,
+        "name": "WrestleMania",
+        "icon": "🏆",
+        "color": "#c1121f",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 300,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "WrestleMania — WrestleManias I–XV, 1985–1999.",
+        "sources": [
+          {
+            "items": [
+              "wrestlemania-collection-1-42",
+              "wrestlemania-xv-live-ppv",
+              "ontvmi-ONTV_-_Wrestling_Tonight_-_Wrestlemania_III"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 139,
+        "name": "Royal Rumble",
+        "icon": "👑",
+        "color": "#f48c06",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 300,
+        "minMinutes": 15,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Royal Rumble — 1990 and 1998. Thin but real.",
+        "sources": [
+          {
+            "items": [
+              "1.-wwf-royal-rumble-1990-countdown-show-jan-21-1990",
+              "wwf-royal-rumble-1998-cd-1"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 140,
+        "name": "The Price Is Right",
+        "icon": "💰",
+        "color": "#2a9d8f",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 5,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "The Price Is Right — 17 episodes, 1974–1996.",
+        "sources": [
+          {
+            "items": [
+              "tpir-0972d",
+              "tpir-3172d-gsn",
+              "tpir-4705d",
+              "tpir-4773d_202302",
+              "tpir-4862d_202205",
+              "tpir-4884d_202209",
+              "tpir-4934d_202209",
+              "tpir-5012d",
+              "tpir-5231d",
+              "tpir-5255d_202205",
+              "tpir-5481d",
+              "tpir-5562d",
+              "tpir-5654d",
+              "tpir-5771d",
+              "tpir-9341d-ob",
+              "TPIRJan1996",
+              "the-price-is-right-7-1-2-1985-buzzr"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 141,
+        "name": "Jeopardy!",
+        "icon": "❓",
+        "color": "#4361ee",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "minMinutes": 5,
+        "maxYear": 1999,
+        "filesPerItem": 20,
+        "tagline": "Jeopardy! — the 1964 pilot and six episodes, 1991–1997.",
+        "sources": [
+          {
+            "items": [
+              "jeopardy-1964-pilot-colorized",
+              "jeopardy-february-7-1991-leslie-richard-sean",
+              "j-december-18-1995",
+              "show-2624-thursday-january-18-1996",
+              "jeopardy-november-8-1996-grid-set-finale",
+              "jeopardy-first-episode-without-set-turning-red-10-6-1997-part-1",
+              "jeopardy-presents-a-tribute-to-the-olympic-games"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vh1-vault-personal.json": {
+    "pack": "VH1 Vault — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 157,
+        "name": "VH1 Vault",
+        "icon": "📺",
+        "color": "#7b1fa2",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 120,
+        "minMinutes": 5,
+        "filesPerItem": 20,
+        "tagline": "I Love the 90s, Behind the Music, Divas Live, 90s video blocks.",
+        "sources": [
+          {
+            "items": [
+              "vh1-i-love-the-90s",
+              "vh1-behind-the-music-michael-hutchence",
+              "vh1-divas-live",
+              "vh1-grab-bag-may-1996",
+              "vh1-big-in-03_202606",
+              "vh1-music-videos-countdown-1994-fussy",
+              "vh1-top-20s-from-2006",
+              "vh1-top-20s-from-2009"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wcw-personal.json": {
+    "pack": "WCW Thunder & Classics — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 144,
+        "name": "WCW Thunder & Classics",
+        "icon": "🌩️",
+        "color": "#7209b7",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "WCW Thunder, Saturday Night and the big PPVs — no Nitro.",
+        "sources": [
+          {
+            "items": [
+              "jan-1998",
+              "feb-1998",
+              "mar-1998",
+              "apr-1998",
+              "may.-1998",
+              "jun-1998",
+              "jul-1998",
+              "aug--1998",
+              "sep-1998",
+              "oct-1998",
+              "nov-1998",
+              "dec-1998",
+              "jan--1999",
+              "feb--1999",
+              "mar--1999",
+              "apr-1999",
+              "may.-1999",
+              "jun--1999",
+              "jul--1999",
+              "aug--1999",
+              "sep--1999",
+              "oct--1999",
+              "nov--1999",
+              "dec--1999",
+              "jan--2000",
+              "feb--2000",
+              "mar--2000",
+              "apr--2000",
+              "may--2000",
+              "jun-2000",
+              "jul-2000",
+              "aug--2000",
+              "sep--2000",
+              "oct--2000",
+              "nov--2000",
+              "dec--2000",
+              "jan--2001",
+              "feb--2001",
+              "mar-2001",
+              "wcw.-world.-championship.-wrestling.-complete",
+              "wcw.-saturday.-night.-1991.complete",
+              "world.-championship.-wrestling.-partial",
+              "wcw.-saturday.-night.-incomplete",
+              "wcw.-saturday.-night.-complete_202406",
+              "wcw.-saturday.-night.-complete_20240612",
+              "wcw.-saturday.-night.-complete_20240614",
+              "wcw.-saturday.-night.-incomplete_202406",
+              "wcw-starrcade-1983",
+              "wcw-full-event-wcw-starrcade-1984-flair-vs.-rhodes-steamboat-vs.-blanchard",
+              "91-starrcade-in-tokyo-dome-part-1-and-2"
+            ]
+          },
+          {
+            "items": [
+              "wcw-starrcade-1991-battle-bowl-the-lethal-lottery-29-12-1991",
+              "wcw-starrcade-1992-battle-bowl-the-lethal-lottery-28-12-1992",
+              "wcw-starrcade-1993-27-12-1993",
+              "wcw-starrcade-1994-triple-threat-27-12-1994",
+              "wcw-starrcade-1996",
+              "dec-28-1997",
+              "wcw-starrcade-2000-2000",
+              "wcw-halloween-havoc-1990",
+              "wcw-halloween-havoc-1991-27-10-1991",
+              "wcw-halloween-havoc-1992-spin-the-wheel-make-the-deal-26-10-1992",
+              "wcw-halloween-havoc-1993",
+              "853006420724",
+              "wcw-the-great-american-bash-1991-14-07-1991",
+              "wcw-the-great-american-bash-1992-12-07-1992",
+              "the-best-of-wcw-n-wo-the-great-american-bash"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "crime-supernatural-personal.json": {
+    "channels": [
+      {
+        "color": "#3a6ea5",
+        "filesPerItem": 20,
+        "icon": "🔍",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "maxYear": 2005,
+        "minMinutes": 15,
+        "name": "CBS Crime",
+        "number": 100,
+        "sources": [
+          {
+            "items": [
+              "vts-01-1_20211217_2050",
+              "vts-01-1_20211218",
+              "vts-01-1_20211221_0330",
+              "vts-01-1_20211222_0304",
+              "vts-01-1_20211223_1940",
+              "vts-01-1_20211231_1702",
+              "Dragnet-TheBigDeal",
+              "Dragnet6",
+              "DragnetBigHam",
+              "DragnetTheBigCasing",
+              "alfred-hitchcock-presents-s-06-alfred-hitchcock-presents-360p",
+              "alfred-hitchcock-presents-s-07-alfred-hitchcock-presents-360p",
+              "murder-she-wrote-s-10",
+              "jessica_fletcher_tvfilms"
+            ]
+          }
+        ],
+        "tagline": "Perry Mason, Dragnet, Hitchcock, Murder She Wrote"
+      },
+      {
+        "color": "#7b5ea7",
+        "filesPerItem": 20,
+        "icon": "👁️",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 150,
+        "maxYear": 2005,
+        "minMinutes": 15,
+        "name": "Supernatural",
+        "number": 101,
+        "sources": [
+          {
+            "items": [
+              "the-twilight-zone-1959-s-05-e-22-an-occurrence-at-owl-creek-bridge",
+              "the-twilight-zone-nick-of-time...-bill-shatner",
+              "the.-twilight.-zone.-1959.-s-01-e-01.720p.-blu-ray.x-264",
+              "one-step-beyond",
+              "the-outer-limits-1963-s01e01",
+              "the-outer-limits-s02e09-i-robot",
+              "1964-the-outer-limits-s-1-e-19-the-invisibles-1987-kstw-seattle-woc-720p",
+              "the-outer-limits-1963-s-02-e-07-the-invisible-enemy-1080p-blu-ray-x-265-im-e",
+              "dark-shadows-disc-6",
+              "dark-shadows-disc-7",
+              "0001-dark-shadows_202610",
+              "kolchak-demon-and-the-mummy",
+              "kolchak-crackle-of-death-sci-fi-channel-1997-10-3",
+              "the-night-stalker_202602"
+            ]
+          }
+        ],
+        "tagline": "Twilight Zone, One Step Beyond, Outer Limits, Kolchak"
+      }
+    ],
+    "pack": "Crime & Supernatural — Personal",
+    "version": 1
+  },
+  "world-news-weather-personal.json": {
+    "channels": [
+      {
+        "color": "#00695C",
+        "filesPerItem": 20,
+        "icon": "🌍",
+        "kind": "video",
+        "maxItems": 50,
+        "maxMinutes": 240,
+        "minMinutes": 2,
+        "name": "World News & Weather",
+        "number": 218,
+        "sources": [
+          {
+            "items": [
+              "bbc-news-weather-c-jan-2001",
+              "BBCWeather2000",
+              "BBCWeatherNovember2000",
+              "sbs-world-news-channel-weather-forecast-4-may-2009",
+              "youtube-i8zTUycoPUg",
+              "grande-prairie-february-23-2024-6-30-pm-0",
+              "sutvmd-Weather_Forecast_November_12th_2014"
+            ]
+          }
+        ],
+        "tagline": "Forecasts and news from around the world — BBC, SBS, the Weather Network and more."
+      }
+    ],
+    "pack": "World News & Weather — Personal",
+    "version": 1
+  },
+  "wrestling-themes-personal.json": {
+    "pack": "Wrestling Themes — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 149,
+        "name": "Wrestling Themes",
+        "icon": "🎵",
+        "color": "#2a9d8f",
+        "kind": "audio",
+        "maxItems": 150,
+        "maxMinutes": 15,
+        "minMinutes": 0,
+        "filesPerItem": 20,
+        "tagline": "Entrance themes & wrestling albums — audio only.",
+        "sources": [
+          {
+            "items": [
+              "jim-johnston-wwe-the-music-volume-3",
+              "WWE-Raw-Greatest-Hits",
+              "09-im-perfect",
+              "WcWMayhemTheMusic1999",
+              "05-the-zoo",
+              "this-is-a-comp-about-professional-wrestling",
+              "tvtunes_9614",
+              "tvtunes_12899",
+              "tvtunes_11887",
+              "tvtunes_1508",
+              "tvtunes_25256",
+              "wrestling-theme-nwa-midnight-express-midnight-express-theme-7-dj-mike-g.-extended-4x-efx-mix"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wwe-raw-personal.json": {
+    "pack": "WWE Monday Night Raw — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 142,
+        "name": "WWE Monday Night Raw",
+        "icon": "🤼",
+        "color": "#c1121f",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 180,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "Monday Night Raw — WWF/WWE, 1994–2023.",
+        "sources": [
+          {
+            "items": [
+              "wwf.-raw.-is.-war.-06.29.98",
+              "wwe-monday-night-raw-2002-12-23-hd",
+              "wwe-monday-night-raw-2010-12-13-hd",
+              "wwe-monday-night-raw-2011-01-03-hd",
+              "raw-2015-03-30-hd",
+              "raw-2019-11-04-hd",
+              "monday-night-raw-may-7th-2001",
+              "wwf-monday-night-raw-prime-cuts-vhs-1994",
+              "wwf-raw-2002-01-07",
+              "dfhgbjnk",
+              "1999.05.24-wwf-monday-night-raw-raw-is-owen-official-owen-hart-tribute-show-woc-te-nos",
+              "wwf-raw-july-10-2000",
+              "10-21-1996-monday-night-raw-woc-te-nos",
+              "wwf.-monday.-night.-raw.-03.17.97",
+              "wwf.-monday.-night.-raw.-11.03.97",
+              "wwf.-monday.-night.-raw.-06.09.97",
+              "wwf.-monday.-night.-raw.-11.10.97",
+              "wwf.-monday.-night.-raw.-11.17.97",
+              "wwf.-monday.-night.-raw.-02.17.97",
+              "wwf-raw-is-war-1999-10-04-sd",
+              "wwe-monday-night-raw-01.06.2003-full-episode",
+              "wwe-monday-night-raw-03.17.2003-full-episode",
+              "one-episode-of-monday-night-raw",
+              "wwe-raw-xxx-2023-01-23"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wwe-smackdown-personal.json": {
+    "pack": "WWE SmackDown & PPVs — Personal",
+    "version": 1,
+    "channels": [
+      {
+        "number": 143,
+        "name": "SmackDown & WWE PPVs",
+        "icon": "💥",
+        "color": "#4361ee",
+        "kind": "video",
+        "maxItems": 150,
+        "maxMinutes": 240,
+        "minMinutes": 15,
+        "filesPerItem": 20,
+        "tagline": "SmackDown 2009–2015 plus SummerSlam, Survivor Series, King of the Ring.",
+        "sources": [
+          {
+            "items": [
+              "Smackdown_2009",
+              "wwe-smack-down-2010-11-05-hd",
+              "smack-down-2015-04-16-hd",
+              "wwf-smackdown-thanksgiving-2000",
+              "the-best-of-wwe-smackdown-10th-anniversary-1999-2009",
+              "wwe-summerslam-1988",
+              "wwf-summerslam-1989-steptodown.com",
+              "wwf-summer-slam-1990-countdown-show",
+              "wwf-summer-slam-1991",
+              "wwf-summer-slam-1993-fat-chance",
+              "wwf-summer-slam-1996-original-broadcast",
+              "wwf-summer-slam-2000_202601",
+              "wwf-survivor-series-survivor-series-1988",
+              "wwf-survivor-series-1987",
+              "survivor-series-2000",
+              "survivor-series-2001_202604",
+              "king-of-the-ring-2000",
+              "wwf-king-of-the-ring-2001",
+              "wwf-king-of-the-ring-1994",
+              "king-of-the-ring-1997-edition-ppv-broadcast-vhs-rip",
+              "WWFKINGOFTHERING1998UndertakerVsMankind"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
