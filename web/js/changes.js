@@ -5,10 +5,12 @@
 export const CHANGES = [
   {
     v: "1.24.0",
-    title: "TV filter mixes and three new stations",
+    title: "Sin City, longer loans and 11 new stations",
     items: [
       "On TV, Auto uses lighter effects when you mix filters. For the original detail, choose Menu → Filter quality → Full.",
-      "Dial 064 for The Locked Room, 072 for After Midnight or 092 for Slapstick Cinema.",
+      "Try Menu → Mix with → Sin City colors for all six colors and 15 pairs.",
+      "Renew a tape, box set or book once before it’s due. Find 14 more books in the Reading Room.",
+      "Dial 052 for Robin Hood, 053 for Flash Gordon, 065 for Sherlock Holmes or 073 for Monster Matinee.",
     ],
   },
   {

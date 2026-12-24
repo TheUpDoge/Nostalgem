@@ -105,6 +105,17 @@ export function cancelCard(lib, now) {
   return change(out, { card: null, loans: [], books: [], boxes: [] });
 }
 
+// A renewal extends the original deadline once, without restarting playback or the reader.
+export function renewLoan(lib, kind, key, now) {
+  const loan = kind === "books" ? bookLoan(lib, key) : kind === "boxes" ? boxFor(lib, key) : kind === "loans" ? loanFor(lib, key) : null;
+  if (!lib.card || !loan) return { error: "none", text: "No active loan on this card." };
+  if (loan.renewed) return { error: "renewed", text: "Already renewed once." };
+  if (now >= loan.due) return { error: "late", text: "This one is due back. Return it to borrow it again." };
+  const hours = kind === "books" ? BOOK_DAYS * 24 : kind === "boxes" ? BOX_DAYS * 24 : LOAN_HOURS;
+  const next = Object.assign({}, loan, { renewed: true, due: Number(loan.due) + hours * 3600000 });
+  return { lib: change(lib, { [kind]: lib[kind].map(item => item === loan ? next : item) }), loan: next };
+}
+
 export function loanFor(lib, key) {
   for (let i = 0; i < lib.loans.length; i++) if (lib.loans[i].key === key) return lib.loans[i];
   return null;
@@ -201,7 +212,7 @@ export function dueText(ms) {
 // ---------- box sets: a series as one loan ----------
 // Where a channel's episodes come from: the series channels, and every channel a pack (or the viewer)
 // added. Films stay on the tape shelves; the rest of the dial isn't series.
-export const SERIES_CHANNELS = ["saturday-morning", "rerun-city", "game-night", "trail-tv", "cliffhangers", "space-cadets", "twilight-hour"];
+export const SERIES_CHANNELS = ["saturday-morning", "rerun-city", "game-night", "trail-tv", "cliffhangers", "space-cadets", "twilight-hour", "case-files", "sherwood", "flash-tv"];
 
 function validEpisode(e) {
   return !!e && typeof e.id === "string" && typeof e.f === "string" && typeof e.t === "string" && e.d > 0;
@@ -218,7 +229,7 @@ export function showName(item) {
     .replace(/\s*\((?:19|20)\d\d\)\s*/g, " ")
     .replace(/^\W+/, "")
     .trim();
-  const m = /^(.+?)(?:'?\s+[-–—:]\s+|:\s+|\s+#\s*\d|\s+(?:no\.?|ep\.?|episode|chapter|chap\.?|part|pt\.?)\s*\d)/i.exec(t);
+  const m = /^(.+?)(?:'?\s+[-–—:·]\s+|:\s+|\s+#\s*\d|\s+(?:no\.?|ep\.?|episode|chapter|chap\.?|part|pt\.?)\s*\d)/i.exec(t);
   if (m) t = m[1];
   t = t
     .replace(/\s+aka\s+.*$/i, "")
@@ -280,7 +291,7 @@ function isEpisode(item) {
 }
 
 function seriesChannel(ch) {
-  return !!ch && !ch.secret && ch.kind !== "audio" && (SERIES_CHANNELS.indexOf(ch.slug) >= 0 || !!ch.custom);
+  return !!ch && !ch.secret && ch.kind !== "audio" && (SERIES_CHANNELS.indexOf(ch.slug) >= 0 || !!ch.custom || !!ch.expanded);
 }
 
 // The box sets on the shelf: a series is three or more episodes of one show on a series channel or a
@@ -294,13 +305,13 @@ export function seriesShelves(channels, opts) {
   const seenKey = {};
   channels.forEach(function (ch) {
     if (!seriesChannel(ch)) return;
-    const groups = {};
+    const groups = Object.create(null);
     (ch.items || []).forEach(function (item) {
       if (!isEpisode(item) || (skip && skip(item))) return;
       const name = showName(item);
       const k = foldText(name).replace(/^the /, ""); // "The Beverly Hillbillies" is "Beverly Hillbillies"
       if (!k || k.length < 3) return;
-      const g = (groups[k] = groups[k] || { names: {}, items: [], ids: {} });
+      const g = (groups[k] = groups[k] || { names: Object.create(null), items: [], ids: Object.create(null) });
       g.names[name] = (g.names[name] || 0) + 1;
       g.items.push(item);
       g.ids[item.id] = 1;
@@ -541,12 +552,12 @@ export function searchStore(shelves, text) {
 // Anything unnamed still shows, in "The rest of the store".
 //   { id, name, icon, blurb, channels: ["1", "17-2"], slugs?: ["midnight-noir"] }
 export const SHELF_PLAN = [
-  { id: "western", name: "Western Row", icon: "🌵", blurb: "High Noon, the singing cowboys, and Trail TV.", channels: ["1", "2", "3"] },
-  { id: "horror", name: "Horror Row", icon: "🦇", blurb: "Creature features, the drive-in, and horror packs when they're loaded.", channels: ["7", "26", "32", "35", "44"] },
-  { id: "sci-fi", name: "Sci-Fi Row", icon: "🛸", blurb: "Mission Control, and the sci-fi packs when they're loaded.", channels: ["17", "30", "31", "33", "46"] },
-  { id: "noir", name: "Noir Row", icon: "🕵️", blurb: "Cliffhangers and Midnight Noir.", channels: ["5", "6"] },
+  { id: "western", name: "Western Row", icon: "🌵", blurb: "High Noon, the singing cowboys, and Trail TV.", channels: ["1", "2", "3", "3-3", "3-4"] },
+  { id: "horror", name: "Horror Row", icon: "🦇", blurb: "Creature features, the drive-in, and horror packs when they're loaded.", channels: ["7", "7-2", "7-3", "26", "32", "35", "44"] },
+  { id: "sci-fi", name: "Sci-Fi Row", icon: "🛸", blurb: "Mission Control, and the sci-fi packs when they're loaded.", channels: ["17", "7-3", "7-4", "30", "31", "33", "46"] },
+  { id: "noir", name: "Noir Row", icon: "🕵️", blurb: "Cliffhangers and Midnight Noir.", channels: ["5", "6", "6-4", "6-5", "6-6"] },
   { id: "comedy", name: "Comedy Row", icon: "😂", blurb: "Laugh Track.", channels: ["10"] },
-  { id: "silent", name: "Silent Row", icon: "🎞️", blurb: "Silent Era.", channels: ["9"] },
+  { id: "silent", name: "Silent Row", icon: "🎞️", blurb: "Silent Era.", channels: ["9", "9-2"] },
   { id: "space", name: "Space Row", icon: "🚀", blurb: "Mission Control and The Wild Blue.", channels: ["17", "17-2"] },
   { id: "world", name: "World Row", icon: "💬", blurb: "Subtítulos.", channels: ["23"] },
   { id: "eighties", name: "80s Row", icon: "📼", blurb: "80s packs, when they're loaded.", channels: ["33", "34", "43", "44"] },
@@ -559,6 +570,8 @@ export const SHELF_PLAN = [
 // Radio dramatizations of Holmes, Dracula, and Poe are not tagged: the shipped radio channels
 // have no program under those titles.
 export const CROSS_LINKS = [
+  {"bookId":"cu31924013342740","bookTitle":"The Sign of Four","films":[{"id":"The_Sign_OF_Four","title":"The Sign Of Four"}]},
+  {"bookId":"studyinscarletno00doyl","bookTitle":"A Study in Scarlet","films":[{"id":"A_Study_In_Scarlet","title":"A Study In Scarlet"}]},
   {
     bookId: "phantomofopera00lero",
     bookTitle: "The phantom of the opera",

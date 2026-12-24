@@ -2,7 +2,7 @@
 
 [2.0 development preview and Windows build notes](PREVIEW.md)
 
-Retro cable TV. 75 standard channels and 125 optional channels that run 24/7, with Westerns at the top of the dial, plus serials, noir,
+Retro cable TV. 83 standard channels and 125 optional channels that run 24/7, with Westerns at the top of the dial, plus serials, noir,
 creature features, cartoons, sitcoms, game shows, newsreels, Apollo films, *The Computer Chronicles* and
 old-time radio streamed from the [Internet Archive](https://archive.org)'s public collections, and a block
 of official YouTube channels on CH 50–90. Free and non-commercial: see the [Disclaimer](#disclaimer).
@@ -22,14 +22,25 @@ code, branding or look.
 | 2 | 🎸 **Singing Cowboys** | Roy Rogers, Gene Autry, Tex Ritter |
 | 3 | 🐎 **Trail TV** | *The Lone Ranger*, *Bonanza*, *Annie Oakley*, *26 Men*, *Kit Carson* |
 | 3-2 | 🛤️ **The Iron Horse** | Steam, diesel and the open rail |
+| 3-3 | Frontier Justice | Billy the Kid and outlaw westerns |
+| 3-4 | Saddle Classics | Herb Jeffries, John Wayne and singing cowboys |
 | 4 | 🔥 **Campfire Radio** | *Gunsmoke*, *The Six Shooter*, *Fort Laramie*, *Frontier Gentleman* |
 | 5 | 💥 Cliffhangers | Saturday-matinee serials, a chapter at a time |
+| 5-2 | Sherwood Forest | 17 episodes of Robin Hood |
+| 5-3 | Flash Gordon TV | 10 space adventures |
 | 6 | 🕵️ Midnight Noir | Film noir |
 | 6-2 | Case Files | Sherlock Holmes and Dragnet |
 | 6-3 | Marquee Matinee | Adventure films and mysteries, including Jungle Book (1942) and Captain Kidd |
+| 6-4 | The Locked Room | Mansion mysteries and whodunits |
+| 6-5 | Baker Street | Five Sherlock Holmes features |
+| 6-6 | Mr. Wong Mysteries | Five San Francisco mysteries |
 | 7 | 🦇 Creature Feature | B-movie monsters and saucer men |
+| 7-2 | After Midnight | Horror anthology TV and creature features |
+| 7-3 | Monster Matinee | Kaiju and mad scientists |
+| 7-4 | Future Reel | Science fiction from the 1930s through the 1960s |
 | 8 | 📺 Saturday Morning | Popeye, Betty Boop, Superman, Flip the Frog |
 | 9 | 🎞️ Silent Era | Chaplin, Keaton and the first movie stars |
+| 9-2 | Slapstick Cinema | Chaplin, Keaton and Lloyd |
 | 10 | 😂 Laugh Track | Stooges, screwball, slapstick |
 | 11 | 🛋️ Rerun City | 1950s–60s sitcoms |
 | 12 | 🎲 Game Night | *What's My Line*, *You Bet Your Life*, *Beat the Clock* |
@@ -127,8 +138,9 @@ YouTube's player) and rebuilt daily:
   and mixed SVG effects at 320. In a mix, VHS keeps the tracking roll and scan lines and skips
   RGB separation and blur. ASCII switches from 80 to 64 columns and stained glass updates up to
   four times a second. Mixed pixel filters keep their existing resolution, with a refresh cap in Light mode. Choose Full for the original effects. Desktop Auto still starts at full detail.
-- **Classic cinema and television** add 23 programs across three stations. Dial 064 for The Locked Room,
-  072 for After Midnight or 092 for Slapstick Cinema. The files stream from Internet Archive.
+- **Menu → Mix with → Sin City colors** applies any of six colors or 15 pairs in one step.
+  Choose Clear both filters to reset. Embedded players may fall back to grayscale.
+- **Classic cinema and television** add 91 programs across 11 stations. The files stream from Internet Archive.
 - **YouTube ads**: when YouTube puts an ad before a show, a late-night "word from our sponsors" card
   covers it with the sound off, and the show starts by itself when the ad is over. OK never restarts it.
 - **Ambience**: lo-fi vinyl crackle, a rainy window, or tape hiss under the program (Menu ▸ Picture & sound).
@@ -191,6 +203,9 @@ YouTube's player) and rebuilt daily:
   week's picks. A film made from a book on the Reading Room's shelves is tagged **From the book**, and
   the book **On film**. A film with a **clean cut** (below) has a *Play TV-safe
   cut* switch on its tape. Menu ▸ 📼 Video Club.
+- **Renew once** on a checked-out item adds one full loan period to its due date. Tapes get three extra
+  days, box sets seven and books fourteen. Playback positions and bookmarks stay put. These are local
+  reminders. They do not change lending terms on archive.org.
 - **📚 Reading Room**: the Archive's scanned books, comics, manga and magazines, read like a book open on a
   desk under a reading lamp. On a TV it shows two pages side by side (the cover on its own); **manga reads
   right to left**; there's one page at a time, and *Fit width* for small print (▲▼ scroll). Day, sepia or

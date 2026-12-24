@@ -12,9 +12,9 @@ import { asPack, buildItemsChannel, buildLinkPrograms, mixPrograms, packChannelD
 import { channelForDigits, moreToType, packNumberFor, typedLabel } from "./dial.js";
 import { LINK_CHANNELS, isLinkChannel, isGuideVisible, linkCardName, linkUrl, openLinkChannel } from "./linkout.js";
 import { createGamepad, samePress } from "./gamepad.js";
-import { LOOKS, asciiMask, comboCss, lookById, lookCss, lookYtCss, looksSvg, mixable, nextLook } from "./looks.js";
+import { LOOKS, asciiMask, comboCss, lookById, lookCss, lookYtCss, looksSvg, mixable, nextLook, popColor } from "./looks.js";
 import { FrameWatch } from "./framewatch.js";
-import { MAX_BOXES, BOX_DAYS, seriesShelves, boxFor, checkOutBox, setBoxPlace, nextEpisode, restartBox, returnBox, overdueBoxes, MAX_TAPES, LOAN_HOURS, MAX_BOOKS, BOOK_DAYS, cleanLibrary, issueCard, cancelCard, loanFor, checkOut, setPosition, setSafeCut, isRewound, rewind, returnTape, overdue, storeShelves, staffPicks, searchStore, groupAisles, aisleFilms, bookLoan, borrowBook, returnBook, overdueBooks, setMark, markFor } from "./library.js";
+import { MAX_BOXES, BOX_DAYS, seriesShelves, boxFor, checkOutBox, setBoxPlace, nextEpisode, restartBox, returnBox, overdueBoxes, MAX_TAPES, LOAN_HOURS, MAX_BOOKS, BOOK_DAYS, cleanLibrary, renewLoan, issueCard, cancelCard, loanFor, checkOut, setPosition, setSafeCut, isRewound, rewind, returnTape, overdue, storeShelves, staffPicks, searchStore, groupAisles, aisleFilms, bookLoan, borrowBook, returnBook, overdueBooks, setMark, markFor } from "./library.js";
 import { bookSearchUrl, parseBookSearch, bookFromMetadata, pageNumbersUrl, parsePageNumbers, scandataUrl, parseScandata, parseShelves, parseCatalog, groupStackShelves } from "./books.js";
 import { Reader } from "./ui/reader.js";
 import * as Stacks from "./ui/stacks.js";
@@ -1411,6 +1411,23 @@ function saveLib() {
   save("library", lib);
 }
 
+function addRenewal(buttons, kind, loan, reopen) {
+  if (!lib.card || loan.renewed || Date.now() >= loan.due) return;
+  const days = kind === "books" ? BOOK_DAYS : kind === "boxes" ? BOX_DAYS : LOAN_HOURS / 24;
+  buttons.push({
+    label: "Renew once · +" + days + " days",
+    action: function (d) {
+      const result = renewLoan(lib, kind, kind === "books" ? loan.id : loan.key, Date.now());
+      if (result.error) return d.status(result.text);
+      lib = result.lib;
+      saveLib();
+      d.close();
+      reopen();
+      V.toast("Renewed until " + Stacks.stampDate(result.loan.due), 4000);
+    },
+  });
+}
+
 // The store's shelves, worked out again when the channels change.
 let shelvesFor = null;
 let shelvesCache = [];
@@ -1914,6 +1931,7 @@ function openBox(series, focusLabel) {
         },
       });
     }
+    addRenewal(buttons, "boxes", box, () => openBox(series));
     buttons.push({
       label: "⏏ Return box set",
       action: function (d) {
@@ -2104,6 +2122,7 @@ function openTape(film, focusLabel) {
         },
       });
     }
+    addRenewal(buttons, "loans", loan, () => openTape(film));
     buttons.push({
       label: "⏏ Return",
       action: function (d) {
@@ -2752,13 +2771,7 @@ function openBookBox(entry) {
           readBook(book);
         },
       });
-      buttons.push({
-        label: "⏏ Return",
-        action: function (d) {
-          returnBookNow(book.id);
-          d.close();
-        },
-      });
+      addRenewal(buttons, "books", loan, () => openBookBox(entry));
     } else if (book && !lib.card) {
       note = "On the shelf · a free library card borrows it";
       buttons.push({
@@ -2804,6 +2817,14 @@ function openBookBox(entry) {
         },
       });
     }
+    // A removed, restricted or unavailable book must never trap a local loan slot.
+    if (loan && (book || err)) buttons.push({
+      label: "⏏ Return",
+      action: function (d) {
+        returnBookNow(entry.id);
+        d.close();
+      },
+    });
     buttons.push({
       label: "Close",
       action: function (d) {
@@ -2812,7 +2833,7 @@ function openBookBox(entry) {
     });
     dialog.open({
       title: "📚 Reading Room",
-      html: Stacks.bookBoxHtml(entry, book, book ? loan : null, mark, now, note),
+      html: Stacks.bookBoxHtml(entry, book, loan, mark, now, note),
       buttons: buttons,
       onClose: function () {
         if (app.boxToken === token) app.boxToken++;
@@ -3109,8 +3130,12 @@ function applyLook() {
     // The tape overlay supplies the scan lines and tracking roll. In a TV mix, skip the
     // three-channel split and blur, and let the compositor apply the selected palette.
     const tape = ON_TV && mixOn && look.id === "vhs";
-    const filter = tape ? "saturate(1.4) contrast(1.08) brightness(1.04)" : full;
-    canvasLook.set({ id: "lite-" + lookKey(), canvas: "filter", filter, stacked: mixOn }, s.fit, tape ? lookCss(mix) : "", true);
+    // A Sin City pair shares one mask graph. On TV Auto, let the compositor color
+    // the capped canvas. Manual Light stays on the small-canvas path for weaker GPUs.
+    const pair = ON_TV && s.lookQuality === "auto" && mixOn && popColor(look) && popColor(mix);
+    const filter = pair ? "none" : tape ? "saturate(1.4) contrast(1.08) brightness(1.04)" : full;
+    const overlay = pair ? full : tape ? lookCss(mix) : "";
+    canvasLook.set({ id: "lite-" + lookKey(), canvas: "filter", filter, stacked: mixOn }, s.fit, overlay, true);
   } else canvasLook.set(null);
   app.lookHeavy = svgFull || !!look.canvas;
   frameWatch.watch("");
@@ -3194,12 +3219,45 @@ function stepMix(dir) {
   setMix(list[(i + dir + list.length) % list.length].id, true);
 }
 
+// Select either one retained hue or a pair in one step. Use the existing
+// settings so the ordinary filter controls, station override and remote stay in sync.
+function sinCityPage() {
+  const colors = LOOKS.filter(look => look.group === "Sin City");
+  const make = function (first, second) {
+    const name = look => look.name.split(" · ").pop();
+    const a = first ? first.id : "off";
+    const b = second ? second.id : "off";
+    return {
+      label: !first ? "Clear both filters" : name(first) + (second ? " + " + name(second) : ""),
+      value: function () {
+        const on = lookId() === a && s.mix === b;
+        return on || (second && lookId() === b && s.mix === a) ? "✓ On" : "";
+      },
+      ok: function () {
+        s.mix = b;
+        setLook(a, true);
+      },
+    };
+  };
+  return {
+    title: "Sin City",
+    sub: "Keep one or two colors against black and white · OK applies the look",
+    items: function () {
+      const list = [make(), { head: true, label: "One color" }];
+      colors.forEach(a => list.push(make(a)));
+      list.push({ head: true, label: "Two colors" });
+      colors.forEach((a, i) => colors.slice(i + 1).forEach(b => list.push(make(a, b))));
+      return list;
+    },
+  };
+}
+
 function mixPage() {
   return {
     title: "Mix with",
     sub: "A second, color filter on top of the first · ASCII + Vaporwave, Game Boy + Hard noir…",
     items: function () {
-      const list = [];
+      const list = [{ label: "Sin City colors", sub: true, ok: () => menu.push(sinCityPage()) }];
       let group = "";
       mixList().forEach(function (look) {
         if (look.group !== group) {

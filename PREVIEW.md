@@ -2,9 +2,11 @@
 
 Version 1.24.0 offers 125 optional stations from 94 packs. See the [dial and source audit](packs/PACK-INDEX.md).
 
+Try Menu → Mix with → Sin City colors. Compare red + blue and yellow + cyan on the same color film in Auto, Light and Full. Clear both filters in the picker. Try channels 033, 034, 052, 053, 065, 066, 073 and 074. In Video Club, check out a Robin Hood box, play into an episode, renew and resume. The Reading Room has 73 books and eight comics. Renew a book, check the stamp and return it. Confirm the saved page survives borrowing it again.
+
 On TV, try VHS + Vaporwave, Matrix + Vaporwave and Stained glass + Sin City red. Compare Auto and Full on the same film, then pause, resume and change channels. Check 064, 072 and 092 with the expanded catalog off.
 
-On a clean install close the welcome and choose **No**. Check that the 75 standard channels remain available after restarting. Choose **Menu → Expanded catalog → Yes**, then try CH 151, 167, 170, 182, 183 and 199. Verify that 111, 155, 172 and 202–204 still reach their original stations. In Menu → Recent channels, return to a previous station. Open Program source during playback and scan the code on a phone. Check rights and content before public release.
+On a clean install close the welcome and choose **No**. Check that the 83 standard channels remain available after restarting. Choose **Menu → Expanded catalog → Yes**, then try CH 151, 167, 170, 182, 183 and 199. Verify that 111, 155, 172 and 202–204 still reach their original stations. In Menu → Recent channels, return to a previous station. Open Program source during playback and scan the code on a phone. Check rights and content before public release.
 
 ## Try the preview
 

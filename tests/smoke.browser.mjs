@@ -899,6 +899,10 @@ try {
     await page.waitForFunction(() => /Return/.test(document.getElementById("dialog").textContent), null, { timeout: 5000 }).catch(() => {});
     check(/DATE DUE/.test(await dialogText()) && /bookmark at page \d/.test(await dialogText()), "a borrowed book's box has its stamped due date and the bookmark");
     await shot("4q-book-due");
+    const savedBook = () => page.evaluate(() => JSON.parse(localStorage.getItem("nostalgem:library")).books.find(b => b.id === "test_book"));
+    const dueBefore = (await savedBook()).due;
+    await btn(/Renew once/, 400);
+    check((await savedBook()).due === dueBefore + 14 * 86400000 && /bookmark at page/.test(await dialogText()) && !/Renew once/.test(await dialogText()), "Renew extends a book once and keeps its bookmark");
     await btn(/Return/, 400);
     st = await state();
     check(st.club.books.length === 1 && st.club.books[0].id === "test_manga", "⏏ Return puts it back: one book out (" + JSON.stringify(st.club.books.map((b) => b.id)) + ")");
