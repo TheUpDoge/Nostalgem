@@ -4,6 +4,14 @@
 
 export const CHANGES = [
   {
+    v: "1.24.0",
+    title: "TV filter mixes and three new stations",
+    items: [
+      "On TV, Auto uses lighter effects when you mix filters. For the original detail, choose Menu → Filter quality → Full.",
+      "Dial 064 for The Locked Room, 072 for After Midnight or 092 for Slapstick Cinema.",
+    ],
+  },
+  {
     v: "1.23.1",
     title: "Choose your lineup",
     items: [

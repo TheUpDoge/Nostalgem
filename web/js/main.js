@@ -53,7 +53,7 @@ import { homeBroadcast } from "./broadcast.js";
 import { createTonight } from "./tonight.js";
 import { desktopControls } from "./desktop.js";
 
-const VERSION = "1.23.1";
+const VERSION = "1.24.0";
 const desktop = desktopControls(window.__TAURI__, V.toast);
 const BUNDLED_DESKTOP = desktop.length > 0;
 const NAME = "NostalGem";
@@ -3048,8 +3048,9 @@ function lookIsLite() {
   // over the whole screen, off the page's own thread (several times the work, measured), where the
   // frame-rate watch can't see it slowing the picture down. Filter quality: Full still gets it.
   const look = lookById(lookId());
-  if (!ON_TV || look.canvas || look.id === "off") return false;
+  if (!ON_TV || look.id === "off") return false;
   const mix = lookById(s.mix);
+  if (look.canvas) return (look.canvas === "ascii" || look.canvas === "glass") && mixable(mix);
   return /url\(/.test(comboCss(look, mixable(mix) && mix.id !== look.id ? mix : null));
 }
 
@@ -3104,8 +3105,13 @@ function applyLook() {
   }
   if (svgFull || look.canvas) installLooks();
   if (look.canvas) canvasLook.set(look, s.fit, mixOn ? lookCss(mix) : "", lite);
-  else if (lite && svgFull) canvasLook.set({ id: "lite-" + lookKey(), canvas: "filter", filter: full }, s.fit, "", true);
-  else canvasLook.set(null);
+  else if (lite && svgFull) {
+    // The tape overlay supplies the scan lines and tracking roll. In a TV mix, skip the
+    // three-channel split and blur, and let the compositor apply the selected palette.
+    const tape = ON_TV && mixOn && look.id === "vhs";
+    const filter = tape ? "saturate(1.4) contrast(1.08) brightness(1.04)" : full;
+    canvasLook.set({ id: "lite-" + lookKey(), canvas: "filter", filter, stacked: mixOn }, s.fit, tape ? lookCss(mix) : "", true);
+  } else canvasLook.set(null);
   app.lookHeavy = svgFull || !!look.canvas;
   frameWatch.watch("");
   ambience.set(s.ambience);
@@ -3696,7 +3702,7 @@ function rootPage() {
           "🎨 Filter quality",
           "lookQuality",
           [
-            ["auto", "Auto"],
+            ["auto", ON_TV && lookKey().includes("+") && lookIsLite() ? "Auto · TV mix" : "Auto"],
             ["full", "Full"],
             ["light", "Light"],
           ],
@@ -4112,7 +4118,7 @@ function showWhatsNew(force) {
 function askCatalog() {
   const spec = {
     title: "Enable the expanded catalog?",
-    html: "<b>Yes</b> adds 125 Internet Archive channels to the standard 72. " +
+    html: "<b>Yes</b> adds 125 Internet Archive channels to the standard " + app.lineup.channels.length + ". " +
       "These include copyrighted shows and films. NostalGem has not verified permission for every title. " +
       "Choosing Yes does not grant you a license.<br><br>" +
       "<b>No</b> keeps the standard lineup. Your personal channels stay either way. Change this in <b>Menu → Expanded catalog</b>.",

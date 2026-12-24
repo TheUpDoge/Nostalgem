@@ -76,7 +76,7 @@ await ph.waitForFunction(() => window.NGRemote && window.NGRemote.state().status
 check((await ph.evaluate(() => window.NGRemote.state().status)) === "connected", "the phone links up through the relay");
 check(/via relay/.test(await ph.textContent("#link")), "…and says so: " + (await ph.textContent("#link")));
 await ph.waitForTimeout(800);
-await ph.waitForFunction(() => window.NGRemote.state().channels >= 197, null, {timeout:5000});
+await ph.waitForFunction(() => window.NGRemote.state().channels >= 200, null, {timeout:5000});
 check((await tv.evaluate(() => window.NP.state().phone.phones)) === 1, "the TV counts one phone");
 check(!!(await ph.evaluate(() => window.NGRemote.state().tv)), "the phone shows what's on the TV");
 

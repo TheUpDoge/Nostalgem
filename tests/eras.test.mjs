@@ -23,7 +23,7 @@ test("seven receiver choices, independent cabinet switch and safe fallback", () 
 });
 test("special stations merge once and defer to refreshed numbers or slugs", () => {
   const one = withSpecials(base), two = withSpecials(one);
-  assert.equal(one.channels.length,base.channels.length+7);
+  assert.equal(one.channels.length,base.channels.length+SPECIALS.length);
   assert.equal(two.channels.length,one.channels.length);
   assert.equal(new Set(one.channels.map(chKey)).size,one.channels.length);
   const replacement = {number:6,sub:2,slug:"future"};

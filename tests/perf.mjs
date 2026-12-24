@@ -7,7 +7,7 @@
 //   npm install --no-save playwright && node tests/perf.mjs [looks|switch|all] > out.jsonl
 //   CLIP=clip.mp4       a film to play (default tests/fixtures/test.mp4, 320×240; a 720p clip shows the
 //                       cost of drawing a real film: ffmpeg -f lavfi -i testsrc2=size=1280x720:rate=24 -t 12 clip.mp4)
-//   ONLY="TV 960"       one of the screens below      LOOKS=off,ascii,glass   which filters
+//   ONLY="TV 960"       one of the screens below      LOOKS=off,ascii+vapor,glass   which filters
 //   QUALITY=auto|full|light   Menu ▸ Filter quality   PERF=asciiCols:64,asciiMs:150   other TV limits (fxcanvas.js)
 //   SWLOOKS=off,ascii   filters to switch channels under
 // Each line of output is one measurement (JSON): frames a second the page draws, main-thread milliseconds
@@ -62,6 +62,7 @@ async function open(cfg, settings) {
   const ctx = await browser.newContext({ viewport: { width: cfg.w, height: cfg.h }, deviceScaleFactor: cfg.dpr });
   await ctx.addInitScript((st) => {
     window.NostalGemRelayBrokers = [];
+    localStorage.setItem("nostalgem:expandedCatalog.v1", "false");
     localStorage.setItem("nostalgem:seenVersion", JSON.stringify("999.0.0"));
     localStorage.setItem("nostalgem:settings", JSON.stringify(st));
     // count timers that stay alive
@@ -117,7 +118,7 @@ async function metrics(cdp) {
 }
 
 async function measureLook(cfg, look) {
-  const { ctx, page, cdp } = await open(cfg, { look: look.replace(/:lite$/, ""), lookQuality: /:lite$/.test(look) ? "light" : process.env.QUALITY || "full", crt: "light" });
+  const { ctx, page, cdp } = await open(cfg, { look: look.split("+")[0].replace(/:lite$/, ""), mix: (look.split("+")[1] || "off").replace(/:lite$/, ""), lookQuality: /:lite$/.test(look) ? "light" : process.env.QUALITY || "full", crt: "light" });
   await page.waitForTimeout(2500);
   const m0 = await metrics(cdp);
   const q0 = await page.evaluate(() => {
@@ -127,7 +128,7 @@ async function measureLook(cfg, look) {
     window.__fps.long = 0;
     window.__fps.t0 = performance.now();
     window.__longtasks.length = 0;
-    return { total: q.totalVideoFrames || 0, dropped: q.droppedVideoFrames || 0 };
+    return { pictures: window.NP.state().look.pictures, total: q.totalVideoFrames || 0, dropped: q.droppedVideoFrames || 0 };
   });
   const SECS = 5;
   await page.waitForTimeout(SECS * 1000);
@@ -154,6 +155,8 @@ async function measureLook(cfg, look) {
     styleMsPerSec: Math.round(style),
     layoutMsPerSec: Math.round(layout),
     longTasks: r.longTasks,
+    effectFrames: r.look.pictures - q0.pictures,
+    mix: r.look.mix,
     videoFrames: r.total - q0.total,
     dropped: r.dropped - q0.dropped,
     canvases: r.canvases,

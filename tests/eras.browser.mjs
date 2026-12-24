@@ -132,7 +132,7 @@ try {
   await page.locator(".cabinet [data-set=chup]").click();
   await page.waitForFunction(() => window.NP.state().channel === 2);
   assert.equal(await page.textContent(".dial-number"),"02");
-  for (const [key,name] of [["062","Case Files"],["063","Marquee Matinee"],["153","Shop Class"],["154","Gulf Wire"],["155","Open Water"],["203","The Raven"],["204","Carpathia"]]) {
+  for (const [key,name] of [["062","Case Files"],["063","Marquee Matinee"],["064","The Locked Room"],["072","After Midnight"],["092","Slapstick Cinema"],["153","Shop Class"],["154","Gulf Wire"],["155","Open Water"],["203","The Raven"],["204","Carpathia"]]) {
     for (const n of key) await page.keyboard.press(n);
     await page.waitForFunction(want => window.NP.state().name === want,name,{timeout:4500});
     console.log("Tuned " + key + " " + name);

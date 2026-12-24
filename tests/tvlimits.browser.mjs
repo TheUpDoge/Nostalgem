@@ -71,8 +71,9 @@ async function watch(tvApp, settings, userAgent) {
   const t0 = Date.now();
   await page.waitForTimeout(3000);
   const b = await page.evaluate(() => window.NP.state());
+  const mixFilter = await page.locator(".fxcv").evaluate((el) => el.style.filter);
   await ctx.close();
-  return { tv: b.tv, mode: b.mode, look: b.look, perSecond: (b.look.pictures - a.look.pictures) / ((Date.now() - t0) / 1000) };
+  return { mixFilter, tv: b.tv, mode: b.mode, look: b.look, perSecond: (b.look.pictures - a.look.pictures) / ((Date.now() - t0) / 1000) };
 }
 
 let r = await watch(true, { look: "ascii" });
@@ -90,6 +91,17 @@ r = await watch(true, { look: "glass", lookQuality: "light" });
 check(r.perSecond > 2 && r.perSecond <= 4.5, `TV app, stained glass on Filter quality Light: 4 a second, fewer panes (${r.perSecond.toFixed(1)}/s)`);
 r = await watch(false, { look: "glass" });
 check(r.look.canvas === "480x270" && r.perSecond > 6.5, `on a computer, stained glass draws as it did (${r.perSecond.toFixed(1)}/s with a 15 fps film, canvas ${r.look.canvas})`);
+
+r = await watch(true, { look: "ascii-matrix", mix: "vapor" });
+check(r.look.lite && r.look.canvas === "512x288" && r.mixFilter.includes("ng-look-vapor") && r.perSecond > 0 && r.perSecond <= 7, "TV Matrix mix keeps Vaporwave at the lighter cadence");
+r = await watch(true, { look: "glass", mix: "pop-red" });
+check(r.look.lite && r.mixFilter.includes("ng-look-pop-red") && r.perSecond > 0 && r.perSecond <= 4.5, "TV glass mix retains Sin City with at most four updates a second");
+r = await watch(true, { look: "vhs", mix: "vapor" });
+check(r.look.lite && r.look.canvas === "320x180" && r.mixFilter.includes("ng-look-vapor") && r.perSecond > 0, "TV mixed VHS uses the compact tape effect and the requested palette");
+for (const tv of [true, false]) {
+  r = await watch(tv, { look: "vhs", mix: "vapor", lookQuality: tv ? "full" : "auto" });
+  check(!r.look.lite && !r.look.canvas && r.look.onScreen.includes("ng-look-vhs") && r.look.onScreen.includes("ng-look-vapor"), "Full on TV and Auto on desktop retain both SVG filters");
+}
 
 r = await watch(true, { look: "pop-red" });
 check(r.look.lite && r.look.canvas === "400x225" && !/url\(/.test(r.look.onScreen), `TV app, Sin City red on Auto: its light version, drawn 400 wide, nothing filtering the whole screen (${r.look.canvas}, on screen: ${r.look.onScreen || "none"})`);

@@ -2,7 +2,7 @@
 
 [2.0 development preview and Windows build notes](PREVIEW.md)
 
-Retro cable TV. 72 standard channels and 125 optional channels that run 24/7, with Westerns at the top of the dial, plus serials, noir,
+Retro cable TV. 75 standard channels and 125 optional channels that run 24/7, with Westerns at the top of the dial, plus serials, noir,
 creature features, cartoons, sitcoms, game shows, newsreels, Apollo films, *The Computer Chronicles* and
 old-time radio streamed from the [Internet Archive](https://archive.org)'s public collections, and a block
 of official YouTube channels on CH 50–90. Free and non-commercial: see the [Disclaimer](#disclaimer).
@@ -122,15 +122,13 @@ YouTube's player) and rebuilt daily:
   another site's page), so there the filter runs on a see-through layer above it. Older TV browsers
   without that get simpler versions. The pixel and ASCII looks are drawn on a canvas (the video drawn
   small, then scaled up by the graphics chip; stained glass fills each pane of a Voronoi window with the
-  color of one pixel of a tiny copy), so they run at full speed on a TV; on YouTube they get
-  lighter stand-ins, since YouTube's player can't be drawn. **Filter quality** (Auto, Full, Light): on
-  Auto, a filter that makes the picture choppy on your TV switches itself to its light version (run on
-  a small copy of the picture), and says so. **On a TV** (the TV app, or a TV's own browser) the filters
-  keep to a TV's means: ASCII has 80 characters across and a new picture ten times a second, stained
-  glass eight times a second, and the filters drawn by the graphics chip over the whole screen (Sin
-  City, the tints, VHS, Colorized and the other Wild ones) start on their light version, which a TV's
-  slow processor can keep up with; **Filter quality ▸ Full** gets the full ones back. A computer is left
-  as it is. Measured, not guessed: see the TV performance pull request.
+  color of one pixel of a tiny copy). YouTube uses lighter stand-ins because its player cannot be drawn.
+  **Filter quality** offers Auto, Full and Light. TV Auto starts SVG effects at 400 pixels wide
+  and mixed SVG effects at 320. In a mix, VHS keeps the tracking roll and scan lines and skips
+  RGB separation and blur. ASCII switches from 80 to 64 columns and stained glass updates up to
+  four times a second. Mixed pixel filters keep their existing resolution, with a refresh cap in Light mode. Choose Full for the original effects. Desktop Auto still starts at full detail.
+- **Classic cinema and television** add 23 programs across three stations. Dial 064 for The Locked Room,
+  072 for After Midnight or 092 for Slapstick Cinema. The files stream from Internet Archive.
 - **YouTube ads**: when YouTube puts an ad before a show, a late-night "word from our sponsors" card
   covers it with the sound off, and the show starts by itself when the ad is over. OK never restarts it.
 - **Ambience**: lo-fi vinyl crackle, a rainy window, or tape hiss under the program (Menu ▸ Picture & sound).
