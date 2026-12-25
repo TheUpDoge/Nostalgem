@@ -220,7 +220,7 @@ test("the club's catalog: checked public-domain shelves, the manga shelf empty w
   assert.deepEqual(
     shelves.map((s) => [s.id, s.books.length]),
     [
-      ["pd-books", 59],
+      ["pd-books", 73],
       ["pd-comics", 8],
       ["pd-manga", 0],
     ]
@@ -260,7 +260,7 @@ test("the catalog shelves stay one list per kind, in title order", async () => {
   const { readFile } = await import("node:fs/promises");
   const json = JSON.parse(await readFile(new URL("../web/data/library-catalog.json", import.meta.url), "utf8"));
   const books = parseCatalog(json)[0].books;
-  assert.equal(books.length, 59);
+  assert.equal(books.length, 73);
   const titles = books.map((b) => b.t.toLowerCase().replace(/^(the|a|an)\s+/, ""));
   const sorted = titles.slice().sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
   assert.deepEqual(titles, sorted);
@@ -286,4 +286,13 @@ test("the Archive's stacks follow a shelf plan, and a shelf it doesn't name stil
   assert.equal(aisles[0].shelves[0].id, "manga");
   assert.equal(aisles[3].shelves[0].id, "new-one");
   assert.equal(groupStackShelves(null).length, 0);
+});
+
+test("an unavailable book still shows the local loan and saved place", () => {
+  const entry = {id:"gone",t:"Out of print"};
+  const html = bookBoxHtml(entry,null,{...entry,due:T0+86400000},{v:0,p:6},T0,"Unavailable");
+  assert.match(html,/DATE DUE/);
+  assert.match(html,/bookmark at page 7/);
+  assert.match(html,/Unavailable/);
+  assert.doesNotMatch(html,/Fetching/);
 });

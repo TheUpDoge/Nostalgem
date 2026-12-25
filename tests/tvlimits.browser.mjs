@@ -71,8 +71,9 @@ async function watch(tvApp, settings, userAgent) {
   const t0 = Date.now();
   await page.waitForTimeout(3000);
   const b = await page.evaluate(() => window.NP.state());
+  const mixFilter = await page.locator(".fxcv").evaluate((el) => el.style.filter);
   await ctx.close();
-  return { tv: b.tv, mode: b.mode, look: b.look, perSecond: (b.look.pictures - a.look.pictures) / ((Date.now() - t0) / 1000) };
+  return { mixFilter, tv: b.tv, mode: b.mode, look: b.look, perSecond: (b.look.pictures - a.look.pictures) / ((Date.now() - t0) / 1000) };
 }
 
 let r = await watch(true, { look: "ascii" });
@@ -91,6 +92,21 @@ check(r.perSecond > 2 && r.perSecond <= 4.5, `TV app, stained glass on Filter qu
 r = await watch(false, { look: "glass" });
 check(r.look.canvas === "480x270" && r.perSecond > 6.5, `on a computer, stained glass draws as it did (${r.perSecond.toFixed(1)}/s with a 15 fps film, canvas ${r.look.canvas})`);
 
+r = await watch(true, { look: "ascii-matrix", mix: "vapor" });
+check(r.look.lite && r.look.canvas === "512x288" && r.mixFilter.includes("ng-look-vapor") && r.perSecond > 0 && r.perSecond <= 7, "TV Matrix mix keeps Vaporwave at the lighter cadence");
+r = await watch(true, { look: "glass", mix: "pop-red" });
+check(r.look.lite && r.mixFilter.includes("ng-look-pop-red") && r.perSecond > 0 && r.perSecond <= 4.5, "TV glass mix retains Sin City with at most four updates a second");
+r = await watch(true, { look: "vhs", mix: "vapor" });
+check(r.look.lite && r.look.canvas === "320x180" && r.mixFilter.includes("ng-look-vapor") && r.perSecond > 0, "TV mixed VHS uses the compact tape effect and the requested palette");
+for (const tv of [true, false]) {
+  r = await watch(tv, { look: "vhs", mix: "vapor", lookQuality: tv ? "full" : "auto" });
+  check(!r.look.lite && !r.look.canvas && r.look.onScreen.includes("ng-look-vhs") && r.look.onScreen.includes("ng-look-vapor"), "Full on TV and Auto on desktop retain both SVG filters");
+}
+
+r = await watch(true, { look: "pop-blue", mix: "pop-red" });
+check(r.look.lite && r.look.canvas === "320x180" && r.mixFilter.includes("ng-look-pop-red-blue") && !r.look.onScreen.includes("url("), "TV Auto presents the two-color mask once on the reduced canvas");
+r = await watch(true, { look: "pop-blue", mix: "pop-red", lookQuality: "light" });
+check(r.look.lite && r.look.canvas === "320x180" && !r.mixFilter && r.perSecond > 0, "manual Light keeps the pair inside the drawing context");
 r = await watch(true, { look: "pop-red" });
 check(r.look.lite && r.look.canvas === "400x225" && !/url\(/.test(r.look.onScreen), `TV app, Sin City red on Auto: its light version, drawn 400 wide, nothing filtering the whole screen (${r.look.canvas}, on screen: ${r.look.onScreen || "none"})`);
 r = await watch(true, { look: "pop-red", lookQuality: "full" });
@@ -128,6 +144,63 @@ check(r.tv && r.look.canvas === "640x360", `a TV's own browser (an LG webOS user
   await page.goto(base + "?ch=1");
   await page.waitForFunction(() => document.querySelector("filter#ng-look-pop-yellow"), null, { timeout: 15000 }).catch(() => {});
   check(!!(await page.$("filter#ng-look-pop-yellow")), "the Sin City yellow filter is in the page");
+  // Compare real CSS output with the small-canvas path for every hue and pair.
+  const grid = await page.evaluate(() => {
+    const hues = {red:"#f00", blue:"#00f", green:"#0f0", yellow:"#ff0", purple:"#b020ff", cyan:"#0ff"};
+    const colors = Object.keys(hues);
+    const rows = [];
+    colors.forEach((a, i) => {
+      rows.push([a]);
+      colors.slice(i + 1).forEach(b => rows.push([a,b]));
+    });
+    const chart = document.createElement("div");
+    chart.id = "popChart";
+    chart.style.cssText = "position:fixed;top:0;left:0;z-index:99999;width:240px;background:black";
+    document.body.appendChild(chart);
+    rows.forEach(row => {
+      const filter = "url(#ng-look-pop-" + row.join("-") + ")";
+      const original = document.createElement("canvas");
+      original.width = 120;
+      original.height = 16;
+      const ctx = original.getContext("2d");
+      colors.forEach((color, i) => {
+        ctx.fillStyle = hues[color];
+        ctx.fillRect(i * 20, 0, 20, 16);
+      });
+      const lite = original.cloneNode();
+      const g = lite.getContext("2d");
+      g.filter = filter;
+      g.drawImage(original, 0, 0);
+      original.style.filter = filter;
+      const strip = document.createElement("div");
+      strip.style.display = "flex";
+      strip.append(original, lite);
+      chart.appendChild(strip);
+    });
+    return {colors, rows};
+  });
+  const png = (await page.locator("#popChart").screenshot()).toString("base64");
+  const misses = await page.evaluate(async ({png, grid}) => {
+    const img = new Image();
+    img.src = "data:image/png;base64," + png;
+    await img.decode();
+    const c = document.createElement("canvas");
+    c.width = img.width;
+    c.height = img.height;
+    const g = c.getContext("2d");
+    g.drawImage(img, 0, 0);
+    const misses = [];
+    grid.rows.forEach((row, j) => grid.colors.forEach((color, i) => {
+      for (const x of [0, 120]) {
+        const [r,gValue,b] = g.getImageData(x + i*20 + 10, j*16 + 8, 1, 1).data;
+        const spread = Math.max(r,gValue,b) - Math.min(r,gValue,b);
+        if (row.includes(color) ? spread < 100 : spread > 4) misses.push([row, color, x, spread]);
+      }
+    }));
+    document.querySelector("#popChart").remove();
+    return misses;
+  }, {png, grid});
+  check(!misses.length, "All six singles and fifteen pairs keep exactly the selected hues on screen and on canvas " + JSON.stringify(misses.slice(0,4)));
   const names = Object.keys(SWATCHES);
   // Lay the swatches out on a canvas; put a copy on screen with the CSS filter for the full path.
   await page.evaluate((sw) => {

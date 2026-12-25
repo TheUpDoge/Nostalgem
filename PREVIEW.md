@@ -1,14 +1,18 @@
 # NostalGem 2.0 development preview
 
-Version 1.23.1 offers 125 optional stations from 94 packs. See the [dial and source audit](packs/PACK-INDEX.md).
+Version 1.24.0 offers 125 optional stations from 94 packs. See the [dial and source audit](packs/PACK-INDEX.md).
 
-On a clean install close the welcome and choose **No**. Check that the 72 standard channels remain available after restarting. Choose **Menu → Expanded catalog → Yes**, then try CH 151, 167, 170, 182, 183 and 199. Verify that 111, 155, 172 and 202–204 still reach their original stations. In Menu → Recent channels, return to a previous station. Open Program source during playback and scan the code on a phone. Check rights and content before public release.
+Try Menu → Mix with → Sin City colors. Compare red + blue and yellow + cyan on the same color film in Auto, Light and Full. Clear both filters in the picker. Try channels 033, 034, 052, 053, 065, 066, 073 and 074. In Video Club, check out a Robin Hood box, play into an episode, renew and resume. The Reading Room has 73 books and eight comics. Renew a book, check the stamp and return it. Confirm the saved page survives borrowing it again.
+
+On TV, try VHS + Vaporwave, Matrix + Vaporwave and Stained glass + Sin City red. Compare Auto and Full on the same film, then pause, resume and change channels. Check 064, 072 and 092 with the expanded catalog off.
+
+On a clean install close the welcome and choose **No**. Check that the 83 standard channels remain available after restarting. Choose **Menu → Expanded catalog → Yes**, then try CH 151, 167, 170, 182, 183 and 199. Verify that 111, 155, 172 and 202–204 still reach their original stations. In Menu → Recent channels, return to a previous station. Open Program source during playback and scan the code on a phone. Check rights and content before public release.
 
 ## Try the preview
 
 The Android pull request artifact contains **nostalgem-preview.apk**. It installs as **NostalGem Preview**, uses a separate app ID and opens the bundled interface, even when the published website has an older version. Its settings are separate from the normal app. CI generates a temporary test signing key. A later preview may require removing the older preview first, which clears its settings. Production signing and startup are unchanged.
 
-On Windows, extract the preview artifact and open **NostalGem_1.23.1_x64-setup.exe**. The installer is unsigned and shares the earlier desktop preview’s identity.
+On Windows, extract the preview artifact and open **NostalGem_1.24.0_x64-setup.exe**. The installer is unsigned and shares the earlier desktop preview’s identity.
 
 ## Television eras
 

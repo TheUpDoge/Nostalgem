@@ -899,6 +899,10 @@ try {
     await page.waitForFunction(() => /Return/.test(document.getElementById("dialog").textContent), null, { timeout: 5000 }).catch(() => {});
     check(/DATE DUE/.test(await dialogText()) && /bookmark at page \d/.test(await dialogText()), "a borrowed book's box has its stamped due date and the bookmark");
     await shot("4q-book-due");
+    const savedBook = () => page.evaluate(() => JSON.parse(localStorage.getItem("nostalgem:library")).books.find(b => b.id === "test_book"));
+    const dueBefore = (await savedBook()).due;
+    await btn(/Renew once/, 400);
+    check((await savedBook()).due === dueBefore + 14 * 86400000 && /bookmark at page/.test(await dialogText()) && !/Renew once/.test(await dialogText()), "Renew extends a book once and keeps its bookmark");
     await btn(/Return/, 400);
     st = await state();
     check(st.club.books.length === 1 && st.club.books[0].id === "test_manga", "⏏ Return puts it back: one book out (" + JSON.stringify(st.club.books.map((b) => b.id)) + ")");
@@ -986,19 +990,19 @@ try {
   check((await page.textContent("#dialog .d-status")).includes("1 phone connected"), "the TV says a phone connected");
   st = await state();
   await phone.waitForFunction(() => window.NGRemote.state().tv && window.NGRemote.state().channels > 10, null, { timeout: 4000 }).catch(() => {});
-  check((await phone.textContent("#now .now-num")) === "CH " + String(st.channel).padStart(2, "0"), "the phone shows the channel that's on");
+  check((await phone.textContent("#now .now-num")) === "CH " + st.label, "the phone shows the channel that's on");
   check((await phone.textContent("#now .now-title")).length > 2, "the phone shows the program title");
   await shot("9-pairing-connected");
   if (SHOTS) await phone.screenshot({ path: join(shotsDir, "p1-remote.png") });
 
   await tap('[data-key="back"]');
   check((await state()).overlay === "", "phone Back closes the TV's dialog");
-  const before = (await state()).channel;
+  const before = (await state()).label;
   await tap('[data-key="chup"]', 900);
   st = await state();
-  check(st.channel !== before, `phone CH ▲ changes the channel (${before} → ${st.channel})`);
+  check(st.label !== before, `phone CH ▲ changes the channel (${before} → ${st.label})`);
   await phone.waitForTimeout(600);
-  check((await phone.textContent("#now .now-num")) === "CH " + String(st.channel).padStart(2, "0"), "the phone follows the new channel");
+  check((await phone.textContent("#now .now-num")) === "CH " + st.label, "the phone follows the new channel");
   await tap("#padBtn", 150);
   await tap('[data-digit="1"]', 120);
   await tap('[data-digit="2"]', 2200);

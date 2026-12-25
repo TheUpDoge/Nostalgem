@@ -247,8 +247,12 @@ function popId(colors) {
 }
 
 function popFilter(colors) {
-  const mask = function (row, name) {
-    return '<feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  ' + row + '" result="' + name + '"/>';
+  // Saturate the source in the first edge matrix (SVG saturate 1.8). The second
+  // edge contributes only alpha. One composite multiplies the two masks.
+  const saturated = "1.6296 -.572 -.0576 0 0  -.1704 1.228 -.0576 0 0  -.1704 -.572 1.7424 0 0  ";
+  const alphaOnly = "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  ";
+  const mask = function (rgb, row, name) {
+    return '<feColorMatrix in="SourceGraphic" type="matrix" values="' + rgb + row + '" result="' + name + '"/>';
   };
   let keep = "";
   let merge = '<feMergeNode in="noir"/>';
@@ -256,19 +260,16 @@ function popFilter(colors) {
     const m = POP[color];
     const k = "k" + i;
     keep +=
-      mask(m[0], k + "a") +
-      mask(m[1], k + "b") +
-      '<feComposite in="SourceGraphic" in2="' + k + 'a" operator="in" result="' + k + 'c"/>' +
-      '<feComposite in="' + k + 'c" in2="' + k + 'b" operator="in" result="' + k + 'd"/>' +
-      '<feColorMatrix in="' + k + 'd" type="saturate" values="1.8" result="' + k + '"/>';
+      mask(saturated, m[0], k + "a") +
+      mask(alphaOnly, m[1], k + "b") +
+      '<feComposite in="' + k + 'a" in2="' + k + 'b" operator="in" result="' + k + '"/>';
     merge += '<feMergeNode in="' + k + '"/>';
   });
+  // Luminance × 1.5 − 0.22 in one pass, shared by both colors.
+  const noir = ".3189 1.0728 .1083 0 -.22  ";
   return filter(
     popId(colors),
-    '<feColorMatrix in="SourceGraphic" type="matrix" values="' +
-      LUM +
-      '" result="gray"/>' +
-      '<feComponentTransfer in="gray" result="noir"><feFuncR type="linear" slope="1.5" intercept="-0.22"/><feFuncG type="linear" slope="1.5" intercept="-0.22"/><feFuncB type="linear" slope="1.5" intercept="-0.22"/></feComponentTransfer>' +
+    '<feColorMatrix in="SourceGraphic" type="matrix" values="' + noir.repeat(3) + '0 0 0 1 0" result="noir"/>' +
       keep +
       "<feMerge>" +
       merge +

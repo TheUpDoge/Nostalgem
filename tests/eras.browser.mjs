@@ -95,6 +95,15 @@ try {
   await boot();
   await page.waitForFunction(()=>window.NP.state().mode==="playing");
   await page.keyboard.press("o");
+  await select("🎨 Mix with");
+  await select("Sin City colors");
+  for (const label of ["red + blue", "yellow + cyan", "green", "Clear both filters"]) {
+    await select(label);
+    const key = await page.evaluate(() => window.NP.state().look.key);
+    assert.equal(key, label.startsWith("Clear") ? "off" : label.split(" + ").map(c => "pop-" + c).join("+"));
+  }
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
   const focus = await page.evaluate(() => {
     const label = () => document.querySelector(".m-item.focus .l").textContent;
     for (let i=0; i<45 && !label().includes("Filter quality"); i++) window.NP.remote("down");
@@ -132,7 +141,7 @@ try {
   await page.locator(".cabinet [data-set=chup]").click();
   await page.waitForFunction(() => window.NP.state().channel === 2);
   assert.equal(await page.textContent(".dial-number"),"02");
-  for (const [key,name] of [["062","Case Files"],["063","Marquee Matinee"],["153","Shop Class"],["154","Gulf Wire"],["155","Open Water"],["203","The Raven"],["204","Carpathia"]]) {
+  for (const [key,name] of [["062","Case Files"],["063","Marquee Matinee"],["064","The Locked Room"],["072","After Midnight"],["092","Slapstick Cinema"],["033","Frontier Justice"],["034","Saddle Classics"],["052","Sherwood Forest"],["053","Flash Gordon TV"],["065","Baker Street"],["066","Mr. Wong Mysteries"],["073","Monster Matinee"],["074","Future Reel"],["153","Shop Class"],["154","Gulf Wire"],["155","Open Water"],["203","The Raven"],["204","Carpathia"]]) {
     for (const n of key) await page.keyboard.press(n);
     await page.waitForFunction(want => window.NP.state().name === want,name,{timeout:4500});
     console.log("Tuned " + key + " " + name);

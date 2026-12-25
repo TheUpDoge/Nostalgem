@@ -120,15 +120,16 @@ export function bookBoxHtml(entry, book, loan, mark, now, note) {
   }
   const about = book ? book.about : "";
   let state = "";
-  if (!book) state = '<div class="bk-state">Fetching its details from the Archive…</div>';
+  if (!book && !note && !loan) state = '<div class="bk-state">Fetching its details from the Archive…</div>';
   else if (loan) {
     state =
       '<div class="bk-out">' +
       dueSlipHtml(loan, now) +
       '<div class="bk-state">📚 You have this one' +
-      (mark ? " · bookmark at " + (book.volumes.length > 1 ? "vol. " + (mark.v + 1) + ", " : "") + "page " + (mark.p + 1) : "") +
+      (mark ? " · bookmark at " + (book && book.volumes.length > 1 ? "vol. " + (mark.v + 1) + ", " : "") + "page " + (mark.p + 1) : "") +
       "</div></div>";
-  } else if (note) state = '<div class="bk-state">' + esc(note) + "</div>";
+  }
+  if (note) state += '<div class="bk-state">' + esc(note) + "</div>";
   const qr = book && (book.restricted || !book.volumes.length);
   return (
     '<div class="bk-box' +
