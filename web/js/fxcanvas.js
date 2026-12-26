@@ -224,13 +224,15 @@ export class CanvasLook {
       this.stop();
       return;
     }
-    this.setupKey = this.look.id + (this.lite ? ":lite" : "") + (this.tv ? ":tv" : "") + (this.look.filter ? ":" + this.look.filter : "");
+    // Only TV Light (including Auto-selected Light) reduces the mixed effect refresh rate.
+    this.stacked = this.tv && this.lite && !!(this.mix || look.stacked);
+    this.setupKey = [this.fit, look.id, this.lite, this.tv, this.stacked, look.filter].join(":");
     if (was !== this.setupKey) {
       this.stop();
       this.setup();
     }
-    this.out.style.filter = this.mix || "";
     if (!this.running) this.start();
+    else this.out.style.filter = this.mix;
   }
 
   setup() {
@@ -271,7 +273,7 @@ export class CanvasLook {
     } else if (look.canvas === "glass") {
       this.setupGlass(aspect);
     } else if (look.canvas === "filter") {
-      const fw = this.limits.filterWide || FILTER_WIDE;
+      const fw = this.stacked ? 320 : this.limits.filterWide || FILTER_WIDE;
       this.out.width = fw;
       this.out.height = Math.max(2, Math.round(fw * aspect));
       this.small = this.out;
@@ -356,7 +358,6 @@ export class CanvasLook {
       size = Math.max(size, p.w, p.h);
     });
     this.paneSize = Math.ceil(size) + 2;
-    this.lastGlass = 0;
     this.drawLead(aspect);
   }
 
@@ -446,6 +447,8 @@ export class CanvasLook {
   start() {
     const self = this;
     self.running = true;
+    self.out.style.filter = self.mix;
+    self.lastPicture = -Infinity;
     const v = self.video;
     const next = function () {
       if (!self.running) return;
@@ -454,7 +457,7 @@ export class CanvasLook {
     };
     const frame = function () {
       if (!self.running) return;
-      self.draw();
+      if (v.requestVideoFrameCallback || !v.paused || v.currentTime !== self.lastTime) self.draw();
       next();
     };
     next();
@@ -462,20 +465,24 @@ export class CanvasLook {
     // rain falling.
     self.timers.push(
       setInterval(function () {
-        self.visibility();
+        if (!document.hidden) self.visibility();
       }, 300)
     );
     if (self.look.canvas === "ascii")
       self.timers.push(
         setInterval(function () {
+          if (document.hidden) return;
+          // With an embedded player there are no video callbacks to advance the rain.
+          if (self.stacked && self.look.rain && self.yt && !self.yt.hidden) self.fall();
+          if (self.tv && self.video.paused) return;
           self.shimmer();
           if (self.video.paused) self.draw();
         }, 140)
       );
-    if (self.look.rain)
+    if (self.look.rain && !self.stacked)
       self.timers.push(
         setInterval(function () {
-          self.fall();
+          if (!document.hidden && !(self.tv && self.video.paused && (!self.yt || self.yt.hidden))) self.fall();
         }, 70)
       );
     self.visibility();
@@ -486,7 +493,7 @@ export class CanvasLook {
     this.running = false;
     if (this.frameHandle) {
       if (this.video.cancelVideoFrameCallback) this.video.cancelVideoFrameCallback(this.frameHandle);
-      cancelAnimationFrame(this.frameHandle);
+      else cancelAnimationFrame(this.frameHandle);
     }
     this.frameHandle = 0;
     this.timers.forEach(function (t) {
@@ -513,21 +520,18 @@ export class CanvasLook {
 
   draw() {
     const look = this.look;
-    if (!look || !this.showingVideo()) {
+    if (!look || document.hidden) return;
+    const now = performance.now();
+    const interval = look.canvas === "glass" ? this.limits.glassMs || (this.lite ? LITE_GLASS_MS : GLASS_MS)
+      : look.canvas === "ascii" ? this.limits.asciiMs
+      : this.stacked ? 48 : 0;
+    if (interval && !this.video.paused && now - this.lastPicture < interval) return;
+    if (!this.showingVideo()) {
       this.out.hidden = true;
       return;
     }
-    const now = typeof performance !== "undefined" ? performance.now() : Date.now();
-    if (look.canvas === "glass") {
-      // Glass doesn't need every frame: a TV has better things to do.
-      if (now - this.lastGlass < (this.limits.glassMs || (this.lite ? LITE_GLASS_MS : GLASS_MS)) && !this.video.paused) return;
-      this.lastGlass = now;
-    }
-    // On a TV, ASCII needn't follow every frame of the film: its characters shimmer on their own clock.
-    if (look.canvas === "ascii" && this.limits.asciiMs) {
-      if (now - this.lastPicture < this.limits.asciiMs && !this.video.paused) return;
-      this.lastPicture = now;
-    }
+    this.lastPicture = now;
+    if (!this.video.requestVideoFrameCallback) this.lastTime = this.video.currentTime;
     this.out.hidden = false;
     this.pictures++;
     const v = this.video;
@@ -548,8 +552,10 @@ export class CanvasLook {
       return;
     }
     s.filter = "none";
-    if (look.canvas === "ascii") this.drawAscii();
-    else if (look.canvas === "glass") {
+    if (look.canvas === "ascii") {
+      this.drawAscii();
+      if (this.stacked && look.rain) this.fall();
+    } else if (look.canvas === "glass") {
       s.globalCompositeOperation = "multiply";
       s.drawImage(this.hues, 0, 0);
       s.globalCompositeOperation = "source-over";

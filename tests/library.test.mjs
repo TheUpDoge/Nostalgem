@@ -131,12 +131,12 @@ test("family rows follow the shelf plan, and a channel listed twice is one shelf
   assert.deepEqual(
     SHELF_PLAN.map((r) => [r.id, r.channels]),
     [
-      ["western", ["1", "2", "3"]],
-      ["horror", ["7", "26", "32", "35", "44"]],
-      ["sci-fi", ["17", "30", "31", "33", "46"]],
-      ["noir", ["5", "6"]],
+      ["western", ["1", "2", "3", "3-3", "3-4"]],
+      ["horror", ["7", "7-2", "7-3", "26", "32", "35", "44"]],
+      ["sci-fi", ["17", "7-3", "7-4", "30", "31", "33", "46"]],
+      ["noir", ["5", "6", "6-4", "6-5", "6-6"]],
       ["comedy", ["10"]],
-      ["silent", ["9"]],
+      ["silent", ["9", "9-2"]],
       ["space", ["17", "17-2"]],
       ["world", ["23"]],
       ["eighties", ["33", "34", "43", "44"]],
@@ -251,7 +251,8 @@ test("cross-links only name films and books that are really there", async () => 
   const lineup = JSON.parse(await readFile(new URL("../web/data/lineup.json", import.meta.url), "utf8"));
   const cat = JSON.parse(await readFile(new URL("../web/data/library-catalog.json", import.meta.url), "utf8"));
   const films = {};
-  lineup.channels.forEach(function (ch) {
+  const {withSpecials} = await import("../web/js/specials.js");
+  withSpecials(lineup).channels.forEach(function (ch) {
     (ch.items || []).forEach(function (it) {
       films[it.id] = it;
     });
@@ -436,4 +437,43 @@ test("box sets: overdue ones are found; they're stored and read back clean; the 
   const cut = cancelCard(lib, 50);
   assert.deepEqual(cut.boxes, []);
   assert.equal(cut.history[0].kind, "box");
+});
+
+import {renewLoan, borrowBook, setMark, markFor} from "../web/js/library.js";
+
+test("one renewal per active loan keeps the original due time, progress and card limits", () => {
+  const tape = film("a", "Detour");
+  const [set] = seriesShelves([sitcoms]);
+  let lib = checkOut(member(), tape, T0).lib;
+  lib = setPosition(lib, tape.key, 45);
+  lib = checkOutBox(lib, set, T0).lib;
+  lib = setBoxPlace(lib, set.key, 1, 20);
+  lib = borrowBook(lib, {id:"story",t:"A story"}, T0).lib;
+  lib = setMark(lib, "story", {v:1,p:42}, T0);
+  for (const [kind, key, days] of [["loans",tape.key,3],["boxes",set.key,7],["books","story",14]]) {
+    const due = lib[kind][0].due;
+    assert.equal(renewLoan(lib, kind, key, due).error, "late");
+    const result = renewLoan(lib, kind, key, T0+12000);
+    assert.equal(result.loan.due, due+days*86400000);
+    assert.equal(lib[kind][0].due, due);
+    lib = cleanLibrary(JSON.parse(JSON.stringify(result.lib)));
+    assert.equal(renewLoan(lib, kind, key, T0+18000).error, "renewed");
+  }
+  assert.equal(lib.loans[0].pos,45);
+  assert.deepEqual([lib.boxes[0].ep,lib.boxes[0].pos],[1,20]);
+  assert.equal(markFor(lib,"story").p,42);
+  assert.equal(lib.history.length,0);
+});
+
+test("expanded series retain their catalog flag and classic TV sets stay in episode order", async () => {
+  const [series] = seriesShelves([{...sitcoms, slug:"p-comedy-47", expanded:true}]);
+  assert.equal(checkOutBox(member(), series, T0).box.expanded,true);
+  const {SPECIALS} = await import("../web/js/specials.js");
+  const sets = seriesShelves(SPECIALS);
+  for (const [show,n] of [["Robin Hood",17],["Flash Gordon",10],["Dragnet",14],["Sherlock Holmes",13]]) {
+    const eps = sets.find(s=>s.show===show).eps;
+    assert.equal(eps.length,n);
+    const order = eps.map(e=>episodeNumber(e)).filter(Boolean);
+    assert.deepEqual(order,order.slice().sort((a,b)=>a-b));
+  }
 });

@@ -141,6 +141,8 @@ await page.click('#menu .m-item:has-text("📦 Test Show")');
 await page.waitForTimeout(400);
 d = await dialogText();
 check(/Resume episode 2 at 0:\d\d/.test(d) && /Skip to episode 3/.test(d) && /Back to episode 1/.test(d) && /Return box set/.test(d) && (await page.$("#dialog .bs-spines i.seen")) !== null && (await page.$("#dialog .bs-spines i.now")) !== null, "its slipcase offers Resume episode 2, skip on, back to 1, and return, with episode 1 ticked off");
+await btn(/Renew once/, 400);
+check(/due back in 14 days/.test(await dialogText()) && !/Renew once/.test(await dialogText()), "Renew adds a week once to the box without rewinding");
 await btn(/Resume episode 2/, 1200);
 s = await st();
 check(/Test Show - Episode 2/.test(s.program) && s.at >= kept - 1.5 && s.club.box, `Resume plays episode 2 from where it was left (${s.at} s, left at ${kept} s)`);

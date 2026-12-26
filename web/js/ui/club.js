@@ -269,7 +269,7 @@ export function episodeTitle(ep, show) {
   const low = t.toLowerCase();
   const name = String(show || "").toLowerCase();
   if (name && low.indexOf(name) === 0) {
-    const rest = t.slice(name.length).replace(/^['"]?\s*[-–—:]?\s*/, "").trim();
+    const rest = t.slice(name.length).replace(/^['"]?\s*[-–—:·]?\s*/, "").trim();
     if (rest) return rest;
   }
   return t || "Episode";
